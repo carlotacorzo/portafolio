@@ -737,19 +737,33 @@ a {
 
 /* ------------------------------------------------------------
    A1. EL BLOQUE DE PRESENTACIÓN
-   Misma estructura que el hero de la portada: texto a la
-   izquierda, círculo a la derecha. Aquí el círculo es tu foto.
+   La misma estructura del hero de la portada: texto a la
+   izquierda, tu foto a la derecha.
+
+   El 22/12 se igualaron las dos reglas que las separaban:
+
+   1. El hueco entre texto y foto. Aquí era fijo (12rem) y en
+      la portada es un clamp. Fijo, en una pantalla más
+      angosta que los 1875 de tu Figma, no cede: empuja la
+      foto hasta sacarla del borde.
+
+   2. El min-width del texto. Sin él, una columna de flex se
+      niega a achicarse por debajo de su contenido, y pasa lo
+      mismo: la foto se sale.
+
+   Las dos son las que ya resolvían ese problema en la portada.
    ------------------------------------------------------------ */
 .about-intro {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12rem;
+  gap: clamp(2rem, 13.76vw, 20.1875rem);   /* el mismo del hero */
   padding: 0 var(--margen);
 }
 
 .about-texto {
   max-width: 46.8125rem;   /* 749px, el mismo ancho del hero */
+  min-width: 0;            /* deja que se angoste y la foto no se salga */
 }
 
 /* El saludo va entero en Chaloops y en rosa, de un solo tamaño.
@@ -825,11 +839,27 @@ a {
   margin: 0 var(--margen);
 }
 
+/* Los subtítulos de sección: Experience, Tools.
+
+   En mayúscula y con las letras separadas, como los de tu CV
+   (EDUCACIÓN, EXPERIENCIA LABORAL, HABILIDADES).
+
+   El espaciado entre letras va en em y no en píxeles: así
+   crece y se encoge junto con el tamaño de la letra, y se ve
+   igual de espaciado en el celular que en pantalla grande.
+
+   Y lleva padding a la izquierda igual que el espaciado: la
+   separación se agrega DESPUÉS de cada letra, también de la
+   última, y eso corre el texto medio espacio a la izquierda.
+   Con un texto centrado se nota. */
 .titulo-seccion {
   text-align: center;
   font-size: 1.5rem;       /* 24px */
   font-weight: 500;
   margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
 }
 
 
@@ -899,7 +929,30 @@ a {
 
 
 /* ------------------------------------------------------------
-   A4. LAS HERRAMIENTAS
+   A4. LAS HABILIDADES
+   Nueve, en tres columnas de tres, como en tu CV.
+
+   A propósito SIN el zigzag de las herramientas. El zigzag es
+   la firma de ese bloque y es un gesto que funciona una vez
+   por página: repetido dos veces seguidas deja de leerse como
+   una decisión y pasa a leerse como el estilo de la plantilla.
+
+   Aquí además molestaría: esto es la lista que alguien lee para
+   saber qué sabes hacer, y una lista que se lee quiere estar
+   quieta.
+   ------------------------------------------------------------ */
+.skills {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem 2rem;
+  padding: 0 var(--margen);
+  text-align: center;
+  font-size: 1.5rem;             /* 24px, el mismo de las herramientas */
+}
+
+/* ------------------------------------------------------------
+   A5. LAS HERRAMIENTAS
    Seis, en dos filas, desplazadas entre sí para que no se lean
    como una tabla. Es el zigzag de tu Figma.
    ------------------------------------------------------------ */
@@ -1515,6 +1568,16 @@ a {
 
   .puesto .fecha,
   .puesto .rol { font-size: 14px; }
+
+  /* Las habilidades, en dos columnas. Nueve en una sola columna
+     se vuelven una lista larga de desplazar; en dos, se abarcan
+     de un vistazo, que es para lo que están. */
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 16px;
+    font-size: 15px;
+    text-align: left;
+  }
 
   /* Las herramientas, en dos columnas y sin zigzag */
   .tools {
