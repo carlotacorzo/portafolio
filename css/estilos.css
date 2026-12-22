@@ -79,6 +79,31 @@ html {
 
 
 /* ------------------------------------------------------------
+   1b. LA TIPOGRAFÍA DE TU NOMBRE
+
+   Chaloops no está en Google Fonts, así que vive dentro del
+   sitio, en la carpeta `fuentes`. Eso es mejor que traerla de
+   fuera: carga más rápido y no depende de nadie.
+
+   Van dos formatos. El navegador usa el primero que entiende:
+   woff2 es el moderno y el más liviano (46 KB), woff es el
+   de respaldo para navegadores viejos.
+
+   font-display: swap quiere decir "mientras la fuente baja,
+   muestra el texto con otra". Sin eso, tu nombre quedaría
+   invisible medio segundo cada vez que alguien entra.
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: 'Chaloops';
+  src: url('../fuentes/chaloops.woff2') format('woff2'),
+       url('../fuentes/chaloops.woff')  format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ------------------------------------------------------------
    2. VARIABLES
    ------------------------------------------------------------ */
 :root {
@@ -90,12 +115,21 @@ html {
 
   --ancho:  117.1875rem;  /* 1875px, tu frame */
 
-  /* El aire a los lados. Lo elegiste mirándolo en pantalla.
-     En tu Figma eran 80px, pero a pantalla completa quedaba
-     demasiado pegado a los bordes. Va en px fijos a propósito:
-     así no cambia cuando cambias el tamaño del sitio.
+  /* El aire a los lados. Lo elegiste mirándolo en pantalla
+     el 22/12 con el deslizador: 236 a tamaño Figma.
+
+     Va en rem y no en px fijos como antes. Ese era el motivo
+     de que la foto se sintiera despegada del texto: todo el
+     sitio se dibuja al 80%, y el margen era lo único que no
+     se achicaba con lo demás. Había el triple de aire del
+     que diseñaste.
      El carrusel NO lo usa: sus piezas tocan el borde. */
-  --margen: 200px;
+  --margen: 14.75rem;   /* 236px a tamaño Figma */
+
+  /* El alto de la barra de navegación. Está acá y no solo en
+     .nav porque la portada necesita restárselo para ocupar
+     exactamente la primera pantalla. */
+  --nav-alto: 6.6875rem;   /* 107px a tamaño Figma */
   --sombra: 0 0.0625rem 1.25rem rgba(0, 0, 0, 0.05);  /* la de nav y pie */
 }
 
@@ -157,7 +191,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 6.6875rem;       /* 107px */
+  height: var(--nav-alto);
   padding: 1.5rem var(--margen);   /* 24px 80px */
   background: var(--papel);
   box-shadow: var(--sombra);
@@ -168,7 +202,7 @@ a {
 
 /* El logo. Siempre lleva al home, en todas las páginas. */
 .nav-logo {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Chaloops', cursive;
   font-weight: 400;
   font-size: 2rem;         /* 32px */
   line-height: 2.1875rem;  /* 35px */
@@ -184,7 +218,7 @@ a {
 .nav-links a {
   font-size: 1.5rem;       /* 24px */
   line-height: 1.8125rem;  /* 29px */
-  transition: color 0.18s;
+  transition: color 0.3s var(--curva);
 }
 
 .nav-links a:hover { color: var(--rosa); }
@@ -218,7 +252,43 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 20.1875rem;         /* 323px, el mínimo entre los dos */
-  height: 27.75rem;        /* 444px */
+
+  /* ---- LA PORTADA OCUPA EXACTAMENTE LA PRIMERA PANTALLA ----
+
+     Esta es la fórmula de Apple, leída de su CSS el 22/12.
+     Está explicada entera en la nota del vault
+     'Cómo hace Apple el scroll inmersivo'.
+
+     Se lee de adentro hacia afuera:
+
+     1. clamp(piso, 100svh, techo)
+        Una pantalla de alto, pero nunca menos del piso ni
+        más del techo. El piso evita que en una laptop baja
+        quede aplastada; el techo, que en un monitor vertical
+        se estire a lo absurdo.
+
+     2. menos lo que va encima
+        La barra de navegación y la separación que la
+        'pagina' pone debajo de ella. Restándolas, la portada
+        termina JUSTO donde termina la pantalla. Sin esto
+        siempre asomaría un pedazo de la sección siguiente.
+
+     3. max(piso, ...)
+        Por si la resta deja un número menor que lo que tu
+        foto necesita para no meterse debajo de la barra.
+
+     ⚠️ Es svh y no vh a propósito. En el celular la barra de
+     direcciones se esconde al bajar y la ventana crece: con
+     vh la portada pega un salto. svh se calcula siempre con
+     la barra puesta, así que nunca salta. */
+  --sobre-el-hero: calc(var(--nav-alto) + 12rem);
+  --hero-piso: 37rem;      /* 474px: lo que necesita tu foto */
+  --hero-techo: 1000px;
+
+  height: max(
+      var(--hero-piso),
+      clamp(var(--hero-piso), 100svh, var(--hero-techo)) - var(--sobre-el-hero)
+  );
   padding: 0 var(--margen);
 }
 
@@ -241,20 +311,64 @@ a {
 .hero-texto strong { font-weight: 600; }
 .acento { color: var(--rosa); }
 
-/* El círculo donde irá tu ilustración */
+/* Tu foto de portada.
+
+   El círculo ya viene dibujado dentro de la imagen, con tu
+   pelo y tus hombros saliéndose de él. Por eso acá NO hay
+   border-radius ni overflow: hidden. Si se los pusiéramos,
+   el navegador recortaría por su círculo y te cortaría los
+   hombros. La imagen se pone entera y ya está.
+
+   EL AJUSTE QUE IMPORTA: la caja mide 444px, que es el
+   diámetro del círculo de tu Figma, y la imagen se ajusta
+   por el ANCHO. Así el círculo rosa mide exactamente los
+   444px del prototipo. Ajustándola por el alto quedaba un
+   8% más chica, porque tu pelo y tus hombros ocupan alto
+   por fuera del círculo. */
 .hero-circulo {
-  width: 27.75rem;         /* 444px */
-  height: 27.75rem;
+  width: 29.375rem;        /* 470px, el que elegiste el 22/12 */
+  height: 29.375rem;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--hueco);
-  overflow: hidden;
+
+  /* El idle: flota despacio, para siempre. Los dos tiempos
+     son distintos a propósito (7s y 9s): como no coinciden,
+     el movimiento nunca se repite igual y no se nota el
+     bucle. Es el truco de toda animación de respiración. */
+  animation: flotar 7s ease-in-out infinite,
+             respirar 9s ease-in-out infinite;
+  will-change: translate, scale;
 }
 
+/* Sube y baja. 10px sobre 444 de alto es poquísimo: se tiene
+   que sentir, no se tiene que ver.
+
+   Va con translate y no con transform a propósito: transform
+   ya lo usa el efecto de aparecer al cargar, y si los dos
+   escribieran en la misma propiedad, uno pisaría al otro. */
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -0.625rem; }   /* 10px */
+}
+
+/* Y a la vez crece y se achica un 1.5%. Las dos juntas dan la
+   sensación de que está vivo en vez de deslizándose. */
+@keyframes respirar {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.015; }
+}
+
+/* La imagen sale de la caja por arriba y por abajo, y eso
+   está bien: es tu pelo y tus hombros.
+
+   El translate la sube un pelo para que lo que quede
+   centrado sea el CÍRCULO y no la imagen entera. Va en
+   porcentaje para que la cuenta siga saliendo en celular,
+   donde el círculo mide 200 en vez de 444. */
 .hero-circulo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;       /* llena sin deformarse */
+  height: auto;
+  display: block;
+  translate: 0 -7.77%;
 }
 
 
@@ -305,7 +419,7 @@ a {
   flex-shrink: 0;
   background: var(--hueco);
   overflow: hidden;
-  transition: opacity 0.25s;
+  transition: opacity 0.38s var(--curva);
 }
 
 .marquee-item:hover { opacity: 0.8; }
@@ -375,7 +489,7 @@ a {
   font-size: 1.5rem;           /* 24px */
   line-height: 1.8125rem;      /* 29px */
   white-space: nowrap;         /* que el texto no se parta */
-  transition: background 0.18s, color 0.18s;
+  transition: background 0.3s var(--curva), color 0.3s var(--curva);
 }
 
 .boton:hover {
@@ -389,7 +503,7 @@ a {
 .boton .flecha {
   display: inline-block;
   margin-left: 0.75rem;
-  transition: margin-left 0.18s;
+  transition: margin-left 0.32s var(--curva);
 }
 
 .boton:hover .flecha { margin-left: 1.25rem; }
@@ -419,7 +533,7 @@ a {
 .pie a {
   font-size: 1.5rem;
   line-height: 1.8125rem;
-  transition: color 0.18s;
+  transition: color 0.3s var(--curva);
 }
 
 .pie a:hover { color: var(--rosa); }
@@ -486,7 +600,7 @@ a {
   border: 1px solid #CFCFCF;
   border-radius: 2.5rem;   /* la cápsula */
   background: var(--papel);
-  transition: border-color 0.18s;
+  transition: border-color 0.3s var(--curva);
 }
 
 .filtro-caja:hover { border-color: var(--rosa); }
@@ -524,7 +638,7 @@ a {
   outline: none;
   padding: 0.6rem 3.5rem 0.6rem 1.75rem;  /* el hueco de la derecha es para la flecha */
   cursor: pointer;
-  transition: color 0.18s;
+  transition: color 0.3s var(--curva);
 }
 
 /* "Clear filters" es un botón, no un enlace: ejecuta una acción
@@ -536,7 +650,7 @@ a {
   background: none;
   border: none;
   cursor: pointer;
-  transition: color 0.18s;
+  transition: color 0.3s var(--curva);
 }
 
 .limpiar:hover { color: var(--rosa); }
@@ -567,7 +681,7 @@ a {
   background: var(--hueco);
   overflow: hidden;
   margin-bottom: 1.25rem;
-  transition: opacity 0.25s;
+  transition: opacity 0.38s var(--curva);
 }
 
 .pieza:hover .pieza-imagen { opacity: 0.82; }
@@ -623,7 +737,7 @@ a {
   max-width: 46.8125rem;   /* 749px, el mismo ancho del hero */
 }
 
-/* El saludo va entero en Mansalva y en rosa, de un solo tamaño.
+/* El saludo va entero en Chaloops y en rosa, de un solo tamaño.
    Es una frase cerrada, no el arranque de la que sigue, y por
    eso lleva el espacio de un párrafo completo debajo. */
 /* ⚠️ Esta regla la comparte con el "Let's talk." de Contact.
@@ -633,7 +747,7 @@ a {
    distinto en pantalla angosta. */
 .about-saludo,
 .contacto-titular {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Chaloops', cursive;
   font-size: 3.90625rem;   /* 50px, lo elegiste a ojo */
   font-weight: 400;
   line-height: 1.15;
@@ -833,7 +947,7 @@ a {
   border: 1px solid #CFCFCF;
   border-radius: 0.75rem;
   padding: 0.9rem 1.25rem;
-  transition: border-color 0.18s;
+  transition: border-color 0.3s var(--curva);
 }
 
 .campo textarea {
@@ -887,7 +1001,7 @@ a {
   gap: 2rem;
   padding: 1.75rem 0;
   font-size: 2rem;         /* 32px */
-  transition: padding-left 0.22s, color 0.22s;
+  transition: padding-left 0.34s var(--curva), color 0.34s var(--curva);
 }
 
 /* Al pasar el mouse, el renglón se corre hacia adentro */
@@ -928,7 +1042,7 @@ a {
   display: block;
   padding: 2.5rem 0;
   border-bottom: 1px solid #E0E0E0;
-  transition: padding-left 0.22s;
+  transition: padding-left 0.34s var(--curva);
 }
 
 .entrada:first-child { border-top: 1px solid #E0E0E0; }
@@ -947,7 +1061,7 @@ a {
   font-weight: 500;
   line-height: 1.25;
   margin-bottom: 0.75rem;
-  transition: color 0.22s;
+  transition: color 0.34s var(--curva);
 }
 
 .entrada:hover h2 { color: var(--rosa); }
@@ -986,7 +1100,7 @@ a {
   font-size: 1.25rem;      /* 20px */
   color: var(--gris);
   margin-bottom: 1rem;
-  transition: color 0.2s, gap 0.2s;
+  transition: color 0.32s var(--curva), gap 0.32s var(--curva);
 }
 
 .volver:hover {
@@ -1139,7 +1253,7 @@ a {
   align-items: center;
   gap: 0.75rem;
   font-size: 1.5rem;       /* 24px */
-  transition: color 0.2s, gap 0.2s;
+  transition: color 0.32s var(--curva), gap 0.32s var(--curva);
 }
 
 .nav-proyectos a:hover {
@@ -1179,20 +1293,36 @@ a {
 
   .cuerpo { gap: 64px; }
 
-  .nav { height: auto; padding: 16px var(--margen); }
+  /* En celular la barra se parte en dos filas: tu nombre
+     arriba y los enlaces debajo, los dos centrados.
 
-  .nav-logo { font-size: 24px; line-height: 1.2; }
+     Antes iban en una sola fila. Con Chaloops, que es más
+     ancha, tu nombre ya no entra al lado de los cuatro
+     enlaces: o se parte en dos líneas o los pisa. Apretarlo
+     hasta que quepa deja todo diminuto; apilarlo no. */
+  .nav {
+    height: auto;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px var(--margen);
+  }
 
-  .nav-links { gap: 24px; }
+  .nav-logo {
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
 
-  .nav-links a { font-size: 16px; }
+  .nav-links { gap: 22px; }
+
+  .nav-links a { font-size: 15px; }
 
   /* El hero se apila: primero el círculo, después el texto */
   .hero {
     flex-direction: column;
     height: auto;
     gap: 32px;
-    padding: 24px var(--margen) 0;
+    padding: 48px var(--margen) 0;   /* 48 y no 24: el pelo se sale del círculo por arriba */
   }
 
   .hero-circulo { order: -1; width: 200px; height: 200px; }
@@ -1542,7 +1672,7 @@ a {
   max-width: 50rem;
 }
 
-/* El número grande del 404. Va en Mansalva porque es el único
+/* El número grande del 404. Va en Chaloops porque es el único
    sitio donde un número puede tener gracia.
 
    ⚠️ Es un <div> y no un <p> a propósito. Si fuera párrafo, la
@@ -1552,7 +1682,7 @@ a {
    un bloque que estiliza etiquetas sueltas, conviene que no sea
    esa etiqueta. */
 .mensaje-numero {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Chaloops', cursive;
   font-size: 7rem;
   line-height: 1;
   color: var(--rosa);
@@ -1785,7 +1915,7 @@ a {
   to   { opacity: 1; }
 }
 
-.pagina { animation: aparecer 0.4s ease-out; }
+.pagina { animation: aparecer 0.55s var(--curva); }
 
 
 /* ------------------------------------------------------------
@@ -1798,11 +1928,23 @@ a {
    El JavaScript solo pone una clase; todo el movimiento es de
    acá. Si se quita este bloque, el sitio sigue funcionando.
    ------------------------------------------------------------ */
+/* Dos duraciones distintas a propósito, y es el truco que
+   más cambia cómo se siente:
+
+   La opacidad tarda 0.45s y el movimiento 0.95s. El bloque
+   termina de hacerse visible cuando todavía le queda camino
+   por recorrer, así que lo último que ves es un deslizamiento
+   suave y no una aparición. Si las dos duran lo mismo, el
+   bloque "llega y frena", que es lo que se siente tieso.
+
+   El recorrido también subió, de 24px a 36px. Con la curva
+   que frena despacio, un recorrido más largo no se percibe
+   como más movimiento: se percibe como más calma. */
 .revelar {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s var(--curva),
-              transform 0.6s var(--curva);
+  transform: translateY(36px);
+  transition: opacity 0.45s var(--curva),
+              transform 0.95s var(--curva);
 }
 
 .revelar.visible {
@@ -1812,12 +1954,18 @@ a {
 
 /* Cuando hay varios hermanos, cada uno entra un pelín después
    que el anterior. Eso es lo que hace que una grilla se sienta
-   viva en vez de aparecer en bloque. */
-.revelar:nth-child(2) { transition-delay: 0.06s; }
-.revelar:nth-child(3) { transition-delay: 0.12s; }
-.revelar:nth-child(4) { transition-delay: 0.18s; }
-.revelar:nth-child(5) { transition-delay: 0.24s; }
-.revelar:nth-child(6) { transition-delay: 0.3s; }
+   viva en vez de aparecer en bloque.
+
+   Van hasta ocho porque la grilla de Work puede tener ocho
+   piezas, y antes la séptima y la octava entraban a la vez
+   que la sexta, rompiendo la cascada justo al final. */
+.revelar:nth-child(2) { transition-delay: 0.07s; }
+.revelar:nth-child(3) { transition-delay: 0.14s; }
+.revelar:nth-child(4) { transition-delay: 0.21s; }
+.revelar:nth-child(5) { transition-delay: 0.28s; }
+.revelar:nth-child(6) { transition-delay: 0.35s; }
+.revelar:nth-child(7) { transition-delay: 0.42s; }
+.revelar:nth-child(8) { transition-delay: 0.49s; }
 
 
 /* ------------------------------------------------------------
@@ -1830,6 +1978,10 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .marquee-pista { animation: none; }
   html { scroll-behavior: auto; }
+
+  /* El círculo de la portada deja de flotar y se queda
+     quieto, en su sitio y a su tamaño. */
+  .hero-circulo { animation: none; translate: none; scale: 1; }
 
   * {
     transition-duration: 0.01ms !important;

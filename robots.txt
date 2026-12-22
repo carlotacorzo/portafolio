@@ -1,0 +1,7 @@
+# Qué pueden mirar los buscadores.
+# El sitio sí, el panel no: no tiene por qué salir en Google.
+
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://carlotacorzo.netlify.app/sitemap.xml

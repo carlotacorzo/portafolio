@@ -1,0 +1,40 @@
+# ============================================================
+#   CABECERAS DE SEGURIDAD
+#
+#   Netlify lee este archivo y le manda estas reglas al
+#   navegador en cada página. No se ve nada en pantalla: son
+#   instrucciones de "qué le está permitido hacer a esta web".
+#
+#   Para qué sirven, en corto: tu repositorio es público, así
+#   que cualquiera puede leer tu código y ver de dónde carga
+#   cosas. Esto le pone un cerco a eso.
+# ============================================================
+
+/*
+  # Nadie puede meter tu sitio dentro de un iframe suyo y
+  # hacerlo pasar por propio.
+  X-Frame-Options: DENY
+
+  # El navegador respeta el tipo de archivo que declara el
+  # servidor y no se pone a adivinar.
+  X-Content-Type-Options: nosniff
+
+  # Cuando alguien sale de tu sitio hacia otro, el otro sitio
+  # ve que vino de carlotacorzo.netlify.app, pero no de qué
+  # página exacta.
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Tu sitio no pide cámara, micrófono ni ubicación. Esto lo
+  # deja dicho, para que ningún script pueda pedirlos.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+  # La lista de lugares de los que se permite cargar cosas.
+  # Lo que no esté acá, el navegador lo bloquea.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# El panel necesita permisos más amplios que el resto del
+# sitio: carga Decap desde unpkg y habla con GitHub y con
+# Netlify para publicar. Por eso lleva su propia regla.
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'

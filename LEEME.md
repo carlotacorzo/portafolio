@@ -29,6 +29,9 @@ Este archivo es para cuando quieras tocar el **diseño**, no el contenido.
 | `about.html` · `contact.html` | Textos fijos | Sí, para cambiar lo que dicen |
 | `writing.html` | La lista. La arma el JavaScript | Casi nunca |
 | `admin/config.yml` | Qué campos tiene el panel | Solo si quieres un campo nuevo |
+| `_headers` | Las reglas de seguridad que Netlify le manda al navegador | No |
+| `robots.txt` · `sitemap.xml` | Qué pueden mirar los buscadores | No |
+| `js/marked.min.js` | Convierte el Markdown de Writing a HTML | No |
 
 ---
 

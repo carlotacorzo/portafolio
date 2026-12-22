@@ -12,7 +12,8 @@
   <meta name="description" content="Graphic designer specializing in UX/UI, based in Lima, Peru. Branding, editorial, packaging, motion and illustration.">
 
   <!-- Las tipografías de tu Figma, desde Google Fonts.
-       Mansalva para tu nombre, Inter para todo lo demás. -->
+       Inter desde Google Fonts. Chaloops, la de tu nombre, no
+       viene de acá: vive dentro del sitio, en la carpeta fuentes. -->
   <!-- CÓMO SE VE EL ENLACE AL COMPARTIRLO
        Esto es lo que WhatsApp, LinkedIn, Instagram o Slack leen
        cuando pegas la dirección: el título, la descripción y la
@@ -29,7 +30,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mansalva&display=swap" rel="stylesheet">
+  <link rel="preload" href="fuentes/chaloops.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -87,10 +89,10 @@
            contracciones. -->
 
       <div class="hero-circulo">
-        <!-- Cuando elijas la ilustración, descomenta esto:
-        <img src="imagenes/ilustracion.png" alt="">
-        El alt va vacío a propósito: es decoración, no información.
-        -->
+        <!-- Tu foto de portada. El alt va vacío a propósito:
+             al lado ya está tu nombre, así que para quien usa
+             lector de pantalla la foto es decoración. -->
+        <img src="imagenes/carlota-portada.jpg" alt="">
       </div>
 
     </section>

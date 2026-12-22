@@ -1,197 +1,70 @@
 {
   "proyectos": [
     {
-      "imagenes": [
-        {
-          "ancho": "ancha",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen04.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen05.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen03.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen02.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen09.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen06.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen08.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen07.jpg"
-        }
-      ],
-      "descripcion": "skinBRO is a masculine skincare kit designed to break stereotypes and tackle misinformation and hesitation among young men about skincare routines. Created for beginners, it combines simplicity, education, and a playful spirit to encourage healthy skincare habits without shame or complexity.",
-      "visible": true,
-      "anio": 2025,
-      "titulo": "skinBRO",
       "id": "skinbro",
-      "portada": "imagenes/dg309-202501_2248_corzo-carlota_imagen01-1536x1536.jpg",
-      "fecha": "July 2025",
-      "etiquetas": [
-        "branding",
-        "packaging"
-      ]
-    },
-    {
-      "imagenes": [
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_01.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_02.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_04.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_05.jpg"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_06.jpg"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_07.jpg"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_08.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_09.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_10.jpg"
-        },
-        {
-          "ancho": "ancha",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_15.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_11.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_13.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_14.jpg"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202501_1adg0303_1986_carlota-corzo_16.jpg"
-        }
-      ],
-      "descripcion": "Voces de Guerra (Voices of War) is an interactive, illustrated book that revisits the War of the Pacific through an emotional, first-person perspective. Across four chapters narrated from the viewpoints of Bolognesi, Grau, Ugarte, and a rabona, the reader becomes a direct witness to the conflict, connecting with the emotions, decisions, and gestures of these historical figures.\n\nThe project blends visual and textual narratives to transform history into something vivid, tangible, and deeply human.\n\nIllustrations generated using AI (ChatGPT – GPT-4 model).",
-      "visible": true,
+      "titulo": "skinBRO",
       "anio": 2025,
-      "titulo": "Voces de Guerra",
-      "id": "voces-de-guerra",
-      "portada": "imagenes/202501_1adg0303_1986_carlota-corzo_03.jpg",
       "fecha": "July 2025",
-      "etiquetas": [
-        "editorial"
-      ]
+      "etiquetas": ["branding", "packaging"],
+      "descripcion": "skinBRO is a masculine skincare kit designed to break stereotypes and tackle misinformation and hesitation among young men about skincare routines. Created for beginners, it combines simplicity, education, and a playful spirit to encourage healthy skincare habits without shame or complexity.",
+      "portada": "",
+      "visible": true,
+      "imagenes": []
     },
     {
-      "imagenes": [],
-      "descripcion": "ACADEMIC PROJECT\nThis project is a typographic animation inspired by Nadie Sabe Lo Que Va a Pasar Mañana by Bad Bunny, exploring Puerto Rican identity through celebration and resistance. The piece is built around the phrase “Yo soy de P f**in R”*, used as a visual manifesto that transforms pride into movement.\n\nThe animation was developed frame by frame using Procreate, embracing an organic, handcrafted aesthetic influenced by screen printing and Puerto Rican graphic traditions. ",
-      "visible": true,
+      "id": "voces-de-guerra",
+      "titulo": "Voces de Guerra",
       "anio": 2026,
-      "titulo": "Bad Bunny: Serigrafía en Movimiento",
+      "fecha": "",
+      "etiquetas": ["editorial", "illustration"],
+      "descripcion": "",
+      "portada": "",
+      "visible": true,
+      "imagenes": []
+    },
+    {
       "id": "bad-bunny",
+      "titulo": "Bad Bunny",
+      "anio": 2026,
+      "fecha": "",
+      "etiquetas": ["motion", "illustration"],
+      "descripcion": "",
       "portada": "",
-      "fecha": "December 2025",
-      "etiquetas": [
-        "motion",
-        "illustration"
-      ]
+      "visible": true,
+      "imagenes": []
     },
     {
-      "imagenes": [
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_01.png"
-        },
-        {
-          "ancho": "mitad",
-          "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_05.png"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_03.png"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_04.png"
-        },
-        {
-          "ancho": "un-tercio",
-          "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_02.png"
-        }
-      ],
-      "descripcion": "This project explores the positive impact of music in education and its role in the holistic development of children.\n\nMusic is presented as a pedagogical tool that enhances concentration, improves academic performance, and strengthens social skills. From conceptualization to layout design and illustration, each element aims to create an emotional connection with parents and educators, inspiring them to promote music education both in the classroom and at home.\n\nIllustrations created by me.",
-      "visible": true,
-      "anio": 2024,
-      "titulo": "Música y Educación",
       "id": "musica-y-educacion",
-      "portada": "imagenes/202302_dg305_vg51_carlota-corzo_01.png",
-      "fecha": "July 2024",
-      "etiquetas": [
-        "editorial",
-        "illustration"
-      ]
-    },
-    {
-      "imagenes": [],
+      "titulo": "Música y Educación",
+      "anio": 2026,
+      "fecha": "",
+      "etiquetas": ["editorial"],
       "descripcion": "",
+      "portada": "",
       "visible": true,
-      "anio": 2026,
-      "titulo": "MatchaRoom",
-      "id": "matcharoom",
-      "portada": "",
-      "fecha": "",
-      "etiquetas": [
-        "uxui"
-      ]
+      "imagenes": []
     },
     {
-      "imagenes": [],
-      "descripcion": "",
-      "visible": false,
+      "id": "matcharoom",
+      "titulo": "MatchaRoom",
       "anio": 2026,
-      "titulo": "Click Social",
-      "id": "click-social",
-      "portada": "",
       "fecha": "",
-      "etiquetas": [
-        "uxui",
-        "illustration"
-      ]
+      "etiquetas": ["uxui"],
+      "descripcion": "",
+      "portada": "",
+      "visible": true,
+      "imagenes": []
+    },
+    {
+      "id": "click-social",
+      "titulo": "Click Social",
+      "anio": 2026,
+      "fecha": "",
+      "etiquetas": ["uxui", "illustration"],
+      "descripcion": "",
+      "portada": "",
+      "visible": false,
+      "imagenes": []
     }
   ]
 }

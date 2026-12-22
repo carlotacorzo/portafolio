@@ -37,7 +37,31 @@ const NOMBRES_ETIQUETAS = {
 
 
 /* ------------------------------------------------------------
-   2. TRAER LOS DATOS
+   2. ESCAPAR EL TEXTO ANTES DE METERLO EN LA PÁGINA
+
+   Todo lo que escribes en el panel entra acá como texto y
+   sale como HTML. Si un título llevara un < o un >, el
+   navegador lo leería como una etiqueta en vez de como un
+   carácter. Esta función convierte esos cinco caracteres en
+   su versión inofensiva.
+
+   Es la medida de seguridad estándar contra inyección de
+   HTML. Acá el único que escribe eres tú, así que es un
+   cinturón más que un paracaídas, pero el repositorio es
+   público y el cinturón no cuesta nada.
+   ------------------------------------------------------------ */
+function limpio(valor) {
+  return String(valor ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+
+/* ------------------------------------------------------------
+   3. TRAER LOS DATOS
 
    fetch() va a buscar el archivo. Como tarda un instante, todo
    lo que dependa de él tiene que esperarlo: eso es lo que hacen
@@ -49,9 +73,21 @@ const NOMBRES_ETIQUETAS = {
    Para probarlo en tu computadora necesitas Live Server, la
    extensión de VS Code. Publicado en Netlify funciona siempre.
    ------------------------------------------------------------ */
+/* El archivo se pide UNA vez por visita y se guarda acá.
+   Antes la portada lo pedía dos veces y la página de un
+   proyecto otra vez más: el navegador bajaba lo mismo
+   tres veces. */
+const cache = {};
+
+async function datosDe(archivo) {
+  if (!cache[archivo]) {
+    cache[archivo] = fetch(archivo).then(r => r.json());
+  }
+  return cache[archivo];
+}
+
 async function traerProyectos() {
-  const respuesta = await fetch('datos/proyectos.json');
-  const datos = await respuesta.json();
+  const datos = await datosDe('datos/proyectos.json');
 
   return datos.proyectos
     // Fuera los que tengas ocultos
@@ -67,21 +103,23 @@ async function traerProyectos() {
 function tarjetaProyecto(p) {
   // Las etiquetas, traducidas y separadas por comas
   const etiquetasVisibles = p.etiquetas
-    .map(e => NOMBRES_ETIQUETAS[e] || e)
+    .map(e => limpio(NOMBRES_ETIQUETAS[e] || e))
     .join(', ');
 
-  // Si tiene portada se pone; si no, queda el bloque gris
+  // Si tiene portada se pone; si no, queda el bloque gris.
+  // loading="lazy" es lo que hace que el navegador no baje
+  // las imágenes de abajo hasta que te acerques a ellas.
   const imagen = p.portada
-    ? `<img src="${p.portada}" alt="${p.titulo}">`
+    ? `<img src="${limpio(p.portada)}" alt="${limpio(p.titulo)}" loading="lazy" decoding="async">`
     : '';
 
   // El año solo se muestra si hay fecha escrita
-  const anio = p.fecha ? ` • ${p.fecha}` : '';
+  const anio = p.fecha ? ` • ${limpio(p.fecha)}` : '';
 
   return `
-    <a href="proyecto.html?p=${p.id}" class="pieza" data-tags="${p.etiquetas.join(',')}">
+    <a href="proyecto.html?p=${encodeURIComponent(p.id)}" class="pieza" data-tags="${limpio(p.etiquetas.join(','))}">
       <div class="pieza-imagen">${imagen}</div>
-      <h2 class="pieza-titulo">${p.titulo}${anio}</h2>
+      <h2 class="pieza-titulo">${limpio(p.titulo)}${anio}</h2>
       <p class="pieza-tags">${etiquetasVisibles}</p>
     </a>
   `;
@@ -163,9 +201,9 @@ async function pintarCarrusel() {
     const imagen = p.portada
       // En la copia duplicada el alt va vacío: es la misma imagen
       // y no hace falta que un lector de pantalla la lea dos veces
-      ? `<img src="${p.portada}" alt="${duplicada ? '' : p.titulo}">`
+      ? `<img src="${limpio(p.portada)}" alt="${duplicada ? '' : limpio(p.titulo)}" loading="lazy" decoding="async">`
       : '';
-    return `<a href="proyecto.html?p=${p.id}" class="marquee-item">${imagen}</a>`;
+    return `<a href="proyecto.html?p=${encodeURIComponent(p.id)}" class="marquee-item">${imagen}</a>`;
   };
 
   const copia1 = proyectos.map(p => pieza(p, false)).join('');
@@ -198,8 +236,7 @@ async function pintarProyecto() {
   // Leer el ?p= de la dirección
   const id = new URLSearchParams(location.search).get('p');
 
-  const respuesta = await fetch('datos/proyectos.json');
-  const todos = (await respuesta.json()).proyectos;
+  const todos = (await datosDe('datos/proyectos.json')).proyectos;
   const p = todos.find(x => x.id === id);
 
   // Si la dirección apunta a algo que no existe
@@ -220,14 +257,14 @@ async function pintarProyecto() {
   document.title = `${p.titulo} — Carlota Corzo`;
 
   const etiquetas = p.etiquetas
-    .map(e => `<li>${NOMBRES_ETIQUETAS[e] || e}</li>`)
+    .map(e => `<li>${limpio(NOMBRES_ETIQUETAS[e] || e)}</li>`)
     .join('');
 
   // Las imágenes. Cada una trae su ancho; si no, media.
   const imagenes = (p.imagenes || []).map(img => `
-    <figure class="${img.ancho || 'mitad'}">
-      <img src="${img.archivo}" alt="${img.alt || ''}">
-      ${img.pie ? `<figcaption>${img.pie}</figcaption>` : ''}
+    <figure class="${limpio(img.ancho || 'mitad')}">
+      <img src="${limpio(img.archivo)}" alt="${limpio(img.alt || '')}" loading="lazy" decoding="async">
+      ${img.pie ? `<figcaption>${limpio(img.pie)}</figcaption>` : ''}
     </figure>
   `).join('');
 
@@ -241,8 +278,8 @@ async function pintarProyecto() {
     if (!proy) return '<span></span>';
     const texto = lado === 'prev' ? 'Previous project' : 'Next project';
     const flecha = lado === 'prev' ? '&#8249;' : '&#8250;';
-    const nombre = `<span>${texto}<span class="nombre">${proy.titulo}</span></span>`;
-    return `<a href="proyecto.html?p=${proy.id}">${
+    const nombre = `<span>${texto}<span class="nombre">${limpio(proy.titulo)}</span></span>`;
+    return `<a href="proyecto.html?p=${encodeURIComponent(proy.id)}">${
       lado === 'prev' ? flecha + nombre : nombre + flecha
     }</a>`;
   };
@@ -251,11 +288,11 @@ async function pintarProyecto() {
     <section class="proyecto-cabecera">
       <div>
         <a href="work.html" class="volver">&#8249; All work</a>
-        <h1 class="proyecto-titulo-grande">${p.titulo}</h1>
-        <p class="proyecto-descripcion">${p.descripcion || ''}</p>
+        <h1 class="proyecto-titulo-grande">${limpio(p.titulo)}</h1>
+        <p class="proyecto-descripcion">${limpio(p.descripcion || '')}</p>
       </div>
       <div class="proyecto-ficha">
-        ${p.fecha ? `<p class="proyecto-fecha">${p.fecha}</p>` : ''}
+        ${p.fecha ? `<p class="proyecto-fecha">${limpio(p.fecha)}</p>` : ''}
         <ul class="proyecto-tags">${etiquetas}</ul>
       </div>
     </section>
@@ -278,8 +315,7 @@ async function pintarWriting() {
   const lista = document.getElementById('writing');
   if (!lista) return;
 
-  const respuesta = await fetch('datos/writing.json');
-  const entradas = (await respuesta.json()).entradas
+  const entradas = (await datosDe('datos/writing.json')).entradas
     .filter(e => e.visible)
     // De la más nueva a la más vieja. Las fechas en formato
     // año-mes-día se ordenan solas comparándolas como texto.
@@ -291,10 +327,10 @@ async function pintarWriting() {
   }
 
   lista.innerHTML = entradas.map(e => `
-    <a href="texto.html?t=${e.id}" class="entrada">
-      <p class="entrada-fecha"><time datetime="${e.fecha}">${e.fechaVisible}</time></p>
-      <h2>${e.titulo}</h2>
-      <p class="entrada-bajada">${e.bajada}</p>
+    <a href="texto.html?t=${encodeURIComponent(e.id)}" class="entrada">
+      <p class="entrada-fecha"><time datetime="${limpio(e.fecha)}">${limpio(e.fechaVisible)}</time></p>
+      <h2>${limpio(e.titulo)}</h2>
+      <p class="entrada-bajada">${limpio(e.bajada)}</p>
     </a>
   `).join('');
 }
@@ -318,8 +354,7 @@ async function pintarTexto() {
 
   const id = new URLSearchParams(location.search).get('t');
 
-  const respuesta = await fetch('datos/writing.json');
-  const todas = (await respuesta.json()).entradas;
+  const todas = (await datosDe('datos/writing.json')).entradas;
   const e = todas.find(x => x.id === id && x.visible);
 
   if (!e) {
@@ -351,9 +386,9 @@ async function pintarTexto() {
   cont.innerHTML = `
     <section class="texto-cabecera">
       <a href="writing.html" class="volver">&#8249; All writing</a>
-      <p class="texto-fecha"><time datetime="${e.fecha}">${e.fechaVisible}</time></p>
-      <h1 class="texto-titulo">${e.titulo}</h1>
-      <p class="texto-bajada">${e.bajada}</p>
+      <p class="texto-fecha"><time datetime="${limpio(e.fecha)}">${limpio(e.fechaVisible)}</time></p>
+      <h1 class="texto-titulo">${limpio(e.titulo)}</h1>
+      <p class="texto-bajada">${limpio(e.bajada)}</p>
     </section>
 
     <article class="texto-cuerpo">${cuerpo}</article>
