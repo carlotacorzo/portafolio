@@ -13,12 +13,32 @@
 
        Cómo entrar: tusitio.com/admin
        Qué ves: una pantalla de "iniciar sesión con GitHub".
-       Si alguien que no eres tú entra acá, ve esa pantalla y
+       Si alguien que no eres tú entra aquí, ve esa pantalla y
        nada más: sin permiso en tu repositorio no puede tocar nada.
 
        Lo que configura QUÉ campos tiene cada cosa está en el
        archivo de al lado, config.yml. Ese sí se puede tocar.
+
+       Y cómo se ve está en panel.css, también al lado.
        ========================================================== -->
+
+  <!-- La misma tipografía del sitio, para que el panel y lo que
+       publicas no parezcan dos productos distintos. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- El estilo del panel.
+
+       Decap escribe sus propios estilos cuando arranca, o sea
+       después que esto. Por eso las reglas de panel.css llevan
+       !important: es lo único que gana a algo que se escribió
+       más tarde.
+
+       Si algún día el panel se ve raro, borra esta línea y
+       vuelve al aspecto de fábrica. No se pierde nada: esto es
+       apariencia, no datos. -->
+  <link rel="stylesheet" href="panel.css">
 </head>
 
 <body>

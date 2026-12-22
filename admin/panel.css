@@ -1,0 +1,220 @@
+/* ============================================================
+   EL ESTILO DE TU PANEL
+
+   Decap viene con su propio aspecto, pensado para cualquiera.
+   Esto lo acerca al tuyo: tu tipografía, tu rosa, y sobre todo
+   etiquetas que se leen.
+
+   ⚠️ POR QUÉ ESTO NO SE ROMPE SOLO
+   Decap genera sus clases con un hash (css-a6y0jg-ControlLabel).
+   El hash cambia entre versiones, pero el nombre del componente
+   no, y por eso aquí se busca por el nombre: [class*="FieldLabel"].
+   Además la versión de Decap está clavada en index.html (3.8.4),
+   así que mientras no se suba de versión, esto no se mueve.
+
+   Si algún día el panel se ve raro: borra el <link> de este
+   archivo en admin/index.html y vuelve al aspecto de fábrica.
+   No se pierde nada, es solo apariencia.
+   ============================================================ */
+
+:root {
+  --panel-rosa: #EE588F;
+  --panel-tinta: #18181B;
+  --panel-gris: #6B6B74;
+  --panel-linea: #E4E4E7;
+}
+
+/* ------------------------------------------------------------
+   1. LA TIPOGRAFÍA
+
+   La misma del sitio. Así el panel y lo que publicas no parecen
+   dos productos distintos.
+   ------------------------------------------------------------ */
+body,
+input,
+textarea,
+select,
+button {
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+}
+
+
+/* ------------------------------------------------------------
+   2. LAS ETIQUETAS DE CADA CAMPO
+
+   Venían en VERSALITAS GRISES DE 12px. Es el patrón de los
+   paneles de hace diez años y tiene dos problemas: las
+   versalitas se leen más lento que la minúscula, y el gris
+   claro sobre blanco las deja casi al nivel de una nota al pie.
+
+   La etiqueta es lo que te dice qué estás escribiendo. Debería
+   ser lo segundo más visible del campo, después de lo que tú
+   escribes.
+   ------------------------------------------------------------ */
+[class*="FieldLabel"] {
+  text-transform: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--panel-tinta) !important;
+  background: transparent !important;
+  padding: 0 0 6px !important;
+  position: static !important;
+}
+
+
+/* ------------------------------------------------------------
+   3. LAS AYUDAS
+
+   Las frases que explican cada campo estaban en gris claro y
+   más chicas que la etiqueta. Se escribieron para que las leas,
+   así que se suben a 13px y a un gris que de verdad se lee.
+
+   La línea rosa de la izquierda es para que se note que es una
+   explicación y no otro campo.
+   ------------------------------------------------------------ */
+[class*="ControlHint"] {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--panel-gris) !important;
+  margin: 8px 0 0 !important;
+  padding-left: 10px !important;
+  border-left: 2px solid var(--panel-linea) !important;
+}
+
+
+/* ------------------------------------------------------------
+   4. EL AIRE ENTRE CAMPOS
+
+   Estaban todos a la misma distancia, así que el formulario se
+   leía como una sola masa. Con más separación, cada campo es
+   una cosa y no una fila de una tabla.
+   ------------------------------------------------------------ */
+[class*="ControlContainer"] {
+  margin-top: 28px !important;
+}
+
+
+/* ------------------------------------------------------------
+   5. LOS CAMPOS DONDE ESCRIBES
+
+   Más grandes, con el borde más marcado, y el foco en tu rosa.
+
+   El foco visible importa de verdad: si navegas con el tabulador
+   y el campo activo no se distingue, estás escribiendo a ciegas.
+   ------------------------------------------------------------ */
+[class*="ControlContainer"] input[type="text"],
+[class*="ControlContainer"] input[type="number"],
+[class*="ControlContainer"] textarea {
+  font-size: 15px !important;
+  /* Venían con 16px de relleno arriba y abajo: 57px de alto
+     para una línea de texto. Con menos entran más campos en
+     pantalla y hay que desplazar menos. */
+  padding: 12px 14px !important;
+  border: 1px solid var(--panel-linea) !important;
+  border-radius: 8px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* El desplegable de Categorías lleva adentro un campo de texto
+   invisible, el que usa para buscar al escribir. Si le cae el
+   estilo de arriba, aparece una cajita blanca suelta dentro del
+   desplegable. Aquí se le quita. */
+[class*="ControlContainer"] [class$="-control"] input,
+[class*="ControlContainer"] [class$="-container"] input {
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+[class*="ControlContainer"] input[type="text"]:focus,
+[class*="ControlContainer"] input[type="number"]:focus,
+[class*="ControlContainer"] textarea:focus {
+  border-color: var(--panel-rosa) !important;
+  box-shadow: 0 0 0 3px rgba(238, 88, 143, 0.18) !important;
+  outline: none !important;
+}
+
+
+/* ------------------------------------------------------------
+   6. EL FORMULARIO, MÁS ANCHO
+
+   Venía a 800px. Suena bien para un texto corrido, pero aquí
+   adentro hay listas dentro de listas (las imágenes de un
+   proyecto, dentro del proyecto, dentro de la lista de
+   proyectos) y cada nivel come margen. Al final escribías en
+   una columna angosta con media pantalla en blanco al lado.
+   ------------------------------------------------------------ */
+[class*="ControlPaneContainer"] {
+  max-width: 1040px !important;
+  /* Los dos márgenes en auto: sin esto el formulario se pega a
+     la izquierda y deja todo el blanco junto, a un lado. */
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+
+/* ------------------------------------------------------------
+   7. CADA PROYECTO DE LA LISTA
+
+   Son las fichas que se abren y cierran. Se les da un borde
+   propio y aire adentro para que se vea dónde empieza una y
+   termina la otra.
+   ------------------------------------------------------------ */
+[class*="ListItem"] {
+  border: 1px solid var(--panel-linea) !important;
+  border-radius: 10px !important;
+  margin-bottom: 10px !important;
+  background: #fff !important;
+}
+
+/* La barra de arriba de cada ficha, la que tiene la flechita
+   para abrir y la ✕ para borrar. */
+[class*="StyledListItemTopBar"] {
+  background: #FAFAFA !important;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+/* El resumen de la ficha cerrada: "skinBRO · 2025". Es lo único
+   que ves de un proyecto sin abrirlo, así que se lee. */
+[class*="NestedObjectLabel"] {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--panel-tinta) !important;
+}
+
+
+/* ------------------------------------------------------------
+   8. EL BOTÓN DE AGREGAR
+   ------------------------------------------------------------ */
+[class*="AddButton"] {
+  border-radius: 8px !important;
+}
+
+
+/* ------------------------------------------------------------
+   8b. EL INTERRUPTOR DE "VISIBLE EN EL SITIO"
+
+   Venía azul, el azul de fábrica de Decap. En tu rosa, porque
+   es tuyo y porque así el encendido se lee como el resto.
+   ------------------------------------------------------------ */
+/* El `html body` de adelante no es decoración: el azul de Decap
+   también viene con !important, y entre dos !important gana el
+   más específico. Añadiendo dos elementos al selector, este
+   pesa más que el suyo. */
+html body [class*="ToggleBackground"][class*="BooleanBackground"] {
+  background-color: var(--panel-rosa) !important;
+}
+
+
+/* ------------------------------------------------------------
+   9. EL BOTÓN DE PUBLICAR
+
+   En tu rosa. Es el único botón de la pantalla que cambia el
+   sitio de verdad, así que es el único que va pintado.
+   ------------------------------------------------------------ */
+[class*="PublishButton"] {
+  background-color: var(--panel-rosa) !important;
+  color: #fff !important;
+}

@@ -18,9 +18,9 @@ Este archivo es para cuando quieras tocar el **diseño**, no el contenido.
 
 | Archivo | Qué es | ¿Lo tocas? |
 |---|---|---|
-| `datos/proyectos.json` | Tus proyectos | **No a mano**, usa el panel |
-| `datos/writing.json` | Tus entradas | **No a mano**, usa el panel |
-| `imagenes/` | Las fotos | El panel las sube acá solo |
+| `datos/proyectos.json` | Tus proyectos | **Solo existe en GitHub.** Usa el panel |
+| `datos/writing.json` | Tus entradas | **Solo existe en GitHub.** Usa el panel |
+| `imagenes/` | Las fotos | El panel las sube aquí solo |
 | `css/estilos.css` | Cómo se ve todo el sitio | Sí, si quieres cambiar el diseño |
 | `js/sitio.js` | Lee los datos y arma las páginas | No hace falta |
 | `index.html` | La portada | Solo para cambiar sus textos fijos |
@@ -64,8 +64,19 @@ Publicado en Netlify funciona siempre, sin nada de esto.
 
 **Si editaste contenido desde el panel:** ya está. El panel guarda en GitHub y Netlify lo publica solo, en un minuto.
 
-**Si editaste el diseño en tu computadora:** hay que subir los archivos a GitHub. Netlify los ve y publica.
+**Si editaste el diseño en tu computadora:** subes la carpeta entera a GitHub. Netlify la ve y publica.
 
+### Por qué puedes subir la carpeta entera sin pensarlo
+
+Porque en tu computadora **ya no está la carpeta `datos/`**. Se borró a propósito.
+
+Esos dos archivos los escribe el panel, en GitHub. Cada vez que agregas un proyecto o cambias una descripción, la versión de GitHub se adelanta y la de tu computadora queda vieja. Si subieras la carpeta entera con una copia vieja adentro, **pisarías tu propio trabajo sin darte cuenta**: los proyectos saldrían como cuadros grises.
+
+Ya pasó una vez. Por eso ahora esos archivos no existen de este lado: no se puede subir lo que no está.
+
+> **Efecto secundario:** el sitio no corre en tu computadora sin esos archivos. Si alguna vez hace falta probarlo local, se bajan de GitHub primero. Es un minuto.
+
+**Lo mismo con `imagenes/`:** las fotos que subas desde el panel van a parar a GitHub, no a tu computadora. Subir la carpeta no las borra (GitHub solo agrega y reemplaza lo que le mandas), pero tampoco las tienes aquí.
 ---
 
 ## 6. Las reglas de las imágenes
@@ -74,7 +85,7 @@ Publicado en Netlify funciona siempre, sin nada de esto.
 - **Menos de 500 KB** cada una
 - **JPG al 80%** de calidad
 - Nombres en **minúsculas, sin tildes, sin espacios**: `skinbro-packaging-01.jpg`
-- **Los videos no van acá.** Se suben a Vimeo y se incrustan
+- **Los videos no van aquí.** Se suben a Vimeo y se incrustan
 
 El detalle de por qué está en el vault, en *Cómo preparar las imágenes para la web*.
 
@@ -82,8 +93,12 @@ El detalle de por qué está en el vault, en *Cómo preparar las imágenes para 
 
 ## 7. Pendientes
 
-- [ ] Las imágenes de los proyectos
-- [ ] La ilustración del círculo de la portada y la foto del About
-- [ ] Completar los enlaces de Behance y LinkedIn, y el correo de Contact
+- [ ] Las imágenes de los proyectos (faltan las portadas de Bad Bunny y MatchaRoom, se suben desde el panel)
+- [x] La ilustración del círculo de la portada
+- [x] La foto del About (es la misma de la portada)
+- [x] Los enlaces de Behance y LinkedIn del pie
+- [ ] El correo de Contact
 - [ ] Los años y las descripciones de los proyectos, desde el panel
 - [ ] Los tres textos de Writing
+- [x] El favicon y el ícono de la pantalla de inicio
+- [ ] **`imagenes/og.jpg`**, la imagen que sale al pegar tu enlace en LinkedIn o WhatsApp. 1200×630

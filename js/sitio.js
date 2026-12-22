@@ -23,7 +23,7 @@
    así son fáciles de comparar para la máquina. Pero a la gente
    hay que mostrarle "UX/UI", no "uxui". Esta tabla traduce.
 
-   Si algún día agregas una categoría nueva, va acá y también
+   Si algún día agregas una categoría nueva, va aquí y también
    en el desplegable de work.html.
    ------------------------------------------------------------ */
 const NOMBRES_ETIQUETAS = {
@@ -39,14 +39,14 @@ const NOMBRES_ETIQUETAS = {
 /* ------------------------------------------------------------
    2. ESCAPAR EL TEXTO ANTES DE METERLO EN LA PÁGINA
 
-   Todo lo que escribes en el panel entra acá como texto y
+   Todo lo que escribes en el panel entra aquí como texto y
    sale como HTML. Si un título llevara un < o un >, el
    navegador lo leería como una etiqueta en vez de como un
    carácter. Esta función convierte esos cinco caracteres en
    su versión inofensiva.
 
    Es la medida de seguridad estándar contra inyección de
-   HTML. Acá el único que escribe eres tú, así que es un
+   HTML. Aquí el único que escribe eres tú, así que es un
    cinturón más que un paracaídas, pero el repositorio es
    público y el cinturón no cuesta nada.
    ------------------------------------------------------------ */
@@ -73,7 +73,7 @@ function limpio(valor) {
    Para probarlo en tu computadora necesitas Live Server, la
    extensión de VS Code. Publicado en Netlify funciona siempre.
    ------------------------------------------------------------ */
-/* El archivo se pide UNA vez por visita y se guarda acá.
+/* El archivo se pide UNA vez por visita y se guarda aquí.
    Antes la portada lo pedía dos veces y la página de un
    proyecto otra vez más: el navegador bajaba lo mismo
    tres veces. */
@@ -188,7 +188,7 @@ function conectarFiltro() {
    6. EL CARRUSEL DE LA PORTADA
 
    Son las mismas piezas, escritas dos veces seguidas para que
-   el bucle no se note. Eso también sale de acá ahora, así que
+   el bucle no se note. Eso también sale de aquí ahora, así que
    ya no hay que acordarse de agregar la pieza en las dos copias.
    ------------------------------------------------------------ */
 async function pintarCarrusel() {
@@ -260,6 +260,26 @@ async function pintarProyecto() {
     .map(e => `<li>${limpio(NOMBRES_ETIQUETAS[e] || e)}</li>`)
     .join('');
 
+  /* Los enlaces de debajo de la descripción: el proyecto
+     completo en Behance, una publicación que lo levantó, lo que
+     sea. Los pones tú desde el panel; si no hay ninguno, no se
+     dibuja nada.
+
+     ⚠️ Se comprueba que la dirección empiece por http:// o
+     https:// y se descarta la que no. No es desconfianza del
+     panel, es que un href puede llevar 'javascript:' adentro y
+     entonces el enlace deja de ser un enlace y pasa a ser
+     código. El panel ya lo pide bien; esto es el cinturón. */
+  const enlacesProyecto = (p.enlaces || [])
+    .filter(l => l && l.url && /^https?:\/\//i.test(l.url.trim()))
+    .map(l => `
+      <li>
+        <a href="${limpio(l.url.trim())}" target="_blank" rel="noopener noreferrer">
+          ${limpio(l.texto || l.url)}<span class="flecha-enlace" aria-hidden="true">&#8599;</span>
+        </a>
+      </li>
+    `).join('');
+
   // Las imágenes. Cada una trae su ancho; si no, media.
   const imagenes = (p.imagenes || []).map(img => `
     <figure class="${limpio(img.ancho || 'mitad')}">
@@ -290,6 +310,7 @@ async function pintarProyecto() {
         <a href="work.html" class="volver">&#8249; All work</a>
         <h1 class="proyecto-titulo-grande">${limpio(p.titulo)}</h1>
         <p class="proyecto-descripcion">${limpio(p.descripcion || '')}</p>
+        ${enlacesProyecto ? `<ul class="proyecto-enlaces">${enlacesProyecto}</ul>` : ''}
       </div>
       <div class="proyecto-ficha">
         ${p.fecha ? `<p class="proyecto-fecha">${limpio(p.fecha)}</p>` : ''}
@@ -344,7 +365,7 @@ async function pintarWriting() {
 
    Lo distinto es que el texto que escribes en el panel está
    en Markdown, que es el mismo formato de tus notas de
-   Obsidian: los ## son títulos, los ** son negritas. Acá se
+   Obsidian: los ## son títulos, los ** son negritas. Aquí se
    convierte a HTML con una librería llamada marked, que se
    carga solo en esta página.
    ------------------------------------------------------------ */

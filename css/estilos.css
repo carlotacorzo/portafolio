@@ -37,7 +37,7 @@
 
    Elegimos la (b). El truco: en vez de escribir "36px" en cada
    regla, escribimos "2.25rem". Un "rem" es el tamaño base de la
-   página, y acá ese tamaño base no es fijo: es un porcentaje
+   página, y aquí ese tamaño base no es fijo: es un porcentaje
    del ancho de la ventana.
 
      16 / 1875 × 100 = 0.8533vw
@@ -51,7 +51,7 @@
    ------------------------------------------------------------ */
 /* ⬇️ ESTA LÍNEA CONTROLA EL TAMAÑO DE TODO EL SITIO.
 
-   El Figma está hecho a 16. Acá va 9.6, que es el 60%, porque
+   El Figma está hecho a 16. Aquí va 9.6, que es el 60%, porque
    es el tamaño que elegiste mirándolo en pantalla.
 
    Sube o baja ese número y cambia TODO junto, sin deformar nada:
@@ -147,7 +147,7 @@ html {
      mete debajo de la barra. */
   --hero-respiro: 6.25rem;   /* 80px: el pelo se sale del círculo y además el idle lo sube 24px más */
 
-  /* El alto de la barra de navegación. Está acá y no solo en
+  /* El alto de la barra de navegación. Está aquí y no solo en
      .nav porque la portada necesita restárselo para ocupar
      exactamente la primera pantalla. */
   --nav-alto: 6.6875rem;   /* 107px a tamaño Figma */
@@ -328,7 +328,7 @@ a {
 /* Tu foto de portada.
 
    El círculo ya viene dibujado dentro de la imagen, con tu
-   pelo y tus hombros saliéndose de él. Por eso acá NO hay
+   pelo y tus hombros saliéndose de él. Por eso aquí NO hay
    border-radius ni overflow: hidden. Si se los pusiéramos,
    el navegador recortaría por su círculo y te cortaría los
    hombros. La imagen se pone entera y ya está.
@@ -738,7 +738,7 @@ a {
 /* ------------------------------------------------------------
    A1. EL BLOQUE DE PRESENTACIÓN
    Misma estructura que el hero de la portada: texto a la
-   izquierda, círculo a la derecha. Acá el círculo es tu foto.
+   izquierda, círculo a la derecha. Aquí el círculo es tu foto.
    ------------------------------------------------------------ */
 .about-intro {
   display: flex;
@@ -778,9 +778,15 @@ a {
 
 .about-texto p:last-child { margin-bottom: 0; }
 
-/* El círculo de la foto */
+/* El círculo de la foto.
+
+   Mientras no haya foto, es un círculo gris: el hueco marcado,
+   que es más honesto que un espacio en blanco. */
 .about-foto {
-  width: 27.75rem;         /* 444px, igual que el de la portada */
+  width: 27.75rem;         /* 444px. Es tu medida del Figma del About.
+                              La portada es más grande (470) porque esa
+                              la elegiste a ojo el 22/12 con el deslizador;
+                              esta se quedó en la del Figma. */
   height: 27.75rem;
   flex-shrink: 0;
   border-radius: 50%;
@@ -788,10 +794,24 @@ a {
   overflow: hidden;
 }
 
+/* Y cuando ya hay foto, el círculo gris sobra: tu imagen YA es
+   un círculo, está compuesta así. Entra entera.
+
+   Esto es lo mismo que pasa en la portada. Recortar una imagen
+   que ya está resuelta es deshacer lo que decidiste al armarla:
+   el círculo rosa se queda sin borde y la foto sin aire. El CSS
+   solo le da el tamaño, nada más. */
+.about-foto:has(img) {
+  height: auto;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
 .about-foto img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 
@@ -981,7 +1001,7 @@ a {
 }
 
 /* El botón de enviar. Es el mismo de la portada pero relleno,
-   porque acá es la acción principal de la página. */
+   porque aquí es la acción principal de la página. */
 .boton-lleno {
   align-self: flex-start;
   border: 1.5px solid var(--rosa);
@@ -1041,7 +1061,7 @@ a {
 /* ------------------------------------------------------------
    W-1. LA LISTA DE TEXTOS
 
-   A diferencia de Work, acá NO hay grilla de tarjetas. Un texto
+   A diferencia de Work, aquí NO hay grilla de tarjetas. Un texto
    no se elige por cómo se ve: se elige leyendo el título. Por
    eso es una lista en una sola columna, angosta, igual que un
    índice de revista.
@@ -1167,6 +1187,54 @@ a {
 }
 
 
+
+/* ------------------------------------------------------------
+   Los enlaces de debajo de la descripción.
+
+   Van aquí y no en la columna de la derecha a propósito: la
+   derecha es la ficha, datos que se leen de un vistazo (fecha,
+   categorías). Esto es una acción, algo en lo que se hace clic,
+   y va pegado al texto que te da la razón para hacerlo.
+
+   Se ven como enlaces y no como botones porque no son el acto
+   principal de la página: el acto principal es mirar las
+   imágenes de abajo.
+   ------------------------------------------------------------ */
+.proyecto-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1.75rem;
+  list-style: none;
+}
+
+.proyecto-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 1.0625rem;        /* 17px */
+  color: var(--rosa);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--curva),
+              color 0.3s var(--curva);
+}
+
+.proyecto-enlaces a:hover {
+  border-bottom-color: var(--rosa);
+}
+
+/* La flechita diagonal: la convención de "esto te saca del
+   sitio". Se mueve un pelo al pasar por encima, hacia donde
+   apunta. */
+.proyecto-enlaces .flecha-enlace {
+  font-size: 0.9em;
+  transition: translate 0.3s var(--curva);
+}
+
+.proyecto-enlaces a:hover .flecha-enlace {
+  translate: 2px -2px;
+}
 /* ------------------------------------------------------------
    P2. LA GALERÍA DE IMÁGENES
 
@@ -1256,7 +1324,7 @@ a {
   padding: 2rem var(--margen);
 
   /* Los márgenes negativos recortan las separaciones generales
-     del sitio, que acá quedaban enormes: 160px contra la última
+     del sitio, que aquí quedaban enormes: 160px contra la última
      imagen y 192px contra el pie. Esto es un cierre de página,
      no una sección más, y pide ir apretado. */
   margin-top: -7rem;       /* deja unos 48px con las imágenes */
@@ -1293,7 +1361,7 @@ a {
    11. TABLET Y CELULAR
 
    Por debajo de 1100px la escala proporcional dejaría el texto
-   demasiado chico para leer, así que a partir de acá el diseño
+   demasiado chico para leer, así que a partir de aquí el diseño
    cambia de forma en vez de seguir achicándose:
    el hero se apila, los bloques se ensanchan y los tamaños
    vuelven a ser fijos.
@@ -1416,7 +1484,10 @@ a {
     padding-top: 24px;
   }
 
+  /* En el celular va arriba del texto. El alto es auto porque
+     la foto entra entera, igual que en pantalla grande. */
   .about-foto { order: -1; width: 180px; height: 180px; }
+  .about-foto:has(img) { height: auto; }
 
   /* Los dos saludos, juntos otra vez */
   .about-saludo,
@@ -1534,6 +1605,8 @@ a {
   .proyecto-titulo-grande { font-size: 30px; margin-bottom: 12px; }
 
   .proyecto-descripcion { font-size: 16px; max-width: none; }
+  .proyecto-enlaces { gap: 8px 20px; margin-top: 20px; }
+  .proyecto-enlaces a { font-size: 15px; }
 
   /* La ficha pasa a la izquierda, debajo del texto */
   .proyecto-ficha { text-align: left; padding-top: 0; }
@@ -1574,7 +1647,7 @@ a {
 /* ============================================================
    LA PÁGINA DE UN TEXTO
 
-   Acá manda una sola cosa: que se pueda leer cómodo. Por eso
+   Aquí manda una sola cosa: que se pueda leer cómodo. Por eso
    la columna es angosta, el texto más grande que en el resto
    del sitio y los renglones más separados.
    ============================================================ */
@@ -1729,7 +1802,7 @@ a {
    LAS INTERACCIONES
 
    Todo lo que se mueve al pasar el mouse o al bajar por la
-   página vive acá, junto, para poder ajustarlo de una vez.
+   página vive aquí, junto, para poder ajustarlo de una vez.
 
    Tres reglas que se siguieron en todo el bloque:
 
@@ -1941,7 +2014,7 @@ a {
    clase "visible" y suben hasta su lugar.
 
    El JavaScript solo pone una clase; todo el movimiento es de
-   acá. Si se quita este bloque, el sitio sigue funcionando.
+   aquí. Si se quita este bloque, el sitio sigue funcionando.
    ------------------------------------------------------------ */
 /* Dos duraciones distintas a propósito, y es el truco que
    más cambia cómo se siente:

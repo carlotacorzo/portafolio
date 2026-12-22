@@ -3,7 +3,7 @@
 #
 # Este archivo le dice al panel qué puedes editar y qué campos
 # tiene cada cosa. Si algún día quieres un campo nuevo, se
-# agrega acá.
+# agrega aquí.
 #
 # El formato se llama YAML. La regla principal: la sangría
 # importa, y se hace con espacios, nunca con tabulador.
@@ -27,6 +27,12 @@ public_folder: "imagenes"
 # El panel en español
 locale: "es"
 
+# La dirección de tu sitio. Sirve para dos cosas: el botón de
+# "ver el sitio" de la esquina, y que el panel sepa a dónde
+# apuntan los enlaces que escribes.
+site_url: "https://carlotacorzo.netlify.app"
+display_url: "carlotacorzo.netlify.app"
+
 
 collections:
 
@@ -40,6 +46,12 @@ collections:
     format: "json"
     create: true
     delete: true
+    # Sin la vista previa de la derecha. Decap la pone para
+    # textos con formato, donde sirve ver cómo quedan. Aquí los
+    # datos son fichas, y esa mitad de pantalla salía en blanco
+    # dejando el formulario apretado en la otra mitad.
+    editor:
+      preview: false
     files:
       - name: "lista"
         label: "Todos los proyectos"
@@ -51,6 +63,9 @@ collections:
             widget: "list"
             # Lo que se ve en la lista antes de abrir cada uno
             summary: "{{fields.titulo}} · {{fields.anio}}"
+            # Cerrados al entrar: con todos abiertos la lista
+            # medía varias pantallas y había que buscar a ojo.
+            collapsed: true
             fields:
 
               - name: "titulo"
@@ -66,13 +81,13 @@ collections:
                 label: "Año"
                 widget: "number"
                 value_type: "int"
-                hint: "Solo el número. Es lo que ordena la grilla, de más nuevo a más viejo."
+                hint: "Solo el número: 2025. Nadie lo ve. Es lo que ordena la grilla, de más nuevo a más viejo."
 
               - name: "fecha"
                 label: "Fecha como se lee"
                 widget: "string"
                 required: false
-                hint: "Por ejemplo: July 2025. Se muestra junto al título."
+                hint: "Esta sí se ve, al lado del título: July 2025. Van los dos campos porque uno ordena y el otro se lee."
 
               - name: "etiquetas"
                 label: "Categorías"
@@ -92,23 +107,40 @@ collections:
                 required: false
                 hint: "El párrafo que va arriba de la página del proyecto."
 
+              - name: "enlaces"
+                label: "Enlaces"
+                label_singular: "enlace"
+                widget: "list"
+                required: false
+                summary: "{{fields.texto}}"
+                hint: "Salen debajo de la descripción. Por ejemplo el proyecto completo en Behance, o una publicación que lo haya levantado. Si no pones ninguno, no aparece nada."
+                fields:
+                  - name: "texto"
+                    label: "Qué dice el enlace"
+                    widget: "string"
+                    hint: "Di adónde lleva, no 'ver más'. Por ejemplo: Full project on Behance, o Packaging of the World."
+                  - name: "url"
+                    label: "Dirección"
+                    widget: "string"
+                    pattern: ["^https?://.+", "Tiene que empezar con https:// y ser la dirección entera"]
+
               - name: "portada"
                 label: "Imagen de portada"
                 widget: "image"
                 required: false
-                hint: "La que se ve en la grilla de Work y en el carrusel."
-
-              - name: "visible"
-                label: "Visible en el sitio"
-                widget: "boolean"
-                default: true
-                hint: "Apágalo para esconderlo del público sin borrarlo."
+                hint: "La que se ve en la grilla de Work y en el carrusel que gira. Sin ella, el proyecto sale como un cuadro gris."
 
               - name: "imagenes"
-                label: "Imágenes del proyecto"
+                label: "Imágenes"
+                label_singular: "imagen"
                 widget: "list"
                 required: false
-                summary: "{{fields.archivo}} · {{fields.ancho}}"
+                hint: "El orden de esta lista es el orden en que se ven en la página. Se arrastran para moverlas."
+                # El ancho primero: es lo que distingue una fila
+                # de otra de un vistazo. La ruta del archivo es
+                # larga y no dice nada.
+                summary: "{{fields.ancho}} — {{fields.alt}}"
+                collapsed: true
                 fields:
                   - { name: "archivo", label: "Imagen", widget: "image" }
                   - name: "ancho"
@@ -127,6 +159,15 @@ collections:
                     hint: "Una frase. Es lo que escucha quien usa lector de pantalla y lo que lee Google."
                   - { name: "pie", label: "Pie de imagen", widget: "string", required: false }
 
+              # Al final a propósito: es el interruptor de
+              # publicar, lo último que se toca cuando el resto
+              # ya está listo.
+              - name: "visible"
+                label: "Visible en el sitio"
+                widget: "boolean"
+                default: true
+                hint: "Apágalo para esconderlo del público sin borrarlo. Sigue aquí, solo deja de verse."
+
 
   # ==========================================================
   # WRITING
@@ -144,6 +185,7 @@ collections:
             label_singular: "Entrada"
             widget: "list"
             summary: "{{fields.titulo}} · {{fields.fechaVisible}}"
+            collapsed: true
             fields:
 
               - name: "titulo"
@@ -177,7 +219,7 @@ collections:
                 label: "El texto"
                 widget: "markdown"
                 required: false
-                hint: "Puedes escribirlo acá, o escribirlo en Obsidian y pegarlo."
+                hint: "Puedes escribirlo aquí, o escribirlo en Obsidian y pegarlo."
 
               - name: "visible"
                 label: "Publicada"
