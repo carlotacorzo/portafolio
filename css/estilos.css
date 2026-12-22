@@ -466,7 +466,15 @@ a {
   width: 43.125rem;            /* 690px */
 }
 
-/* El rótulo */
+/* El rótulo.
+
+   Es lo mismo que los subtítulos de sección del About
+   (.titulo-seccion): el rotulito que nombra el bloque. Por eso
+   comparte el tratamiento de tu CV, mayúscula y separado, y el
+   gris. Está declarado junto con el otro, en el bloque A2 de
+   este archivo, para que no se desincronicen.
+
+   Aquí solo queda su tamaño, que es lo único propio. */
 .rotulo {
   font-weight: 500;
   font-size: 1.5rem;           /* 24px */
@@ -839,26 +847,51 @@ a {
   margin: 0 var(--margen);
 }
 
-/* Los subtítulos de sección: Experience, Tools.
+/* LOS ROTULITOS DE TODO EL SITIO
 
-   En mayúscula y con las letras separadas, como los de tu CV
-   (EDUCACIÓN, EXPERIENCIA LABORAL, HABILIDADES).
+   Son dos clases porque viven en sitios distintos, pero hacen
+   lo mismo: nombrar el bloque que viene debajo.
 
-   El espaciado entre letras va en em y no en píxeles: así
-   crece y se encoge junto con el tamaño de la letra, y se ve
-   igual de espaciado en el celular que en pantalla grande.
+     .titulo-seccion  →  EXPERIENCE, SKILLS, TOOLS   (About)
+     .rotulo          →  CAPABILITIES                (Inicio)
+                         SELECTED WORK               (Work)
+                         WRITING                     (Writing)
 
-   Y lleva padding a la izquierda igual que el espaciado: la
-   separación se agrega DESPUÉS de cada letra, también de la
-   última, y eso corre el texto medio espacio a la izquierda.
-   Con un texto centrado se nota. */
+   Van juntas a propósito. Por separado se desincronizan: pasó
+   el 22/12, se cambiaron los del About y los otros tres se
+   quedaron como estaban.
+
+   El tratamiento es el de los de tu CV: mayúscula, las letras
+   separadas y en gris.
+
+   EL GRIS NO ES UN DESCUIDO. Un rotulito no compite con el
+   título que nombra: si va en negro del mismo peso, se leen
+   como dos cosas igual de importantes y el ojo no sabe cuál
+   mirar primero. En gris se lee como lo que es, una etiqueta.
+
+   El espaciado va en em y no en píxeles: así crece y se encoge
+   con el tamaño de la letra, y se ve igual de separado en el
+   celular, donde estos bajan a 16px. */
+.titulo-seccion,
+.rotulo {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gris);
+}
+
+/* Y lo propio del del About: va centrado, y lleva el padding
+   que compensa el centrado.
+
+   La separación se agrega DESPUÉS de cada letra, también de la
+   última. En un texto centrado esa sobra de la derecha corre
+   todo medio espacio a la izquierda. Se compensa con el mismo
+   valor de padding. En los alineados a la izquierda no hace
+   falta: la sobra cae al final y no se ve. */
 .titulo-seccion {
   text-align: center;
   font-size: 1.5rem;       /* 24px */
   font-weight: 500;
   margin-bottom: 3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
   padding-left: 0.22em;
 }
 
