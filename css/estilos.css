@@ -138,8 +138,14 @@ html {
      portada, que lo resta para cerrar justo en el borde de
      la pantalla. Por eso es una variable y no un número
      suelto: si se escribe dos veces, se desincronizan. */
-  --bajo-la-barra: 0rem;    /* lo elegiste con el deslizador el 22/12 */
+  --bajo-la-barra: 6.25rem;   /* 80px, el mismo respiro que la portada, para que
+                                 todas las páginas arranquen a la misma distancia */
   --sobre-el-pie: 12rem;    /* el aire antes del pie, como estaba */
+
+  /* El respiro de arriba y abajo de la portada. Tu pelo y tus
+     hombros se salen del círculo, así que sin esto el pelo se
+     mete debajo de la barra. */
+  --hero-respiro: 6.25rem;   /* 80px: el pelo se sale del círculo y además el idle lo sube 24px más */
 
   /* El alto de la barra de navegación. Está acá y no solo en
      .nav porque la portada necesita restárselo para ocupar
@@ -197,7 +203,18 @@ a {
    blanco debajo. */
 .cuerpo {
   flex: 1;
-  margin-top: var(--bajo-la-barra);   /* el aire bajo la barra, el que elegiste con el deslizador */
+  margin-top: var(--bajo-la-barra);
+}
+
+/* La portada es la excepción: ya trae sus propios 80px de
+   respiro arriba (--hero-respiro), así que si se le sumara
+   este margen quedarían 160 y volvería el hueco de siempre.
+
+   El :has() lee "si lo primero que hay dentro es la portada".
+   Así la regla la aplica la página sola, sin tener que
+   acordarse de ponerle una clase al <main> del index. */
+.cuerpo:has(> .hero:first-child) {
+  margin-top: 0;
 }
 
 
@@ -269,45 +286,24 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20.1875rem;         /* 323px, el mínimo entre los dos */
   gap: clamp(2rem, 13.76vw, 20.1875rem);   /* 323px de tu Figma; se encoge solo si la pantalla es más angosta que los 1875 en que lo dibujaste */
-  /* ---- LA PORTADA OCUPA EXACTAMENTE LA PRIMERA PANTALLA ----
+  /* ---- EL ALTO LO PONE EL CONTENIDO, COMO EN TU FIGMA ----
 
-     Esta es la fórmula de Apple, leída de su CSS el 22/12.
-     Está explicada entera en la nota del vault
-     'Cómo hace Apple el scroll inmersivo'.
+     El 22/12 esto llevaba la fórmula de Apple, que estiraba la
+     portada a toda la pantalla. El problema es que tu contenido
+     mide 470 y la pantalla 914: sobraban 444px que, al estar
+     centrado, se repartían 222 arriba y 222 abajo. Ese era el
+     aire que no te gustaba, y no se iba tocando el hueco de la
+     barra, porque el hueco no lo producía.
 
-     Se lee de adentro hacia afuera:
+     Tu Figma nunca tuvo la portada a pantalla completa: el
+     Frame 16 mide 444 de alto, lo justo para el círculo.
+     Esto vuelve a eso.
 
-     1. clamp(piso, 100svh, techo)
-        Una pantalla de alto, pero nunca menos del piso ni
-        más del techo. El piso evita que en una laptop baja
-        quede aplastada; el techo, que en un monitor vertical
-        se estire a lo absurdo.
-
-     2. menos lo que va encima
-        La barra de navegación y la separación que la
-        'pagina' pone debajo de ella. Restándolas, la portada
-        termina JUSTO donde termina la pantalla. Sin esto
-        siempre asomaría un pedazo de la sección siguiente.
-
-     3. max(piso, ...)
-        Por si la resta deja un número menor que lo que tu
-        foto necesita para no meterse debajo de la barra.
-
-     ⚠️ Es svh y no vh a propósito. En el celular la barra de
-     direcciones se esconde al bajar y la ventana crece: con
-     vh la portada pega un salto. svh se calcula siempre con
-     la barra puesta, así que nunca salta. */
-  --sobre-el-hero: calc(var(--nav-alto) + var(--bajo-la-barra));
-  --hero-piso: 48.75rem;   /* 624px reales: lo que necesita tu foto */
-  --hero-techo: 1000px;
-
-  height: max(
-      var(--hero-piso),
-      clamp(var(--hero-piso), 100svh, var(--hero-techo)) - var(--sobre-el-hero)
-  );
-  padding: 0 var(--margen);
+     El padding de arriba es para tu pelo, que se sale del
+     círculo y si no se mete debajo de la barra. El de abajo
+     es el mismo, para tus hombros. */
+  padding: var(--hero-respiro) var(--margen);
 }
 
 /* La columna izquierda: la frase y, debajo, el botón */
@@ -352,8 +348,8 @@ a {
      son distintos a propósito (7s y 9s): como no coinciden,
      el movimiento nunca se repite igual y no se nota el
      bucle. Es el truco de toda animación de respiración. */
-  animation: flotar 7s ease-in-out infinite,
-             respirar 9s ease-in-out infinite;
+  animation: flotar 4.5s ease-in-out infinite,
+             respirar 6s ease-in-out infinite;
   will-change: translate, scale;
 }
 
@@ -365,14 +361,14 @@ a {
    escribieran en la misma propiedad, uno pisaría al otro. */
 @keyframes flotar {
   0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -0.625rem; }   /* 10px */
+  50%      { translate: 0 -1.5rem; }   /* 24px, exagerado el 22/12 a pedido suyo: con 10px no se notaba */
 }
 
 /* Y a la vez crece y se achica un 1.5%. Las dos juntas dan la
    sensación de que está vivo en vez de deslizándose. */
 @keyframes respirar {
   0%, 100% { scale: 1; }
-  50%      { scale: 1.015; }
+  50%      { scale: 1.035; }   /* 3.5%, antes 1.5% */
 }
 
 /* La imagen sale de la caja por arriba y por abajo, y eso
