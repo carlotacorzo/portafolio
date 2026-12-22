@@ -124,7 +124,22 @@ html {
      se achicaba con lo demás. Había el triple de aire del
      que diseñaste.
      El carrusel NO lo usa: sus piezas tocan el borde. */
-  --margen: 14.75rem;   /* 236px a tamaño Figma */
+  --margen: clamp(1.5rem, 12.6vw, 18.4375rem);   /* 236px reales, los que elegiste; se encogen bajo 1875 de ancho */
+
+  /* Los dos huecos verticales de la página.
+
+     Antes eran uno solo, un 'gap' en .pagina. Pero .pagina
+     tiene tres hijos (la barra, el contenido y el pie) y un
+     gap en flex se aplica ENTRE TODOS: el mismo número
+     separaba arriba y abajo, así que no se podía tocar uno
+     sin mover el otro. Ahora cada hueco es un margen suyo.
+
+     ⚠️ --bajo-la-barra lo usa también la fórmula de la
+     portada, que lo resta para cerrar justo en el borde de
+     la pantalla. Por eso es una variable y no un número
+     suelto: si se escribe dos veces, se desincronizan. */
+  --bajo-la-barra: 0rem;    /* lo elegiste con el deslizador el 22/12 */
+  --sobre-el-pie: 12rem;    /* el aire antes del pie, como estaba */
 
   /* El alto de la barra de navegación. Está acá y no solo en
      .nav porque la portada necesita restárselo para ocupar
@@ -171,7 +186,7 @@ a {
 .pagina {
   display: flex;
   flex-direction: column;
-  gap: 12rem;              /* 192px */
+  gap: 0;   /* cada hueco va por su cuenta: .cuerpo pone el de arriba y .pie el de abajo */
   width: 100%;
   min-height: 100vh;       /* al menos tan alta como la ventana */
 }
@@ -180,7 +195,10 @@ a {
    pegado abajo aunque la página tenga poco contenido. Sin esto,
    en Contact el pie quedaba a media pantalla con un hueco
    blanco debajo. */
-.cuerpo { flex: 1; }
+.cuerpo {
+  flex: 1;
+  margin-top: var(--bajo-la-barra);   /* el aire bajo la barra, el que elegiste con el deslizador */
+}
 
 
 /* ------------------------------------------------------------
@@ -252,7 +270,7 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 20.1875rem;         /* 323px, el mínimo entre los dos */
-
+  gap: clamp(2rem, 13.76vw, 20.1875rem);   /* 323px de tu Figma; se encoge solo si la pantalla es más angosta que los 1875 en que lo dibujaste */
   /* ---- LA PORTADA OCUPA EXACTAMENTE LA PRIMERA PANTALLA ----
 
      Esta es la fórmula de Apple, leída de su CSS el 22/12.
@@ -281,8 +299,8 @@ a {
      direcciones se esconde al bajar y la ventana crece: con
      vh la portada pega un salto. svh se calcula siempre con
      la barra puesta, así que nunca salta. */
-  --sobre-el-hero: calc(var(--nav-alto) + 12rem);
-  --hero-piso: 37rem;      /* 474px: lo que necesita tu foto */
+  --sobre-el-hero: calc(var(--nav-alto) + var(--bajo-la-barra));
+  --hero-piso: 48.75rem;   /* 624px reales: lo que necesita tu foto */
   --hero-techo: 1000px;
 
   height: max(
@@ -298,7 +316,7 @@ a {
   flex-direction: column;
   align-items: flex-start;   /* el botón no se estira */
   gap: 3rem;
-  flex-shrink: 0;
+  min-width: 0;   /* deja que la frase se angoste en pantallas menores a 1875, para que el círculo no se salga */
 }
 
 .hero-texto {
@@ -326,8 +344,8 @@ a {
    8% más chica, porque tu pelo y tus hombros ocupan alto
    por fuera del círculo. */
 .hero-circulo {
-  width: 29.375rem;        /* 470px, el que elegiste el 22/12 */
-  height: 29.375rem;
+  width: 36.71875rem;      /* 470px reales, el que elegiste el 22/12 */
+  height: 36.71875rem;
   flex-shrink: 0;
 
   /* El idle: flota despacio, para siempre. Los dos tiempos
@@ -514,6 +532,7 @@ a {
    Figma, Frame 3: idéntico a la nav, con los textos en gris.
    ------------------------------------------------------------ */
 .pie {
+  margin-top: var(--sobre-el-pie);   /* el aire antes del pie, aparte del de arriba */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1289,7 +1308,7 @@ a {
 
   :root { --margen: 24px; }
 
-  .pagina { gap: 64px; }
+  :root { --sobre-el-pie: 64px; }   /* en celular el pie se separa menos */
 
   .cuerpo { gap: 64px; }
 
