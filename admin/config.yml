@@ -170,6 +170,58 @@ collections:
 
 
   # ==========================================================
+  # ILUSTRACIONES
+  #
+  # La pestaña Illustration del sitio. Es a propósito más
+  # pequeña que la de proyectos: una ilustración es una imagen
+  # y un nombre, no un caso que contar.
+  # ==========================================================
+  - name: "ilustraciones"
+    label: "Ilustraciones"
+    label_singular: "Ilustración"
+    editor:
+      preview: false
+    files:
+      - name: "lista"
+        label: "Todas las ilustraciones"
+        file: "datos/ilustraciones.json"
+        fields:
+          - name: "ilustraciones"
+            label: "Ilustraciones"
+            label_singular: "ilustración"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            collapsed: true
+            # El orden de esta lista es el orden en que se ven en
+            # la página. Se arrastran de la barrita de arriba de
+            # cada ficha para moverlas.
+            hint: "El orden de la lista es el orden de la galería. Arrastra una ficha por la barrita gris de arriba para moverla. La primera es la que más se ve, así que conviene que sea la mejor."
+            fields:
+
+              - name: "titulo"
+                label: "Nombre"
+                widget: "string"
+                hint: "Es lo único que se lee debajo del dibujo, así que conviene que diga algo. Si la pieza no tiene nombre, sirve decir qué es: Retrato de mi abuela."
+
+              - name: "imagen"
+                label: "La ilustración"
+                widget: "image"
+                # Las ilustraciones van a su propia carpeta y no
+                # al montón de imagenes/. Con treinta piezas, el
+                # buscador de imágenes del panel se vuelve un
+                # pajar si todo está junto.
+                media_folder: "/imagenes/ilustraciones"
+                public_folder: "/imagenes/ilustraciones"
+                hint: "Se ve entera, sin recortarse: da igual si es vertical, cuadrada o panorámica. Guárdala en JPG al 80%, máximo 2000px de lado y menos de 500 KB. Si pesa más, la galería tarda en abrir y quien mira se va antes de llegar abajo."
+
+              - name: "visible"
+                label: "Visible en el sitio"
+                widget: "boolean"
+                default: true
+                hint: "Apágalo para esconderla del público sin borrarla. Sirve para dejar preparada una serie y soltarla toda junta."
+
+
+  # ==========================================================
   # WRITING
   # ==========================================================
   - name: "writing"

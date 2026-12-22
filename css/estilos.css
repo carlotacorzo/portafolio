@@ -450,18 +450,24 @@ a {
    Figma, Frame 18: alto 258, padding lateral 80, el bloque
    pegado a la derecha. Frame 6: ancho 690, gap 24 entre partes.
    ------------------------------------------------------------ */
+/* Centrado, siguiendo tu prototipo del 22/12. Antes iba
+   pegado a la derecha. */
 .capacidades {
   display: flex;
-  justify-content: flex-end;   /* pegado a la derecha */
+  justify-content: center;
   align-items: center;
-  height: 16.125rem;           /* 258px */
-  padding: 0 var(--margen);
+  /* Era height fija. Pasó a min-height el 22/12, cuando entró
+     la frase del hilo: con alto fijo, el párrafo nuevo se
+     salía del bloque y se montaba sobre el botón. */
+  min-height: 16.125rem;       /* 258px */
+  padding: 2rem var(--margen);
 }
 
 .capacidades-bloque {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 1.5rem;                 /* 24px */
   width: 43.125rem;            /* 690px */
 }
@@ -489,8 +495,23 @@ a {
   line-height: 2.4375rem;      /* 39px */
 }
 
-/* La separación entre las dos frases, dentro del mismo bloque */
+/* La separación entre las frases, dentro del mismo bloque */
 .capacidades .frase-1 { margin-bottom: 1rem; }  /* 16px */
+
+/* LA FRASE DEL HILO
+
+   Es la que explica que las cinco disciplinas son el mismo
+   trabajo. Va más chica y en gris a propósito: si saliera del
+   mismo tamaño que la lista, serían dos titulares peleándose.
+   Aquí es la que da sentido a la de arriba, así que tiene que
+   leerse: 24 y no 20, y un gris más oscuro que el del pie. */
+.capacidades p.frase-hilo {
+  font-size: 1.5rem;           /* 24px */
+  line-height: 2rem;           /* 32px */
+  color: #5A5A5A;              /* más oscuro que --gris: es para leer, no para el pie */
+  margin: 0 auto 1rem;         /* el auto la centra dentro del bloque */
+  max-width: 36rem;            /* 576px, para que no se estire */
+}
 
 
 /* ------------------------------------------------------------
@@ -838,14 +859,18 @@ a {
 
 
 /* ------------------------------------------------------------
-   A2. LAS LÍNEAS SEPARADORAS Y LOS TÍTULOS DE SECCIÓN
+   A2. LOS TÍTULOS DE SECCIÓN
+
+   Aquí vivían también las líneas horizontales que separaban los
+   bloques del About. Se quitaron el 22/12: con el aire entre
+   secciones ya se entiende dónde termina una y empieza la otra,
+   y una línea que no hace falta es ruido.
+
+   Para traerlas de vuelta: un <hr class="separador"> entre
+   sección y sección, y la regla
+   .separador { height: 1px; background: #E0E0E0; border: none;
+                margin: 0 var(--margen); }
    ------------------------------------------------------------ */
-.separador {
-  height: 1px;
-  background: #E0E0E0;
-  border: none;
-  margin: 0 var(--margen);
-}
 
 /* LOS ROTULITOS DE TODO EL SITIO
 
@@ -1443,6 +1468,355 @@ a {
 .nav-proyectos .vacio { flex: 1; }
 
 
+
+/* ------------------------------------------------------------
+   EL BLOQUE DE ILUSTRACIÓN DE LA PORTADA
+
+   La segunda puerta del home. El texto a la izquierda y un
+   montoncito de dibujos a la derecha.
+
+   El montoncito lo arma js/sitio.js con las tres primeras
+   ilustraciones cargadas. Si no hay ninguna, el div queda
+   vacío y esta regla no dibuja nada: no hay cuadritos grises
+   esperando contenido, que es lo que delata un sitio a medio
+   hacer.
+   ------------------------------------------------------------ */
+.ilustra-invita {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 8vw, 6rem);
+  padding: 4rem var(--margen) 6rem;
+}
+
+.ilustra-invita-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;                   /* 16px */
+  max-width: 36rem;            /* 576px */
+  min-width: 0;
+}
+
+.ilustra-invita-texto .frase-1 {
+  font-size: 2rem;             /* 32px */
+  line-height: 2.4375rem;      /* 39px */
+}
+
+.ilustra-invita-texto p:not(.rotulo):not(.frase-1) {
+  font-size: 1.25rem;          /* 20px */
+  line-height: 1.75rem;        /* 28px */
+  color: var(--gris);
+}
+
+/* El botón necesita un poco de aire extra: viene pegado al
+   párrafo gris y el gap de 16 le queda corto. */
+.ilustra-invita-texto .boton { margin-top: 1rem; }
+
+/* EL MONTONCITO
+
+   Tres dibujos apilados, ligeramente girados, como papeles
+   sobre una mesa. El de adelante va derecho; los de atrás,
+   torcidos para los dos lados.
+
+   Cada uno conserva SU proporción: ancho fijo y alto
+   automático. Así una vertical se ve vertical y una
+   panorámica se ve panorámica, sin recortar nada. Que el
+   montoncito quede disparejo es justamente lo que lo hace
+   parecer una pila de verdad. */
+/* Mientras no haya ninguna ilustración cargada, el div queda
+   vacío y :empty lo saca de la página. Sin esto reservaría sus
+   368px igual y el bloque tendría un hueco al lado del texto,
+   que es justo lo que delata un sitio a medio hacer. */
+.ilustra-invita-pila:empty { display: none; }
+
+.ilustra-invita-pila {
+  position: relative;
+  flex-shrink: 0;
+  width: 29rem;                /* 464px */
+  height: 23rem;               /* 368px */
+}
+
+.ilustra-invita-pila img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12.5rem;              /* 200px */
+  height: auto;
+  max-height: 20rem;           /* 320px, para que una muy alta no se desborde */
+  object-fit: contain;
+  display: block;
+  background: var(--papel);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+/* El de más atrás, girado a la izquierda */
+.ilustra-invita-pila img:nth-child(1) {
+  transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
+}
+
+/* El del medio, girado a la derecha */
+.ilustra-invita-pila img:nth-child(2) {
+  transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
+}
+
+/* El de adelante, derecho y encima de los otros dos */
+.ilustra-invita-pila img:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(-1deg);
+  z-index: 1;
+}
+
+/* AL PASAR EL MOUSE: la pila se abre
+
+   Los tres se separan y se enderezan, como cuando alguien
+   abre un abanico de fotos sobre la mesa para verlas todas.
+
+   Solo se mueven transform y opacity, que son las dos cosas
+   que el navegador puede animar sin volver a calcular la
+   página. Si aquí se animaran ancho o posición, el bloque
+   entero se recalcularía en cada cuadro y se notaría el
+   tirón, sobre todo en una laptop con la batería baja.
+
+   200ms y ease-out: arranca rápido y frena suave, que es como
+   se mueven las cosas con peso. Nada de rebote. */
+.ilustra-invita-pila img {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ilustra-invita-pila:hover img:nth-child(1) {
+  transform: translate(-50%, -50%) translateX(-8.25rem) rotate(-3deg);
+}
+
+.ilustra-invita-pila:hover img:nth-child(2) {
+  transform: translate(-50%, -50%) translateX(8.25rem) rotate(3deg);
+}
+
+.ilustra-invita-pila:hover img:nth-child(3) {
+  transform: translate(-50%, -50%) translateY(-0.75rem) rotate(0deg);
+}
+
+/* En una pantalla táctil no hay "pasar el mouse": el hover se
+   queda pegado después de tocar. Por eso la apertura solo
+   existe donde hay un puntero de verdad. */
+@media (hover: none) {
+  .ilustra-invita-pila:hover img:nth-child(1),
+  .ilustra-invita-pila:hover img:nth-child(2),
+  .ilustra-invita-pila:hover img:nth-child(3) {
+    transform: none;
+  }
+  .ilustra-invita-pila:hover img:nth-child(1) {
+    transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
+  }
+  .ilustra-invita-pila:hover img:nth-child(2) {
+    transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
+  }
+  .ilustra-invita-pila:hover img:nth-child(3) {
+    transform: translate(-50%, -50%) rotate(-1deg);
+  }
+}
+
+
+/* ============================================================
+   LA PÁGINA ILLUSTRATION
+
+   Una rejilla de dibujos y un visor. Nada más, a propósito.
+
+   POR QUÉ NO SE PARECE A WORK:
+   Work lleva a una página por proyecto, donde hay un caso que
+   contar. Aquí no hay caso: hay un dibujo que mirar. Mandar a
+   otra página para ver una imagen es un paso de más, y en una
+   galería los pasos de más se pagan, porque la gente mira diez
+   seguidas o ninguna.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   I1. LA REJILLA
+
+   Celdas del mismo tamaño, y la ilustración centrada dentro sin
+   recortarse. El marco NO se dibuja: es blanco como la página,
+   así que el aire que le sobra a una vertical no se ve como un
+   hueco, se ve como aire.
+
+   Es la diferencia entre poner la obra dentro de una caja y
+   dejarle sitio. Lo segundo es lo que hace una galería.
+   ------------------------------------------------------------ */
+.ilustraciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem 3rem;
+  padding: 0 var(--margen);
+}
+
+/* Cada pieza es un <button> y no un <a>: no lleva a ninguna
+   dirección, abre el visor en esta misma página. Decirlo así
+   en el HTML es lo que hace que funcione con el teclado y que
+   un lector de pantalla lo anuncie como lo que es.
+
+   Y por eso hay que deshacerle a mano el aspecto de botón. */
+.ilustracion {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.ilustracion-marco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.ilustracion-marco img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Al pasar el mouse, la ilustración crece un pelo. Un 3% no se
+   ve como una animación: se siente como que la pieza responde.
+   Es lo único que se mueve en toda la página. */
+.ilustracion:hover .ilustracion-marco img,
+.ilustracion:focus-visible .ilustracion-marco img {
+  transform: scale(1.03);
+}
+
+.ilustracion-titulo {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.125rem;     /* 18px */
+  line-height: 1.4;
+}
+
+/* El foco del teclado, visible. Sin esto, quien navega con el
+   tabulador no sabe en qué dibujo está. */
+.ilustracion:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 8px;
+}
+
+
+/* ------------------------------------------------------------
+   I2. EL VISOR
+
+   La pantalla que se abre al hacer clic.
+
+   El fondo es casi negro y no negro puro: con negro puro, un
+   dibujo de líneas oscuras se pierde contra el borde. Un
+   #111 deja que la pieza siga teniendo contorno.
+   ------------------------------------------------------------ */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* [hidden] en un elemento con display:flex no hace nada: el
+   display le gana. Hay que decirlo a mano. */
+.visor[hidden] { display: none; }
+
+/* Mientras el visor está abierto, la página de atrás no se
+   mueve. Si no, la rueda del mouse la desplaza por debajo y al
+   cerrar apareces en otro sitio. */
+body.visor-abierto { overflow: hidden; }
+
+.visor-marco {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* La imagen nunca pasa de la pantalla, ni de ancho ni de alto.
+   El 100svh menos el sitio del pie y del respiro es lo que la
+   mantiene entera sin tener que desplazar. */
+.visor-imagen {
+  max-width: 100%;
+  max-height: calc(100svh - 11rem);
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.visor-pie {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  color: #FFFFFF;
+  font-size: 1.125rem;     /* 18px */
+}
+
+.visor-cuenta {
+  color: #888888;
+  font-size: 0.9375rem;    /* 15px */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Los botones del visor. Transparentes, blancos, sin caja: la
+   caja se la da el fondo negro. */
+.visor-cerrar,
+.visor-flecha {
+  position: absolute;
+  appearance: none;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.5rem 1rem;
+  opacity: 0.7;
+  transition: opacity 150ms ease-out;
+}
+
+.visor-cerrar:hover,
+.visor-flecha:hover,
+.visor-cerrar:focus-visible,
+.visor-flecha:focus-visible { opacity: 1; }
+
+.visor-cerrar {
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.visor-flecha {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 4rem;
+}
+
+.visor-antes  { left: 1rem; }
+.visor-despues { right: 1rem; }
+
+.visor-flecha[hidden] { display: none; }
+
+.visor-cerrar:focus-visible,
+.visor-flecha:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 4px;
+}
+
 /* ------------------------------------------------------------
    11. TABLET Y CELULAR
 
@@ -1504,9 +1878,53 @@ a {
 
   .marquee-item { width: 180px; height: 180px; margin-right: 16px; }
 
-  /* El bloque de capacidades pasa a ocupar todo el ancho */
-  .capacidades { height: auto; justify-content: flex-start; }
+  /* El bloque de diseño pasa a ocupar todo el ancho, y suelta
+     el alto mínimo que tiene en escritorio. */
+  .capacidades {
+    min-height: 0;
+    padding: 0 var(--margen);
+  }
 
+  .capacidades p.frase-hilo { font-size: 17px; line-height: 25px; }
+
+  /* EL BLOQUE DE ILUSTRACIÓN, APILADO
+
+     El montoncito pasa arriba (order: -1), como el círculo del
+     hero: en una pantalla angosta, la imagen primero y el texto
+     después se lee mejor que al revés. */
+  .ilustra-invita {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 48px var(--margen) 56px;
+  }
+
+  .ilustra-invita-texto { max-width: 100%; }
+
+  .ilustra-invita-texto .frase-1 { font-size: 20px; line-height: 26px; }
+
+  .ilustra-invita-texto p:not(.rotulo):not(.frase-1) {
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .ilustra-invita-pila {
+    order: -1;
+    align-self: center;
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+  }
+
+  .ilustra-invita-pila img { width: 140px; max-height: 190px; }
+
+  .ilustra-invita-pila img:nth-child(1) {
+    transform: translate(-50%, -50%) translateX(-52px) rotate(-8deg);
+  }
+
+  .ilustra-invita-pila img:nth-child(2) {
+    transform: translate(-50%, -50%) translateX(52px) rotate(7deg);
+  }
   .capacidades-bloque { width: 100%; gap: 20px; }
 
   .rotulo { font-size: 16px; }
@@ -1623,6 +2041,36 @@ a {
   .tools li { transform: none !important; }
 
 
+
+  /* ----- La galería de ilustración en pantalla angosta ----- */
+
+  /* Dos columnas y no una: con una sola, cada dibujo ocupa toda
+     la pantalla y hay que desplazar una barbaridad para ver
+     seis. Con dos se abarca el conjunto, que es lo que hace que
+     alguien siga bajando. */
+  .ilustraciones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 16px;
+  }
+
+  .ilustracion-titulo { font-size: 15px; margin-top: 10px; }
+
+  /* El visor, con menos respiro alrededor: en el celular la
+     pantalla es el recurso escaso. */
+  .visor { padding: 12px; }
+
+  .visor-imagen { max-height: calc(100svh - 160px); }
+
+  .visor-pie { font-size: 15px; }
+
+  /* Las flechas, más chicas y pegadas al borde. Aquí además se
+     puede deslizar el dedo, así que son el camino de respaldo,
+     no el principal. */
+  .visor-flecha { font-size: 40px; padding: 8px; }
+  .visor-antes  { left: 0; }
+  .visor-despues { right: 0; }
+
+  .visor-cerrar { top: 8px; right: 8px; font-size: 32px; }
   /* ----- La página Contact en pantalla angosta ----- */
 
   .contacto-intro {
@@ -2167,6 +2615,19 @@ a {
      quieto, en su sitio y a su tamaño. */
   .hero-circulo { animation: none; translate: none; scale: 1; }
 
+  /* El montoncito de ilustraciones no se abre al pasar el
+     mouse: se queda como está. Se sigue pudiendo entrar por
+     el botón, que es lo que de verdad hace falta. */
+  .ilustra-invita-pila:hover img:nth-child(1) {
+    transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
+  }
+  .ilustra-invita-pila:hover img:nth-child(2) {
+    transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
+  }
+  .ilustra-invita-pila:hover img:nth-child(3) {
+    transform: translate(-50%, -50%) rotate(-1deg);
+  }
+
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
@@ -2185,5 +2646,6 @@ a {
   .pieza:hover .pieza-imagen,
   .marquee-item:hover,
   .galeria figure:hover,
+  .ilustracion:hover .ilustracion-marco img,
   .nav-logo:hover { transform: none; }
 }

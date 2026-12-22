@@ -423,7 +423,170 @@ async function pintarTexto() {
 
 
 /* ------------------------------------------------------------
-   10. APARECER AL BAJAR
+   10. LA GALERÍA DE ILUSTRACIÓN
+
+   Dos cosas: la rejilla de miniaturas, y el visor que se abre
+   al hacer clic en una.
+
+   Por qué está separado de la grilla de Work: Work lleva a una
+   página por proyecto, donde hay un caso que contar. Aquí no hay
+   nada que contar, hay un dibujo que mirar. Mandar a otra
+   página para ver una imagen es un paso de más.
+   ------------------------------------------------------------ */
+
+/* Las piezas, en el orden en que se van a ver. Se guarda aquí
+   arriba porque el visor necesita saber cuál es la siguiente, y
+   para eso tiene que conocer la lista entera, no solo la que
+   abriste. */
+let ILUSTRACIONES = [];
+let indiceAbierto = -1;
+
+
+async function pintarIlustraciones() {
+  const zona = document.getElementById('ilustraciones');
+  if (!zona) return;   // no estamos en Illustration
+
+  let datos;
+  try {
+    datos = await datosDe('datos/ilustraciones.json');
+  } catch (e) {
+    // Todavía no existe el archivo: lo crea el panel la primera
+    // vez que guardes una ilustración. No es un error.
+    datos = null;
+  }
+
+  ILUSTRACIONES = ((datos && datos.ilustraciones) || [])
+    .filter(i => i && i.visible && i.imagen);
+
+  if (!ILUSTRACIONES.length) {
+    zona.innerHTML = '<p class="sin-resultados">Nothing here yet. Come back soon.</p>';
+    return;
+  }
+
+  zona.innerHTML = ILUSTRACIONES.map((i, n) => `
+    <button class="ilustracion" type="button" data-n="${n}">
+      <span class="ilustracion-marco">
+        <img src="${limpio(i.imagen)}" alt="${limpio(i.titulo)}" loading="lazy" decoding="async">
+      </span>
+      <span class="ilustracion-titulo">${limpio(i.titulo)}</span>
+    </button>
+  `).join('');
+
+  /* Un solo escuchador para toda la rejilla, en vez de uno por
+     miniatura. Se llama delegación: el clic burbujea hasta aquí
+     y se mira de cuál salió. Con treinta dibujos son treinta
+     escuchadores menos. */
+  zona.addEventListener('click', (e) => {
+    const boton = e.target.closest('.ilustracion');
+    if (boton) abrirVisor(Number(boton.dataset.n));
+  });
+
+  conectarVisor();
+}
+
+
+/* ------------------------------------------------------------
+   EL VISOR
+   ------------------------------------------------------------ */
+function abrirVisor(n) {
+  const visor = document.getElementById('visor');
+  if (!visor || !ILUSTRACIONES.length) return;
+
+  // El resto va dando la vuelta: después de la última viene la
+  // primera. El % de JavaScript devuelve negativo con números
+  // negativos, por eso se suma el largo antes.
+  const largo = ILUSTRACIONES.length;
+  indiceAbierto = ((n % largo) + largo) % largo;
+
+  const pieza = ILUSTRACIONES[indiceAbierto];
+
+  document.getElementById('visor-imagen').src = pieza.imagen;
+  document.getElementById('visor-imagen').alt = pieza.titulo || '';
+  document.getElementById('visor-titulo').textContent = pieza.titulo || '';
+  document.getElementById('visor-cuenta').textContent = (indiceAbierto + 1) + ' / ' + largo;
+
+  // Con una sola pieza, las flechas no llevan a ningún lado
+  const hayVarias = largo > 1;
+  document.getElementById('visor-antes').hidden = !hayVarias;
+  document.getElementById('visor-despues').hidden = !hayVarias;
+
+  visor.hidden = false;
+  visor.setAttribute('aria-hidden', 'false');
+
+  // Se bloquea el desplazamiento de la página de atrás: si no,
+  // al rodar la rueda se mueve la página detrás del visor y al
+  // cerrarlo estás en otro sitio.
+  document.body.classList.add('visor-abierto');
+
+  // El foco al botón de cerrar: quien navega con el teclado
+  // tiene que entrar al visor, no quedarse detrás de él.
+  document.getElementById('visor-cerrar').focus();
+}
+
+
+function cerrarVisor() {
+  const visor = document.getElementById('visor');
+  if (!visor || visor.hidden) return;
+
+  visor.hidden = true;
+  visor.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('visor-abierto');
+
+  // Se devuelve el foco a la miniatura de donde salió, para no
+  // dejar a quien usa teclado al principio de la página.
+  const vuelta = document.querySelector('.ilustracion[data-n="' + indiceAbierto + '"]');
+  if (vuelta) vuelta.focus();
+
+  indiceAbierto = -1;
+}
+
+
+function conectarVisor() {
+  const visor = document.getElementById('visor');
+  if (!visor || visor.dataset.conectado) return;
+  visor.dataset.conectado = 'si';   // que no se conecte dos veces
+
+  document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+  document.getElementById('visor-antes').addEventListener('click', () => abrirVisor(indiceAbierto - 1));
+  document.getElementById('visor-despues').addEventListener('click', () => abrirVisor(indiceAbierto + 1));
+
+  /* Clic en el fondo negro: cierra. Pero solo si el clic fue en
+     el fondo mismo, no en la imagen ni en los botones; por eso
+     se comprueba que el objetivo sea el visor. */
+  visor.addEventListener('click', (e) => {
+    if (e.target === visor) cerrarVisor();
+  });
+
+  /* El teclado. Esc cierra y las flechas pasan de una a otra:
+     es lo que la mano intenta sin que nadie se lo diga. */
+  document.addEventListener('keydown', (e) => {
+    if (visor.hidden) return;
+    if (e.key === 'Escape') cerrarVisor();
+    if (e.key === 'ArrowLeft') abrirVisor(indiceAbierto - 1);
+    if (e.key === 'ArrowRight') abrirVisor(indiceAbierto + 1);
+  });
+
+  /* Deslizar en el celular. Se mide de dónde a dónde fue el
+     dedo: si recorrió más de 50px en horizontal, cuenta como
+     pasar de página. Menos de eso suele ser un toque torcido. */
+  let partida = null;
+  visor.addEventListener('touchstart', (e) => {
+    partida = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  visor.addEventListener('touchend', (e) => {
+    if (partida === null) return;
+    const recorrido = e.changedTouches[0].clientX - partida;
+    if (Math.abs(recorrido) > 50) {
+      abrirVisor(indiceAbierto + (recorrido < 0 ? 1 : -1));
+    }
+    partida = null;
+  }, { passive: true });
+}
+
+
+/* ------------------------------------------------------------
+   11. APARECER AL BAJAR
 
    Los bloques entran suavemente cuando aparecen en pantalla.
 
@@ -472,17 +635,65 @@ function activarRevelado() {
 
 
 /* ------------------------------------------------------------
-   11. ARRANCAR
+   10b. EL MONTONCITO DE LA PORTADA
+
+   El bloque de ilustración del home lleva tres dibujos
+   apilados a la derecha. Salen del mismo archivo que la
+   galería, así que se actualizan solos: ella sube una
+   ilustración nueva y, si queda entre las tres primeras, el
+   home la muestra sin tocar nada.
+
+   Si todavía no hay ninguna, esta función no escribe nada y
+   el bloque se queda con su texto. Es mejor que un cuadrito
+   gris esperando: el hueco vacío delata el sitio a medio
+   hacer, la ausencia no se nota.
+   ------------------------------------------------------------ */
+async function pintarPilaDeIlustraciones() {
+  const pila = document.getElementById('ilustra-pila');
+  if (!pila) return;   // no estamos en la portada
+
+  let datos;
+  try {
+    datos = await datosDe('datos/ilustraciones.json');
+  } catch (e) {
+    return;   // todavía no hay archivo, y no es un error
+  }
+
+  const tres = ((datos && datos.ilustraciones) || [])
+    .filter(i => i && i.visible && i.imagen)
+    .slice(0, 3);
+
+  if (!tres.length) return;
+
+  /* El alt va vacío: es decoración. El bloque ya dice de qué
+     trata, y el botón de al lado lleva a verlas con su nombre.
+     Un lector de pantalla no gana nada leyendo tres títulos
+     sueltos aquí. */
+  pila.innerHTML = tres.map(i =>
+    `<img src="${limpio(i.imagen)}" alt="" loading="lazy" decoding="async">`
+  ).join('');
+}
+
+
+/* ------------------------------------------------------------
+   12. ARRANCAR
    Se ejecutan todos; cada uno comprueba si le toca.
    ------------------------------------------------------------ */
 
 // Los que pintan contenido devuelven una promesa: hay que
 // esperarlos antes de revelar, porque si no las tarjetas de
 // Work todavía no existirían cuando el vigilante mire.
-Promise.all([
+//
+// allSettled y no all: all se rinde en cuanto UNO falla, y
+// entonces el revelado no llega a correr. Con allSettled, si
+// un archivo de datos faltara, esa parte de la página se queda
+// vacía pero el resto del sitio sigue entero.
+Promise.allSettled([
   pintarGrilla(),
   pintarCarrusel(),
   pintarProyecto(),
   pintarWriting(),
-  pintarTexto()
+  pintarTexto(),
+  pintarIlustraciones(),
+  pintarPilaDeIlustraciones()
 ]).then(activarRevelado);

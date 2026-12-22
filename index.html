@@ -53,6 +53,7 @@
     <a href="index.html" class="nav-logo">Carlota Corzo</a>
     <ul class="nav-links">
       <li><a href="work.html">Work</a></li>
+      <li><a href="illustration.html">Illustration</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="writing.html">Writing</a></li>
@@ -71,17 +72,11 @@
       <div class="hero-izq">
 
         <p class="hero-texto">
-          I&rsquo;m a <strong>graphic designer</strong> specializing in
+          <strong>Graphic designer</strong> specializing in
           <strong class="acento">UX/UI.</strong>
           I design things meant to make someone&rsquo;s life a little
           <strong>easier.</strong>
         </p>
-
-        <!-- El botón principal de la página. Va aquí arriba y no
-             abajo porque es lo primero que alguien quiere hacer:
-             mirar el trabajo. El de "Start a project" viene
-             después, cuando ya lo vio. -->
-        <a href="work.html" class="boton">See my work<span class="flecha">&#8250;</span></a>
 
       </div>
       <!-- <strong> pone la negrita, la clase "acento" pinta de rosa,
@@ -102,20 +97,57 @@
 
 
     <!-- ==========================================================
-         2. EL MARQUEE
+         2. DESIGN
+         Bloque pegado a la derecha, como en tu Figma.
+
+         Se llamaba "Capabilities" y decía "...motion and
+         illustration". La ilustración salió de esta lista el
+         22/12, cuando pasó a tener su propio bloque abajo: si
+         estuviera en los dos sitios, la página la ofrecería dos
+         veces y en dos tamaños distintos, y la segunda vez
+         contradiría a la primera.
+
+         Subió por encima del carrusel el 22/12, siguiendo el
+         prototipo: primero se dice qué se hace y después se
+         muestra. Antes era al revés.
+         ========================================================== -->
+    <section class="capacidades">
+      <div class="capacidades-bloque">
+
+        <p class="rotulo">Design</p>
+
+        <div>
+          <p class="frase-1">
+            I work across UX/UI, branding, editorial, packaging
+            and motion.
+          </p>
+          <p class="frase-hilo">
+            They look like different jobs, but they&rsquo;re the same
+            one: understanding what someone needs to say, and
+            finding the form that says it.
+          </p>
+          <p>Have something in mind?</p>
+        </div>
+
+        <a href="contact.html" class="boton">Start a project</a>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         3. EL MARQUEE
          Los trabajos deslizándose en bucle.
 
-         ⚠️ La lista está escrita DOS VECES, idéntica. Así funciona
-         el truco (está explicado en el CSS, bloque 7).
-         Si agregas una pieza, agrégala EN LAS DOS COPIAS o el
-         bucle salta.
-         ========================================================== -->
-    <!-- ==========================================================
-         EL MARQUEE
          La pista está vacía a propósito: las piezas salen de
          datos/proyectos.json y las arma js/sitio.js, en las dos
          copias que necesita el bucle. Ya no hay que acordarse
          de agregar nada dos veces.
+
+         Cada pieza es un enlace a su proyecto. Ahora que el
+         hero se quedó sin botón, este carrusel es la única
+         forma de entrar al trabajo desde el cuerpo de la
+         página, así que no es decoración.
          ========================================================== -->
     <section class="marquee">
       <div class="marquee-pista" id="marquee-pista"></div>
@@ -123,26 +155,41 @@
 
 
     <!-- ==========================================================
-         3. CAPABILITIES
-         Bloque pegado a la derecha, como en tu Figma.
+         4. ILLUSTRATION
+         La otra puerta de la página. El texto pone el
+         pensamiento adelante (concepto y dirección de arte) y
+         recién después el dibujo, porque es el orden en que
+         pasan las cosas y porque es lo que la diferencia.
+
+         El montoncito de la derecha lo arma js/sitio.js con las
+         tres primeras ilustraciones que haya cargado. Si todavía
+         no hay ninguna, no se dibuja nada y el bloque se queda
+         solo con su texto, sin huecos grises.
          ========================================================== -->
-    <section class="capacidades">
-      <div class="capacidades-bloque">
+    <section class="ilustra-invita">
 
-        <p class="rotulo">Capabilities</p>
+      <div class="ilustra-invita-texto">
 
-        <div>
-          <p class="frase-1">
-            I work across UX/UI, branding, editorial, packaging,
-            motion and illustration.
-          </p>
-          <p>Have something good in mind?</p>
-        </div>
+        <p class="rotulo">Illustration</p>
 
-        <a href="contact.html" class="boton">Start a project</a>
+        <p class="frase-1">
+          Before there&rsquo;s a drawing there&rsquo;s an idea, so
+          concept and art direction come first.
+        </p>
+        <p>
+          Books, campaigns, packaging, a portrait for someone. If
+          you have something in mind, tell me and we&rsquo;ll figure
+          out what it should look like.
+        </p>
+
+        <a href="illustration.html" class="boton">See the illustrations<span class="flecha">&#8250;</span></a>
 
       </div>
+
+      <div class="ilustra-invita-pila" id="ilustra-pila"></div>
+
     </section>
+
 
   </main>
 

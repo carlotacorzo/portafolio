@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Illustration — Carlota Corzo</title>
+  <meta name="description" content="Illustration work by Carlota Corzo. Available for commissions.">
+
+  <!-- CÓMO SE VE EL ENLACE AL COMPARTIRLO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Illustration — Carlota Corzo">
+  <meta property="og:description" content="Personal illustration work. Open for commissions.">
+  <meta property="og:url" content="https://carlotacorzo.netlify.app/illustration.html">
+  <meta property="og:image" content="https://carlotacorzo.netlify.app/imagenes/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- El iconito de la pestaña -->
+  <link rel="icon" href="imagenes/favicon.png">
+  <!-- El mismo, para cuando alguien guarda el sitio en la pantalla
+       de inicio del celular. Si falta, el celular recorta la pagina. -->
+  <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="fuentes/chaloops.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<div class="pagina">
+
+  <!-- ==========================================================
+       NAVEGACIÓN
+       ========================================================== -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Carlota Corzo</a>
+    <ul class="nav-links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="illustration.html" class="activo">Illustration</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="writing.html">Writing</a></li>
+    </ul>
+  </nav>
+
+
+  <main class="cuerpo">
+
+    <!-- ==========================================================
+         LA CABECERA
+         El mismo bloque que Work y Writing, para que las tres
+         páginas de listado se lean como hermanas.
+         ========================================================== -->
+    <section class="work-cabecera">
+      <div>
+        <p class="rotulo">Illustration</p>
+        <h1 class="work-titular">
+          Drawings, personal work and commissions.
+        </h1>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         LA REJILLA
+
+         Vacía a propósito: las piezas salen de
+         datos/ilustraciones.json y las arma js/sitio.js.
+
+         Para agregar una ilustración NO se toca este archivo:
+         se entra al panel, en /admin.
+         ========================================================== -->
+    <section class="ilustraciones" id="ilustraciones"></section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       EL VISOR
+
+       Es la pantalla negra que se abre al hacer clic en una
+       ilustración. Vive aquí, en el HTML, y no la crea el
+       JavaScript, por un motivo: así existe aunque el JavaScript
+       falle, y así se puede ver y ajustar su estilo sin tener
+       que abrirla.
+
+       Empieza escondido. El JavaScript solo le pone y le quita
+       el atributo "abierto".
+       ========================================================== -->
+  <div class="visor" id="visor" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Illustration viewer">
+
+    <!-- Cerrar. Va arriba a la derecha, que es donde la mano
+         ya la busca. -->
+    <button class="visor-cerrar" id="visor-cerrar" type="button" aria-label="Close">&times;</button>
+
+    <!-- Anterior y siguiente. Las flechas son de texto y no
+         imágenes: pesan cero y se ven nítidas en cualquier
+         pantalla. -->
+    <button class="visor-flecha visor-antes" id="visor-antes" type="button" aria-label="Previous">&#8249;</button>
+    <button class="visor-flecha visor-despues" id="visor-despues" type="button" aria-label="Next">&#8250;</button>
+
+    <figure class="visor-marco">
+      <img class="visor-imagen" id="visor-imagen" src="" alt="">
+      <figcaption class="visor-pie">
+        <span class="visor-titulo" id="visor-titulo"></span>
+        <span class="visor-cuenta" id="visor-cuenta"></span>
+      </figcaption>
+    </figure>
+
+  </div>
+
+
+  <!-- ==========================================================
+       PIE DE PÁGINA
+       ========================================================== -->
+  <footer class="pie">
+    <a href="contact.html">Contact</a>
+    <ul class="pie-redes">
+      <li><a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a></li>
+    </ul>
+  </footer>
+
+</div>
+
+<script src="js/sitio.js"></script>
+
+</body>
+</html>
