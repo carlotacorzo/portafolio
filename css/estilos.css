@@ -828,16 +828,25 @@ a {
 
    Mientras no haya foto, es un círculo gris: el hueco marcado,
    que es más honesto que un espacio en blanco. */
+/* El 22/12 esta foto medía 444 (la del Figma del About) y se
+   quedaba quieta, mientras la de la portada medía 470 y
+   flotaba. Son la misma foto y la misma persona, así que no
+   tiene sentido que se comporten distinto: ahora esta copia a
+   la portada en tamaño, en encuadre y en el movimiento. */
 .about-foto {
-  width: 27.75rem;         /* 444px. Es tu medida del Figma del About.
-                              La portada es más grande (470) porque esa
-                              la elegiste a ojo el 22/12 con el deslizador;
-                              esta se quedó en la del Figma. */
-  height: 27.75rem;
+  width: 36.71875rem;      /* 470px, el mismo de la portada */
+  height: 36.71875rem;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--hueco);
   overflow: hidden;
+
+  /* El mismo idle de la portada, con los mismos tiempos. Si
+     fueran distintos se notaría al pasar de una página a la
+     otra: la misma foto respirando a otro ritmo. */
+  animation: flotar 4.5s ease-in-out infinite,
+             respirar 6s ease-in-out infinite;
+  will-change: translate, scale;
 }
 
 /* Y cuando ya hay foto, el círculo gris sobra: tu imagen YA es
@@ -847,8 +856,10 @@ a {
    que ya está resuelta es deshacer lo que decidiste al armarla:
    el círculo rosa se queda sin borde y la foto sin aire. El CSS
    solo le da el tamaño, nada más. */
+/* La altura se queda fija, como en la portada: así la caja
+   mide el círculo y no la imagen entera, y las dos páginas
+   reparten el aire igual. */
 .about-foto:has(img) {
-  height: auto;
   border-radius: 0;
   background: none;
   overflow: visible;
@@ -858,6 +869,10 @@ a {
   width: 100%;
   height: auto;
   display: block;
+  /* Lo mismo que en la portada: sube un poco la imagen para que
+     lo que quede centrado sea el CÍRCULO y no la foto entera,
+     que es más alta porque el pelo y los hombros se salen. */
+  translate: 0 -7.77%;
 }
 
 
@@ -1995,10 +2010,10 @@ body.visor-abierto { overflow: hidden; }
     padding-top: 24px;
   }
 
-  /* En el celular va arriba del texto. El alto es auto porque
-     la foto entra entera, igual que en pantalla grande. */
-  .about-foto { order: -1; width: 180px; height: 180px; }
-  .about-foto:has(img) { height: auto; }
+  /* En el celular va arriba del texto, y mide lo mismo que la
+     de la portada en celular (200), por lo mismo de siempre:
+     es la misma foto. */
+  .about-foto { order: -1; width: 200px; height: 200px; }
 
   /* Los dos saludos, juntos otra vez */
   .about-saludo,
@@ -2620,7 +2635,9 @@ body.visor-abierto { overflow: hidden; }
 
   /* El círculo de la portada deja de flotar y se queda
      quieto, en su sitio y a su tamaño. */
-  .hero-circulo { animation: none; translate: none; scale: 1; }
+  .hero-circulo,
+  .about-foto { animation: none; scale: 1; }
+  .hero-circulo { translate: none; }
 
   /* El montoncito de ilustraciones no se abre al pasar el
      mouse: se queda como está. Se sigue pudiendo entrar por
