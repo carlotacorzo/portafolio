@@ -212,6 +212,25 @@
       "etiquetas": [
         "uxui"
       ]
+    },
+    {
+      "visible": true,
+      "titulo": "Click Social",
+      "id": "click-social",
+      "anio": 2026,
+      "fecha": "December 2026",
+      "etiquetas": [
+        "packaging",
+        "illustration",
+        "editorial"
+      ],
+      "descripcion": "Punch Social is a practice kit for teenagers learning social skills, made for the week between one session and the next. It was designed for Click Social, a workshop where everything happens out loud and the whiteboard gets erased, so students were going home with nothing in their hands to keep practising with.",
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/260180315/Punch-Social-Kit-de-entrenamiento-social"
+        }
+      ]
     }
   ]
 }
