@@ -1,0 +1,24 @@
+{
+  "ilustraciones": [
+    {
+      "visible": true,
+      "imagen": "/imagenes/ilustraciones/untitled_artwork-2.jpg",
+      "titulo": "Omen-Fanart"
+    },
+    {
+      "visible": true,
+      "imagen": "/imagenes/ilustraciones/untitled_artwork-1.jpg",
+      "titulo": "Noodlecat"
+    },
+    {
+      "visible": true,
+      "imagen": "/imagenes/ilustraciones/untitled_artwork.jpg",
+      "titulo": "Busnando"
+    },
+    {
+      "visible": true,
+      "imagen": "/imagenes/ilustraciones/untitled_artwork-3.jpg",
+      "titulo": "bloodbloodblood"
+    }
+  ]
+}
