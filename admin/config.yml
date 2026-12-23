@@ -131,18 +131,35 @@ collections:
                 hint: "La que se ve en la grilla de Work y en el carrusel que gira. Sin ella, el proyecto sale como un cuadro gris."
 
               - name: "imagenes"
-                label: "Imágenes"
-                label_singular: "imagen"
+                label: "Imágenes y videos"
+                label_singular: "imagen o video"
                 widget: "list"
                 required: false
-                hint: "El orden de esta lista es el orden en que se ven en la página. Se arrastran para moverlas."
+                hint: "El orden de esta lista es el orden en que se ven en la página. Se arrastran para moverlas. Entran fotos y también videos de animación."
                 # El ancho primero: es lo que distingue una fila
                 # de otra de un vistazo. La ruta del archivo es
                 # larga y no dice nada.
                 summary: "{{fields.ancho}} — {{fields.alt}}"
                 collapsed: true
                 fields:
-                  - { name: "archivo", label: "Imagen", widget: "image" }
+                  # Era widget "image" y solo aceptaba fotos.
+                  # Pasó a "file" el 22/12/2026, para que entren
+                  # también los videos de animación. El sitio
+                  # mira la extensión y decide qué dibujar, así
+                  # que desde aquí no hay que avisar nada.
+                  - name: "archivo"
+                    label: "Imagen o video"
+                    widget: "file"
+                    hint: "Imagen (JPG, PNG) o video (MP4). Para el video: MP4, sin audio, máximo 1920px de ancho y por debajo de 8 MB. Lo que pesa se lo descarga con sus datos quien te está viendo desde el celular."
+                  - name: "reproduccion"
+                    label: "Cómo se reproduce (solo videos)"
+                    widget: "select"
+                    required: false
+                    default: "bucle"
+                    options:
+                      - { label: "Sola, en bucle y sin sonido", value: "bucle" }
+                      - { label: "Con botón de play y controles", value: "controles" }
+                    hint: "En bucle si es una animación corta: se ve de una, sin pedirle permiso a nadie. Con controles si dura más de unos segundos o si hay algo que valga la pena pausar. En una imagen este campo no hace nada."
                   - name: "ancho"
                     label: "Qué tan ancha"
                     widget: "select"

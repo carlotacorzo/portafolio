@@ -280,13 +280,55 @@ async function pintarProyecto() {
       </li>
     `).join('');
 
-  // Las imágenes. Cada una trae su ancho; si no, media.
-  const imagenes = (p.imagenes || []).map(img => `
+  /* Las piezas del proyecto. Cada una trae su ancho; si no, media.
+
+     Pueden ser imagen o video: se mira la extensión del archivo
+     y se dibuja una cosa u otra. Es el mismo campo del panel,
+     así que tú subes y ya; no tienes que decir qué es.
+
+     Los videos van sin sonido, en bucle y sin controles, como
+     una imagen que se mueve. Es lo que pide una animación corta:
+     poner un botón de play es pedirle permiso a alguien que vino
+     justamente a verla. Si prefieres el botón, en el panel hay
+     un campo para eso, pieza por pieza.
+
+     Excepción: si en su sistema está puesto "reducir movimiento"
+     (lo activa quien se marea con las animaciones), no se
+     reproduce sola. Se le dan los controles y decide. */
+  const ES_VIDEO = /\.(mp4|webm|mov|m4v)$/i;
+  const menosMovimiento =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const imagenes = (p.imagenes || []).map(img => {
+    const archivo = limpio(img.archivo || '');
+    const alt = limpio(img.alt || '');
+
+    let pieza;
+    if (ES_VIDEO.test(archivo)) {
+      /* playsinline es por el iPhone: sin eso, al llegar a este
+         video abre el reproductor a pantalla completa y te saca
+         de la página. muted no es decorativo, es obligatorio:
+         ningún navegador deja que algo arranque con sonido.
+
+         preload="metadata" baja solo el encabezado del archivo
+         (unos kilobytes), no el video entero. En una página con
+         cuatro videos, esa diferencia es que cargue o que no. */
+      pieza = (img.reproduccion === 'controles' || menosMovimiento)
+        ? `<video src="${archivo}" controls preload="metadata" playsinline
+                  ${alt ? `aria-label="${alt}"` : ''}></video>`
+        : `<video src="${archivo}" autoplay loop muted playsinline
+                  preload="metadata" ${alt ? `aria-label="${alt}"` : ''}></video>`;
+    } else {
+      pieza = `<img src="${archivo}" alt="${alt}" loading="lazy" decoding="async">`;
+    }
+
+    return `
     <figure class="${limpio(img.ancho || 'mitad')}">
-      <img src="${limpio(img.archivo)}" alt="${limpio(img.alt || '')}" loading="lazy" decoding="async">
+      ${pieza}
       ${img.pie ? `<figcaption>${limpio(img.pie)}</figcaption>` : ''}
-    </figure>
-  `).join('');
+    </figure>`;
+  }).join('');
 
   // Anterior y siguiente, calculados solos a partir del orden
   const visibles = todos.filter(x => x.visible).sort((a, b) => b.anio - a.anio);

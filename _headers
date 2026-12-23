@@ -47,6 +47,13 @@
 # entre. Y aquí adentro el único script de fuera es Decap,
 # fijado a la versión 3.8.4 con su huella (integrity): si unpkg
 # sirviera un archivo distinto, el navegador no lo ejecuta.
+#
+# La lista de 'connect-src' es con quién puede hablar el panel.
+# El 22/12/2026 se quedó corta y guardar fallaba con "TypeError:
+# Failed to fetch": el panel pide archivos a githubusercontent
+# (el contenido de tu repositorio) y consulta githubstatus para
+# saber si GitHub está caído, y las dos estaban bloqueadas.
+# Todo lo de la lista es GitHub, Netlify o el propio Decap.
 /admin/*
   X-Robots-Tag: noindex, nofollow
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.github.com https://*.githubusercontent.com https://www.githubstatus.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'

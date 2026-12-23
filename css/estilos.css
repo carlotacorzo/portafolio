@@ -1386,9 +1386,13 @@ a {
 .galeria .mitad       { grid-column: span 6; }
 .galeria .un-tercio   { grid-column: span 4; }
 
-.galeria img {
+/* Imagen y video se tratan igual: el ancho lo manda la
+   columna, el alto lo decide la pieza. Un video vertical se ve
+   vertical, como una imagen vertical. */
+.galeria img,
+.galeria video {
   width: 100%;
-  height: auto;            /* el alto lo decide la imagen */
+  height: auto;            /* el alto lo decide la pieza */
   display: block;
 }
 
