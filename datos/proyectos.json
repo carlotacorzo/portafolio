@@ -38,6 +38,16 @@
       "descripcion": "skinBRO is a masculine skincare kit designed to break stereotypes and tackle misinformation and hesitation among young men about skincare routines. Created for beginners, it combines simplicity, education, and a playful spirit to encourage healthy skincare habits without shame or complexity.",
       "visible": true,
       "anio": 2025,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/230690657/Packaging-skinBRO"
+        },
+        {
+          "texto": "Feautured on Packaging of the World",
+          "url": "https://packagingoftheworld.com/2025/08/skinbro.html"
+        }
+      ],
       "titulo": "skinBRO",
       "id": "skinbro",
       "portada": "imagenes/dg309-202501_2248_corzo-carlota_imagen01-1536x1536.jpg",
