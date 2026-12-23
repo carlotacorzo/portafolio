@@ -212,26 +212,6 @@
       "etiquetas": [
         "uxui"
       ]
-    },
-    {
-      "imagenes": [],
-      "descripcion": "",
-      "visible": false,
-      "anio": 2026,
-      "enlaces": [
-        {
-          "texto": "Full project on Behance",
-          "url": "https://www.behance.net/gallery/260180315/Punch-Social-Kit-de-entrenamiento-social"
-        }
-      ],
-      "titulo": "Click Social",
-      "id": "click-social",
-      "portada": "",
-      "fecha": "",
-      "etiquetas": [
-        "uxui",
-        "illustration"
-      ]
     }
   ]
 }
