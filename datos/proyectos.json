@@ -206,7 +206,43 @@
       ]
     },
     {
-      "imagenes": [],
+      "imagenes": [
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/479514240463491.693f82b1c102c.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/b4739f240463491.693f82b1c1dda.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/94f75a240463491.693f82b1c2644.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/ea563f240463491.693f82b1c01b9.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/c9ce86240463491.693f82b1bf6a2.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/06fe3e240463491.693f82b1c09a6.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/a1c8e9240463491.693f82b1c15dd.jpg"
+        }
+      ],
       "descripcion": "",
       "visible": true,
       "anio": 2026,
