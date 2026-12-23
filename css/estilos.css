@@ -469,7 +469,10 @@ a {
   align-items: center;
   text-align: center;
   gap: 1.5rem;                 /* 24px */
-  width: 43.125rem;            /* 690px */
+  /* 768px. Era 552 (43.125rem) y la lista de disciplinas se
+     partía en dos líneas, que no es lo que dice el prototipo.
+     Este ancho es el que necesita para entrar de una. */
+  width: 60rem;
 }
 
 /* El rótulo.
@@ -510,7 +513,7 @@ a {
   line-height: 2rem;           /* 32px */
   color: #5A5A5A;              /* más oscuro que --gris: es para leer, no para el pie */
   margin: 0 auto 1rem;         /* el auto la centra dentro del bloque */
-  max-width: 36rem;            /* 576px, para que no se estire */
+  max-width: 54rem;            /* 691px: dos líneas, acompañando el ancho de arriba */
 }
 
 

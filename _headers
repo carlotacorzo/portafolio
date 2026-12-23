@@ -35,6 +35,18 @@
 # El panel necesita permisos más amplios que el resto del
 # sitio: carga Decap desde unpkg y habla con GitHub y con
 # Netlify para publicar. Por eso lleva su propia regla.
+#
+# El 'unsafe-eval' de abajo no es un descuido. Decap arma sus
+# formularios en el momento, a partir de lo que dice config.yml,
+# y para eso construye funciones sobre la marcha. Sin ese
+# permiso el panel ni siquiera abre: muestra "Error loading the
+# CMS configuration". Pasó el 22/12/2026.
+#
+# Vive solo aquí, en /admin/*. El resto del sitio sigue con
+# script-src 'self' a secas, que es lo que ve cualquiera que
+# entre. Y aquí adentro el único script de fuera es Decap,
+# fijado a la versión 3.8.4 con su huella (integrity): si unpkg
+# sirviera un archivo distinto, el navegador no lo ejecuta.
 /admin/*
   X-Robots-Tag: noindex, nofollow
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'
