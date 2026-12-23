@@ -119,6 +119,12 @@
       "descripcion": "Voces de Guerra (Voices of War) is an interactive, illustrated book that revisits the War of the Pacific through an emotional, first-person perspective. Across four chapters narrated from the viewpoints of Bolognesi, Grau, Ugarte, and a rabona, the reader becomes a direct witness to the conflict, connecting with the emotions, decisions, and gestures of these historical figures.\n\nThe project blends visual and textual narratives to transform history into something vivid, tangible, and deeply human.\n\nIllustrations generated using AI (ChatGPT – GPT-4 model).",
       "visible": true,
       "anio": 2025,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/230686545/Proyecto-editorial-Voces-de-Guerra"
+        }
+      ],
       "titulo": "Voces de Guerra",
       "id": "voces-de-guerra",
       "portada": "imagenes/202501_1adg0303_1986_carlota-corzo_03.jpg",
@@ -132,6 +138,12 @@
       "descripcion": "ACADEMIC PROJECT\nThis project is a typographic animation inspired by Nadie Sabe Lo Que Va a Pasar Mañana by Bad Bunny, exploring Puerto Rican identity through celebration and resistance. The piece is built around the phrase “Yo soy de P f**in R”*, used as a visual manifesto that transforms pride into movement.\n\nThe animation was developed frame by frame using Procreate, embracing an organic, handcrafted aesthetic influenced by screen printing and Puerto Rican graphic traditions. ",
       "visible": true,
       "anio": 2026,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/240527135/Bad-Bunny-Serigrafia-en-animacion"
+        }
+      ],
       "titulo": "Bad Bunny: Serigrafía en Movimiento",
       "id": "bad-bunny",
       "portada": "",
@@ -167,6 +179,12 @@
       "descripcion": "This project explores the positive impact of music in education and its role in the holistic development of children.\n\nMusic is presented as a pedagogical tool that enhances concentration, improves academic performance, and strengthens social skills. From conceptualization to layout design and illustration, each element aims to create an emotional connection with parents and educators, inspiring them to promote music education both in the classroom and at home.\n\nIllustrations created by me.",
       "visible": true,
       "anio": 2024,
+      "enlaces": [
+        {
+          "url": "https://www.behance.net/gallery/218065115/Revista-Musica-y-educacion",
+          "texto": "Full project on Behance"
+        }
+      ],
       "titulo": "Música y Educación",
       "id": "musica-y-educacion",
       "portada": "imagenes/202302_dg305_vg51_carlota-corzo_01.png",
@@ -181,6 +199,12 @@
       "descripcion": "",
       "visible": true,
       "anio": 2026,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/240463491/MatchaRoom-UXUI-App-Design"
+        }
+      ],
       "titulo": "MatchaRoom",
       "id": "matcharoom",
       "portada": "",
@@ -194,6 +218,12 @@
       "descripcion": "",
       "visible": false,
       "anio": 2026,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/260180315/Punch-Social-Kit-de-entrenamiento-social"
+        }
+      ],
       "titulo": "Click Social",
       "id": "click-social",
       "portada": "",
