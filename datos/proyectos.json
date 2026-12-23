@@ -225,6 +225,58 @@
       ]
     },
     {
+      "imagenes": [
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/1.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/2.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/3.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/4.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/5.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/6.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/7.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/8.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/9.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/10.png"
+        }
+      ],
       "descripcion": "Punch Social is a practice kit for teenagers learning social skills, made for the week between one session and the next. It was designed for Click Social, a workshop where everything happens out loud and the whiteboard gets erased, so students were going home with nothing in their hands to keep practising with.",
       "visible": true,
       "anio": 2026,
