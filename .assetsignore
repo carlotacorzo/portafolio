@@ -17,3 +17,25 @@ wrangler.jsonc
 functions/
 LEEME.md
 prueba-escala.html
+
+# ---------- PÁGINAS QUE YA NO SON PARTE DEL SITIO ----------
+# Apartadas el 29/12/2026. NO están borradas: siguen en el
+# repositorio con todo su historial, y para devolverlas basta
+# con quitar su línea de aquí.
+#
+# Son una isla: solo se enlazan entre ellas y no se llega a
+# ninguna desde el sitio. Aun así estaban vivas y cualquiera
+# podía caer en ellas desde Google.
+#
+# contact.html tenía además un formulario roto: funcionaba con
+# Netlify Forms, y al apagarse Netlify quien lo llenara y
+# pulsara Send recibía un error 405 y su mensaje se perdía sin
+# que nadie se enterara. Para escribirte está "Copy email", que
+# sale en el pie de todas las páginas.
+contact.html
+gracias.html
+
+# La ficha de Skinbro a mano, de antes de que los proyectos se
+# armaran solos desde datos/proyectos.json. Hoy esa misma ficha
+# sale en /proyecto?proyecto=...
+proyecto-skinbro.html

@@ -12,7 +12,8 @@
 
 # ---------- DÓNDE SE GUARDAN LOS CAMBIOS ----------
 # El panel no guarda en el sitio: guarda en tu repositorio de
-# GitHub. Netlify lo ve y vuelve a publicar solo.
+# GitHub. Cloudflare lo ve y vuelve a publicar solo. (Antes lo
+# hacía Netlify; se apagó el 29/12/2026.)
 backend:
   name: github
   repo: carlotacorzo/portafolio
@@ -42,8 +43,14 @@ locale: "es"
 # La dirección de tu sitio. Sirve para dos cosas: el botón de
 # "ver el sitio" de la esquina, y que el panel sepa a dónde
 # apuntan los enlaces que escribes.
-site_url: "https://carlotacorzo.netlify.app"
-display_url: "carlotacorzo.netlify.app"
+#
+# ⚠️ Cambiado el 29/12/2026. Decía `carlotacorzo.netlify.app`,
+# que ese mismo día quedó apagado. O sea que al guardar, el
+# botón de ver el sitio te llevaba a un 404 y parecía que el
+# cambio no se había guardado. Sí se guardaba; lo que estaba
+# roto era el enlace para mirarlo.
+site_url: "https://portafolio.carlota-belen-30.workers.dev"
+display_url: "portafolio.carlota-belen-30.workers.dev"
 
 
 collections:
