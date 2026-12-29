@@ -11,6 +11,18 @@
   "compatibility_date": "2026-12-28",
   "assets": {
     "directory": "./",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+
+    // ⚠️ Sin esta línea, worker.js NO se ejecuta para las
+    // páginas. Cloudflare busca primero si hay un archivo que
+    // coincida y, si lo hay, lo entrega él mismo sin llamar al
+    // Worker. Comprobado el 29/12: las etiquetas de compartir
+    // salían sin corregir y parecía que el código estaba mal.
+    //
+    // Con esto, cada visita pasa por worker.js, que sigue
+    // pidiéndole el archivo a Cloudflare igual (env.ASSETS) y
+    // solo le retoca las etiquetas a las páginas HTML. Lo
+    // demás (imágenes, letras, CSS) sale tal cual.
+    "run_worker_first": true
   }
 }

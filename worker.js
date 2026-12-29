@@ -123,6 +123,17 @@ export default {
        busca solo antes de llegar hasta aquí; esto atiende lo que
        no encontró, y le deja responder con tu 404.html. */
     const archivo = await env.ASSETS.fetch(request);
-    return corrigeElSitio(archivo, new URL(request.url));
+
+    /* ⚠️ La red de seguridad. Ahora TODA visita pasa por aquí
+       (lo pide run_worker_first en wrangler.jsonc), así que si
+       el retoque de las etiquetas fallara por lo que sea, se
+       caería el sitio entero por una etiqueta de compartir.
+       Con esto, si algo sale mal se entrega la página tal cual
+       y lo único que se pierde es la corrección. */
+    try {
+      return corrigeElSitio(archivo, new URL(request.url));
+    } catch {
+      return archivo;
+    }
   }
 };
