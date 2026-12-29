@@ -348,10 +348,6 @@ body{
   white-space: pre;   /* conserva el espacio de las palabras de dos trozos */
 }
 
-/* El artículo va en negro, como el "I am" que lo precede. En
-   el Figma solo el oficio es rosa. */
-.soy__letra--art{ color: #000 }
-
 .soy__letra{
   display: inline-block;
   /* El retraso de cada una. `--i` es su número de orden y lo
@@ -1068,8 +1064,24 @@ body{
 }
 
 @media (prefers-reduced-motion: no-preference){
-  .nav, .intro, .pie{ animation: sube .6s cubic-bezier(.16,.9,.3,1) backwards }
-  .nav  { animation-delay: .04s }
+  /* ⚠️ El MENÚ no entra en esta lista, y es el arreglo de algo
+     que ella vio sin poder nombrarlo: «aún se mueve la
+     navigation bar, pero se mueve menos».
+
+     Lo que pasaba, medido: el menú del About hacía su propia
+     entrada deslizándose 12,8px desde abajo. Pero el logo y los
+     enlaces tienen nombre de transición, así que al llegar de
+     otra página el navegador los captura en ese instante, o
+     sea 12,8px MÁS ABAJO de donde van a quedar. Entonces la
+     transición los llevaba hacia abajo mientras la animación de
+     entrada los subía. Dos movimientos opuestos sobre la misma
+     cosa, y lo que se veía era el bamboleo.
+
+     El menú es lo único de la página que NO llega: ya estaba
+     ahí en la página anterior y sigue ahí en la siguiente. Una
+     entrada para algo que no entra es, además de un error
+     visual, un contrasentido. */
+  .intro, .pie{ animation: sube .6s cubic-bezier(.16,.9,.3,1) backwards }
   .intro{ animation-delay: .12s }
   .pie{ animation-delay: .5s }
 

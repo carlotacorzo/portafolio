@@ -54,11 +54,13 @@ const QUIETO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    clase de error que a quien lee portafolios le salta de una.
 
    Así que el artículo entra en la lista y se anima con el
-   resto. Para que no se vuelva rosa (en el Figma "I am a" es
-   negro y solo la palabra es rosa), las letras de antes del
-   primer espacio salen marcadas aparte y el CSS las pinta de
-   negro. La frase se ve igual que en su diseño y además está
-   bien escrita. */
+   resto, EN ROSA como la palabra. Lo pidió así el 29/12:
+   «mejor que a y an sea rosa también en la animación».
+
+   Y queda mejor de lo que yo había hecho: el artículo pertenece
+   a la palabra que cambia, no al "I am" que se queda quieto.
+   Pintarlo de negro lo dejaba del color de lo fijo mientras se
+   movía con lo que cambia, que es la contradicción que se veía. */
 const PALABRAS = [ 'a designer', 'an illustrator', 'a storyteller' ];
 
 const palabra = document.getElementById('palabra');
@@ -84,10 +86,7 @@ function escribePalabra(texto, clase){
 
   [...texto].forEach((letra, i) => {
     const s = document.createElement('span');
-    /* Todo lo que está antes del primer espacio es el artículo
-       ("a" o "an") y se pinta de negro, no de rosa. */
-    const esArticulo = i <= texto.indexOf(' ');
-    s.className = 'soy__letra ' + clase + (esArticulo ? ' soy__letra--art' : '');
+    s.className = 'soy__letra ' + clase;
     s.style.setProperty('--i', i);
     s.setAttribute('aria-hidden', 'true');
     /* Un espacio dentro de un inline-block se encoge a nada. El
