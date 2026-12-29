@@ -59,4 +59,10 @@ imagenes/originales/
 # y este se quedó de una versión vieja: nadie lo lee, pero
 # estaba publicado y es justo el tipo de archivo que te hace
 # editar el equivocado.
-proyectos.json
+#
+# ⚠️ LA BARRA DEL PRINCIPIO ES OBLIGATORIA. Sin ella el patrón
+# vale para CUALQUIER carpeta, así que `proyectos.json` a secas
+# también tapó datos/proyectos.json, que es el que el sitio lee
+# de verdad: Work se quedó sin proyectos en producción el
+# 29/12 hasta que se corrigió. Con la barra, solo la raíz.
+/proyectos.json
