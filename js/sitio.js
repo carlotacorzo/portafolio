@@ -724,7 +724,7 @@ async function pintarIlustraciones() {
     </button>
   `).join('');
 
-  justificarFilas(zona);
+  acomodarMasonry(zona);
 
   /* Un solo escuchador para toda la rejilla, en vez de uno por
      miniatura. Se llama delegación: el clic burbujea hasta aquí
@@ -840,6 +840,94 @@ function conectarVisor() {
 
 
 /* ------------------------------------------------------------
+   11. LA REJILLA DE ILLUSTRATION: MASONRY
+
+   Elegido por ella el 29/12/2026 mirando VSCO, y con sus
+   numeros: 3 columnas, 16px de hueco, 32px de margen.
+
+   ⚠️ POR QUE COLUMNAS Y NO FILAS. Antes esto eran filas
+   justificadas. Cualquier cosa con filas deja aire muerto:
+   una fila termina cuando termina su pieza MAS ALTA, asi que
+   debajo de las mas bajas queda un hueco hasta la fila
+   siguiente. Se vio y no le gusto.
+
+   El masonry no tiene filas. Tiene columnas del mismo ancho y
+   cada dibujo cae en la que va mas corta, pegado al de arriba.
+   Un hueco no se puede formar. Es lo que hace VSCO.
+
+   El precio: todas las piezas miden lo mismo de ancho, asi que
+   el desnivel solo lo dan las proporciones. Con dibujos
+   cuadrados sale una cuadricula, y eso no lo arregla el codigo.
+   ------------------------------------------------------------ */
+function acomodarMasonry(zona) {
+  const piezas = [...zona.querySelectorAll('.ilustracion')];
+  if (!piezas.length) return;
+
+  function acomodar() {
+    /* el margen del bloque vive en el CSS, no aqui: como
+       .ilustraciones usa margin y no padding, su clientWidth
+       ya es el ancho util. */
+    const estilo = getComputedStyle(zona);
+    const ancho  = zona.clientWidth;
+    if (!ancho || ancho <= 0) return;
+
+    const hueco = parseFloat(estilo.getPropertyValue('--hueco-grilla')) || 16;
+    const cols  = ancho > 900 ? 3 : 2;
+    const anchoPieza = (ancho - hueco * (cols - 1)) / cols;
+
+    /* se sueltan las piezas justo antes de colocarlas, no antes:
+       si el JS muere a medio camino, el respaldo sigue valiendo */
+    zona.classList.add('colocada');
+
+    /* hasta donde llega cada columna */
+    const fondo = new Array(cols).fill(0);
+
+    piezas.forEach(p => {
+      const img  = p.querySelector('img');
+      const prop = (img && img.naturalWidth && img.naturalHeight)
+        ? img.naturalWidth / img.naturalHeight
+        : 1;
+
+      /* la columna mas corta; si empatan gana la de la
+         izquierda, y por eso la primera hilera queda alineada */
+      let c = 0;
+      for (let k = 1; k < cols; k++) if (fondo[k] < fondo[c] - 0.5) c = k;
+
+      const alto = anchoPieza / prop;
+      p.style.left   = (c * (anchoPieza + hueco)) + 'px';
+      p.style.top    = fondo[c] + 'px';
+      p.style.width  = anchoPieza + 'px';
+      p.style.height = alto + 'px';
+      fondo[c] += alto + hueco;
+    });
+
+    /* el contenedor no tiene alto propio: sus hijos van sueltos */
+    zona.style.height = (Math.max(...fondo) - hueco) + 'px';
+  }
+
+  /* Cada imagen que carga trae su proporcion de verdad, asi que
+     hay que rehacerlo. Se junta todo en un recalculo por
+     fotograma: con treinta dibujos, treinta seguidos traban. */
+  let pedido = null;
+  const rehacer = () => {
+    if (pedido) return;
+    pedido = requestAnimationFrame(() => { pedido = null; acomodar(); });
+  };
+
+  piezas.forEach(p => {
+    const img = p.querySelector('img');
+    if (img && !img.complete) img.addEventListener('load', rehacer, { once: true });
+  });
+
+  if (window.ResizeObserver) new ResizeObserver(rehacer).observe(zona);
+  else window.addEventListener('resize', rehacer);
+
+  acomodar();
+}
+
+
+
+/* ------------------------------------------------------------
    12. APARECER AL BAJAR
 
    Los bloques entran suavemente cuando aparecen en pantalla.
@@ -898,112 +986,7 @@ function activarRevelado() {
 }
 
 
-/* ------------------------------------------------------------
-   11b. LAS FILAS JUSTIFICADAS DE ILLUSTRATION
 
-   Decidido el 28/12: en cada fila todas las piezas tienen el
-   mismo alto, y el ancho de cada una lo manda su proporción.
-   Nada se recorta y el borde derecho queda parejo.
-
-   El cálculo, que es de secundaria:
-
-   Si en una fila hay piezas con proporciones r1, r2, r3 y la
-   fila tiene que medir A de ancho descontando los huecos,
-   entonces el alto de esa fila es
-
-       alto = A / (r1 + r2 + r3)
-
-   y el ancho de cada pieza es su proporción por ese alto. Se
-   van metiendo piezas en la fila hasta que el alto que sale es
-   menor que el alto deseado, y ahí se cierra la fila.
-
-   La última fila es el caso aparte: si se justificara, sus dos
-   piezas quedarían enormes. Se deja con el alto normal y
-   alineada a la izquierda, que es como se ve bien.
-
-   Las proporciones no están en el JSON: se miden de las propias
-   imágenes cuando cargan. Por eso esto se vuelve a correr cada
-   vez que una imagen termina de bajar, y también al cambiar el
-   tamaño de la ventana.
-   ------------------------------------------------------------ */
-function justificarFilas(zona) {
-  const piezas = [...zona.querySelectorAll('.ilustracion')];
-  if (!piezas.length) return;
-
-  function acomodar() {
-    /* OJO con clientWidth: incluye el padding, y la rejilla
-       tiene el margen del sitio a los lados. Si se usa tal cual,
-       las filas se calculan con 470px de más y nunca llenan. */
-    const estilo = getComputedStyle(zona);
-    const ancho  = zona.clientWidth
-                 - parseFloat(estilo.paddingLeft)
-                 - parseFloat(estilo.paddingRight);
-    if (!ancho || ancho < 0) return;
-
-    const hueco = parseFloat(estilo.columnGap) || 0;
-
-    // El alto al que se apunta. Más alto en pantalla ancha,
-    // más bajo en angosta, para que siempre entren varias por
-    // fila en vez de una sola gigante.
-    const altoIdeal = ancho > 900 ? 380 : 200;
-
-    // La proporción de cada pieza. Si la imagen todavía no
-    // cargó se usa 1, y cuando cargue esto se vuelve a correr.
-    const prop = piezas.map(p => {
-      const img = p.querySelector('img');
-      return (img && img.naturalWidth && img.naturalHeight)
-        ? img.naturalWidth / img.naturalHeight
-        : 1;
-    });
-
-    let fila = [];      // los índices de la fila que se está armando
-    let suma = 0;       // la suma de sus proporciones
-
-    const cerrarFila = (justificada) => {
-      if (!fila.length) return;
-      const disponible = ancho - hueco * (fila.length - 1);
-      const alto = justificada ? disponible / suma : altoIdeal;
-      fila.forEach(n => {
-        piezas[n].style.setProperty('--h', alto + 'px');
-        piezas[n].style.setProperty('--w', (prop[n] * alto) + 'px');
-      });
-      fila = [];
-      suma = 0;
-    };
-
-    piezas.forEach((p, n) => {
-      fila.push(n);
-      suma += prop[n];
-      const disponible = ancho - hueco * (fila.length - 1);
-      // Si con una más la fila ya no da el alto deseado, se cierra
-      if (disponible / suma < altoIdeal) cerrarFila(true);
-    });
-
-    cerrarFila(false);   // la última, sin justificar
-  }
-
-  // Cada imagen que termina de cargar trae una proporción nueva,
-  // así que hay que rehacer las filas. Se agrupan los avisos en
-  // un solo recálculo por fotograma: con treinta dibujos, treinta
-  // recálculos seguidos trabarían la página.
-  let pedido = null;
-  const rehacer = () => {
-    if (pedido) return;
-    pedido = requestAnimationFrame(() => { pedido = null; acomodar(); });
-  };
-
-  piezas.forEach(p => {
-    const img = p.querySelector('img');
-    if (img && !img.complete) img.addEventListener('load', rehacer, { once: true });
-  });
-
-  // Y al cambiar el ancho de la ventana, porque el alto de cada
-  // fila depende de ese ancho.
-  if (window.ResizeObserver) new ResizeObserver(rehacer).observe(zona);
-  else window.addEventListener('resize', rehacer);
-
-  acomodar();
-}
 
 
 /* ------------------------------------------------------------

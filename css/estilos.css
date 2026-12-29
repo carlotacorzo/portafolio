@@ -1386,83 +1386,75 @@ a {
 
 
 /* ------------------------------------------------------------
-   I1. LA REJILLA: FILAS JUSTIFICADAS
+   I1. LA REJILLA: MASONRY
 
-   Decidido el 28/12. No son celdas iguales ni masonry: en cada
-   fila todas las piezas tienen el MISMO ALTO y el ancho de cada
-   una lo manda su propia proporción. Una apaisada ocupa media
-   fila y manda; una vertical ocupa poco. Nada se recorta y el
-   borde de abajo queda parejo.
+   Elegido por ella el 29/12/2026 mirando VSCO, con sus numeros:
+   3 columnas, 16px de hueco, 32px de margen.
 
-   Es lo que tú ya habías dibujado en el frame 12: dos piezas
-   arriba, tres abajo, todas del mismo alto en su fila.
+   ⚠️ EL MARGEN DE ESTA PAGINA NO ES --margen. Las demas llevan
+   el margen grande del sitio; aqui lo pidio casi al borde, para
+   que los dibujos se vean grandes. Si algun dia hay que volver
+   a alinearla con el titulo, se cambia --margen-grilla y ya.
 
-   CÓMO FUNCIONA, y por qué no se hace solo con CSS:
+   Las posiciones las escribe js/sitio.js (acomodarMasonry):
+   cada pieza va suelta, con left, top, width y height propios,
+   y el contenedor recibe el alto total. Ahi esta explicado por
+   que son columnas y no filas.
 
-   La idea es la de siempre: cada pieza tiene una proporción
-   (ancho dividido entre alto) y en cada fila el alto se elige
-   para que las piezas de esa fila llenen el ancho exacto.
-
-   El truco conocido de flexbox (flex-grow y flex-basis con la
-   proporción) NO sirve aquí, y vale la pena saber por qué: una
-   fila donde cabe una sola pieza la estira hasta el ancho
-   completo. Una ilustración vertical quedaba de dos metros de
-   ancho con la imagen chiquita al medio. Lo probé y se ve mal.
-
-   Entonces las filas se calculan en JavaScript, que es lo que
-   hacen Flickr y Google Fotos. Son veinte líneas y el resultado
-   es exacto: el ancho de cada pieza y el alto de cada fila
-   quedan escritos en --w y --h.
-
-   Mientras el JavaScript no haya corrido, o si falla, las
-   piezas caen en una rejilla de tres columnas normal. Nunca se
-   ve rota.
+   Si el JavaScript no llega a correr, el bloque de mas abajo
+   deja las piezas en flujo normal, una debajo de otra. Feo pero
+   entero: nunca se ve roto.
    ------------------------------------------------------------ */
 .ilustraciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3rem;
-  padding: 0 var(--margen);
+  --hueco-grilla: 16px;
+  --margen-grilla: 32px;
+  position: relative;
+  /* MARGIN Y NO PADDING. Las piezas van position:absolute y
+     ahi el padding no las contiene: left:0 cae en el borde de
+     la caja, encima del padding, asi que el bloque se corria
+     32px a la izquierda y sobraban 64 a la derecha. */
+  margin: 0 var(--margen-grilla);
 }
 
 /* Cada pieza es un <button> y no un <a>: no lleva a ninguna
-   dirección, abre el visor en esta misma página. Decirlo así
-   en el HTML es lo que hace que funcione con el teclado y que
-   un lector de pantalla lo anuncie como lo que es.
+   direccion, abre el visor en esta misma pagina. Decirlo asi en
+   el HTML es lo que hace que funcione con el teclado y que un
+   lector de pantalla lo anuncie como lo que es.
 
-   Y por eso hay que deshacerle a mano el aspecto de botón. */
+   Y por eso hay que deshacerle a mano el aspecto de boton. */
 .ilustracion {
   appearance: none;
   background: none;
   border: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 var(--hueco-grilla);
   font: inherit;
   color: inherit;
   text-align: left;
   cursor: pointer;
   display: block;
+  width: 100%;
+}
 
-  /* --w y --h los escribe el JavaScript cuando arma las filas.
-     Hasta que eso pase valen "auto" y la pieza se comporta como
-     una celda normal de tres por fila, que es el respaldo si el
-     JavaScript no llega a correr. */
-  --w: calc((100% - 6rem) / 3);
-  --h: 24rem;                /* 384px */
-  flex: 0 0 auto;
-  width: var(--w);
+/* En cuanto el JavaScript coloca la primera pieza le pone esta
+   clase al contenedor, y recien ahi las piezas se sueltan. Asi
+   el respaldo de arriba vale hasta ese momento. */
+.ilustraciones.colocada .ilustracion {
+  position: absolute;
+  margin: 0;
+  width: auto;
 }
 
 .ilustracion-marco {
   display: block;
-  height: var(--h);
+  height: 100%;
   overflow: hidden;
 }
 
-/* object-fit: cover y no contain. En filas justificadas la
-   celda ya tiene la proporción exacta del dibujo, así que cover
-   no recorta nada: solo cubre los medio píxel de redondeo que
-   dejaría contain como línea blanca al borde. */
+/* object-fit: cover y no contain. La celda ya tiene la
+   proporcion exacta del dibujo, asi que cover no recorta nada:
+   solo cubre los medio pixel de redondeo que contain dejaria
+   como linea blanca al borde. */
 .ilustracion-marco img {
   width: 100%;
   height: 100%;
@@ -1776,13 +1768,10 @@ body.visor-abierto { overflow: hidden; }
 
   /* ----- La galería de ilustración en pantalla angosta ----- */
 
-  /* Las filas justificadas siguen funcionando igual en angosto,
-     solo baja el alto de fila: así entran dos o tres piezas por
-     fila en vez de una sola gigante, y se abarca el conjunto,
-     que es lo que hace que alguien siga bajando. */
-  .ilustraciones { gap: 16px; }
-
-  .ilustracion { --alto: 180px; }
+  /* En el telefono son dos columnas y no tres, y el bloque se
+     acerca mas al borde: la pantalla es el recurso escaso. Las
+     columnas las decide el JavaScript; aqui solo el margen. */
+  .ilustraciones { --margen-grilla: 16px; }
 
 
   /* El visor, con menos respiro alrededor: en el celular la
