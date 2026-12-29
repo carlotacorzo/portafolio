@@ -944,9 +944,10 @@ html{ scrollbar-gutter: stable }
       del bloque del titular, que esta todo alineado a la
       izquierda, y centrarlo solo a el lo desarma.
 
-   3. Los enlaces caian a 12,3px. El suelo sube a 13px, que es
-      lo minimo que se lee comodo en un telefono. El titular y
-      la frase no se tocan: eso es tu diseno.
+   3. Los enlaces caian a 12,3px y ahora miden 16, los mismos
+      que el pie de las demas paginas. El aviso del escritorio
+      caia a 10px y ahora tiene suelo de 12. El titular y la
+      frase NO se tocan: eso es tu diseno.
    ------------------------------------------------------------ */
 @media (max-width: 900px){
   .barra{ padding: calc(32 * var(--u)) 24px }
@@ -955,17 +956,26 @@ html{ scrollbar-gutter: stable }
     justify-content: center;
     /* 24px entre filas: las areas de pulsacion miden 44 y con
        menos se pisarian al partirse en dos lineas. */
-    gap: 24px calc(40 * var(--u));
+    /* Los MISMOS numeros que .pie-enlaces en estilos.css, para
+       que el pie de la portada y el de las demas paginas sean
+       el mismo pie: se parten igual (3 arriba, 2 abajo) y al
+       navegar no cambia nada de sitio. */
+    gap: 24px 28px;
   }
 
-  /* El original es calc(24 * var(--u)), que a 390px cae a 12,3px. */
+  /* 16px, los mismos que .pie a en celular. El original es
+     calc(24 * var(--u)), que a 390px caia a 12,3px: se leia
+     mas chico aqui que en el resto del sitio. */
   .barra__enlaces a,
-  .barra__enlaces button{ font-size: max(13px, calc(24 * var(--u))); line-height: 1.4 }
+  .barra__enlaces button{ font-size: 16px; line-height: 20px }
+
+  /* 13px, los mismos que .pie-credito en celular. */
+  .barra__credito{ font-size: 13px }
 
   /* El original es calc(20 * var(--u)), que a 390px cae a 10px. */
   .hint{ font-size: max(12px, calc(20 * var(--u))); line-height: 1.4 }
 
-  /* El dedo: 11px arriba y 11 abajo, como en estilos.css */
+  /* El dedo: 12px arriba y 12 abajo, como en estilos.css */
   .menu a::before,
   .barra__enlaces a::before,
   .barra__enlaces button::before{ inset: -12px 0 }
