@@ -968,5 +968,5 @@ html{ scrollbar-gutter: stable }
   /* El dedo: 11px arriba y 11 abajo, como en estilos.css */
   .menu a::before,
   .barra__enlaces a::before,
-  .barra__enlaces button::before{ inset: -11px 0 }
+  .barra__enlaces button::before{ inset: -12px 0 }
 }

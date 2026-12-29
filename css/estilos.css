@@ -2662,7 +2662,8 @@ html{ scrollbar-gutter: stable }
    daban 23px y los del pie 20. En el celular eso se falla.
 
    Asi que en pantalla angosta el mismo rectangulo se estira
-   11px arriba y 11px abajo: 23 + 22 = 45. No cambia ni el
+   12px arriba y 12px abajo: los del menu quedan en 47 y los
+   del pie en 44, que es el minimo de Apple. No cambia ni el
    tamano de la letra, ni el subrayado, ni donde esta nada;
    solo agranda lo que el dedo puede tocar.
 
@@ -2676,6 +2677,6 @@ html{ scrollbar-gutter: stable }
   .nav-links a::before,
   .volver::before,
   .work-mas a::before {
-    inset: -11px 0;
+    inset: -12px 0;
   }
 }

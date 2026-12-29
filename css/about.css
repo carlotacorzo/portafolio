@@ -1404,7 +1404,7 @@ html{ scrollbar-gutter: stable }
   .pie-enlaces button::before {
     content: "";
     position: absolute;
-    inset: -11px 0;
+    inset: -12px 0;
   }
   .nav-links a,
   .pie-enlaces a,
