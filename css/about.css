@@ -895,6 +895,43 @@ body{
 }
 .carta:hover .carta__foto{ filter: saturate(1.06) }
 
+/* ---------- El alto de las dos primeras ----------
+
+   Pedido el 29/12: «de niña y adolescente bájalo a 300».
+
+   375 × 0,8 = 300 píxeles, que es la medida que ella vio. Va
+   en `--u` y no en píxeles para que en celular se encoja con
+   todo lo demás.
+
+   La de egresada NO entra acá: ya mide 267 por su propia
+   proporción y es la más baja de las tres. Forzarla a 300 sería
+   estirarla o recortarle los lados, y ahí se van los bordes del
+   panel de Punch Social.
+
+   ⚠️ Vuelve `object-fit: cover`, o sea que estas dos SÍ se
+   recortan. Por eso cada una dice dónde, abajo: un recorte sin
+   decidir es el que te come lo que importa. */
+.carta--1 .carta__foto,
+.carta--2 .carta__foto{
+  height: calc(375 * var(--u));
+  object-fit: cover;
+}
+
+/* La de niña se recorta DESDE ARRIBA, y es justo lo contrario
+   de lo que hace un navegador si no le dices nada.
+
+   Pierde 48px, y arriba solo hay estantería. Abajo están su
+   mano y el libro, que es lo que la foto cuenta y lo que ella
+   pidió que se viera. */
+.carta--1 .carta__foto{ object-position: center bottom }
+
+/* La de adolescente pierde 168px, que es mucho: es una foto
+   vertical metida en una caja apaisada. Se queda con la franja
+   del 45%, o sea un poco por encima del centro, que es donde
+   están la pantalla, ella y la tableta. Lo que se va es techo
+   arriba y escritorio abajo. */
+.carta--2 .carta__foto{ object-position: center 45% }
+
 .carta__texto{
   font-size: calc(24 * var(--u));
   line-height: calc(29 * var(--u));
