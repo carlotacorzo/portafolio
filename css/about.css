@@ -27,6 +27,15 @@
   --papel:  #FFFFFF;
   --fondo:  #FDFCF8;
   --linea:  #C1C1C1;
+  /* El mismo gris del crédito del pie en css/estilos.css.
+     4,54 sobre el crema: pasa AA para texto chico. */
+  --gris:   #767676;
+
+  /* Los dos del menú, copiados de css/estilos.css para que el
+     logo y los enlaces caigan en el mismo sitio en todo el
+     sitio. Si allá cambian, acá también. */
+  --margen: clamp(1.5rem, 12.6vw, 18.4375rem);
+  --nav-alto: 6.6875rem;
   --u: calc(100vw / 1875);
 }
 
@@ -100,7 +109,12 @@ body{
 .panel{
   position: relative;
   width: 100%;
-  height: calc(2517 * var(--u));
+  /* 2654: el cierre termina en 2579 y abajo quedan 75 de aire.
+     Antes eran 2517 con el cierre terminando en 2332, o sea 185
+     de papel en blanco. Lo vio el 29/12: «está feo el
+     espaciado». Un margen se lee como margen; 185 se lee como
+     que algo no cargó. */
+  height: calc(2654 * var(--u));
   background: var(--papel);
   border-radius: 0 0 calc(30 * var(--u)) calc(30 * var(--u));
   box-shadow: 0 calc(25 * var(--u)) calc(46.9 * var(--u)) rgba(0,0,0,.1);
@@ -135,14 +149,34 @@ body{
 
    Lo único que sale del Figma es DÓNDE está, no cuán grande es.
    ------------------------------------------------------------ */
+/* ⚠️ El menú NO vive dentro del lienzo, y es a propósito.
+
+   Ella lo vio el 29/12: «esta barra se mueve en About me».
+   Y se movía: el menú del About usaba los márgenes del Figma
+   (83 de cada lado, dentro de un lienzo de 1500 centrado), o
+   sea que en una pantalla de 1600 el logo arrancaba a 116px
+   del borde. En el resto del sitio arranca a 202. Al pasar de
+   Work al About, el logo pegaba un salto de 85px.
+
+   Y se nota el doble por culpa de la transición entre páginas:
+   el logo tiene `view-transition-name`, así que el navegador lo
+   ANIMA de una posición a la otra en vez de simplemente
+   cambiarlo. El salto se ve deslizándose.
+
+   Ahora usa el mismo `--margen` y el mismo alto que el menú de
+   css/estilos.css, medido sobre el ancho de la ventana y no
+   sobre el lienzo. Así el logo cae en el mismo píxel en las
+   ocho páginas y la transición no tiene nada que mover. */
 .nav{
   position: absolute;
-  left: calc(83 * var(--u));
-  right: calc(83 * var(--u));
-  top: calc(53 * var(--u));
+  left: 0;
+  right: 0;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: var(--nav-alto);
+  padding: 1.5rem var(--margen);
   z-index: 20;
 }
 
@@ -230,13 +264,45 @@ body{
   white-space: nowrap;
 }
 
-/* La palabra vive en una caja que la recorta, y entra y sale
-   por abajo. Sin `overflow: hidden` se vería pasar por encima
-   del párrafo. El `vertical-align` la vuelve a alinear con el
-   "I am a", que el inline-block descoloca. */
+/* ---------- La palabra se arma letra por letra ----------
+
+   Pedido el 29/12: «cópiale a la de Kanika, es más wooow». En
+   su sitio las letras entran de a una en vez de entrar la
+   palabra entera.
+
+   ⚠️ Vale decir que [[Portafolio — auditoría de
+   kanikatrivedi.com]] llamó a esa animación «la parte más débil
+   de la página». El motivo no es la idea, es cómo está hecha
+   allá: las letras rebotan cada una por su lado y la palabra
+   cuesta de leer.
+
+   Aquí se corrige eso con dos decisiones:
+
+   UNA. Las letras salen y entran EN ORDEN, de izquierda a
+   derecha, 34 milésimas de diferencia entre una y la
+   siguiente. Un orden se lee como una ola; letras sueltas
+   rebotando se leen como ruido.
+
+   DOS. El rebote está en la curva, no en el recorrido. La
+   letra se pasa un poquito de su sitio y vuelve, pero nunca
+   deja de estar donde se la espera.
+
+   `overflow` ya NO recorta: las letras giran y se achican al
+   entrar, y una caja que las corta les comía las puntas. No
+   hace falta, porque entran con opacidad 0. */
+/* ⚠️ La caja reserva el ancho de la palabra MÁS LARGA.
+
+   Las tres no miden igual, así que sin esto la caja se encoge y
+   se estira en cada cambio. No se nota en la palabra (está
+   quieta a la izquierda), se nota en el borde derecho, que
+   late. Es de esas cosas que molestan sin que sepas por qué.
+
+   El truco: dentro de la caja hay un segundo texto invisible
+   con la palabra más larga, y las dos ocupan la MISMA celda de
+   la grilla. La invisible manda el ancho y la visible se dibuja
+   encima. */
 .soy__caja{
-  display: inline-block;
-  overflow: hidden;
+  display: inline-grid;
   height: calc(58 * var(--u));
   line-height: calc(58 * var(--u));
   /* `top` y no `bottom`: con bottom la caja se alinea por la
@@ -246,34 +312,70 @@ body{
      altura exacta. */
   vertical-align: top;
 }
+.soy__caja > *{ grid-area: 1 / 1 }
+/* Las TRES escondidas, no solo la que parece más larga. Contar
+   letras no sirve: "illustrator" y "storyteller" tienen once
+   cada una, pero las i y las l son finitas y las o y las r no.
+   Con las tres puestas, la columna de la grilla mide lo que
+   mida la más ancha de verdad, y si mañana cambia una palabra
+   el ancho se corrige solo. */
+.soy__ancho{ visibility: hidden }
+
+/* Para lectores de pantalla. Las letras van con aria-hidden
+   porque deletrearían la palabra, así que la palabra entera
+   tiene que estar en algún lado: aquí, invisible pero presente.
+   `clip-path` y no `display:none`, que sí la escondería de
+   todos. */
+.soy__leible{
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ⚠️ NO es un enlace, y no se vuelve uno.
+
+   Está cerrado en [[Portafolio — la línea I am a del About]] el
+   28/12: «no linkees nada ahí y listo, solo que diga I'm a y
+   cambien las palabritas». El motivo está escrito ahí: designer
+   e illustrator tienen sección propia y storyteller no, así que
+   dos de tres linkeadas se ve a medio hacer. */
 .soy__palabra{
-  display: block;
+  position: relative;
   line-height: calc(58 * var(--u));
   color: var(--rosa);
-  text-decoration: none;
-  transition: translate .42s cubic-bezier(.16,.9,.3,1),
-              opacity   .42s ease;
+  white-space: pre;   /* conserva el espacio de las palabras de dos trozos */
 }
-/* El JavaScript pone esta clase un instante antes de cambiar la
-   palabra: la de ahora se va hacia arriba, y la nueva entra
-   desde abajo. */
-.soy__palabra.sale{ translate: 0 -100%; opacity: 0 }
-.soy__palabra.entra{ translate: 0 100%; opacity: 0; transition: none }
 
-.soy__palabra::after{
-  content: '';
-  position: absolute;
-  left: 0; right: 0;
-  bottom: .06em;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .28s cubic-bezier(.2,.8,.25,1);
+/* El artículo va en negro, como el "I am" que lo precede. En
+   el Figma solo el oficio es rosa. */
+.soy__letra--art{ color: #000 }
+
+.soy__letra{
+  display: inline-block;
+  /* El retraso de cada una. `--i` es su número de orden y lo
+     escribe el JavaScript al armar la palabra. */
+  animation-delay: calc(var(--i, 0) * 34ms);
 }
-.soy__palabra{ position: relative }
-.soy__palabra:hover::after,
-.soy__palabra:focus-visible::after{ transform: scaleX(1) }
+
+@keyframes letra-entra{
+  from{ opacity: 0; translate: 0 calc(42 * var(--u)); rotate: -14deg; scale: .62 }
+  to  { opacity: 1; translate: 0 0;                   rotate: 0deg;   scale: 1 }
+}
+@keyframes letra-sale{
+  from{ opacity: 1; translate: 0 0;                    rotate: 0deg;  scale: 1 }
+  to  { opacity: 0; translate: 0 calc(-38 * var(--u)); rotate: 12deg; scale: .62 }
+}
+
+/* La curva de entrada se pasa de 1 y vuelve: ese es el rebote.
+   La de salida no, porque algo que se va no tiene que insistir. */
+.soy__letra--entra{ animation: letra-entra .42s cubic-bezier(.22,1.35,.36,1) backwards }
+.soy__letra--sale { animation: letra-sale  .3s  cubic-bezier(.5,0,.75,0) forwards }
+
+/* El subrayado del hover se fue con el enlace: una palabra que
+   se subraya al pasarle el mouse promete que se puede clickear,
+   y aquí no se puede. */
 
 .bio{
   margin-top: calc(45 * var(--u));
@@ -637,17 +739,45 @@ body{
   z-index: 5;
 }
 
+/* ⚠️ Una fila de verdad, no tres cosas colocadas a mano.
+
+   Hasta el 29/12 las tres estaban en posiciones absolutas con
+   los números del Figma: 518, 482 y 542 de ancho, y los huecos
+   entre ellas salían de 96 y de 21. Casi cuatro veces uno que
+   el otro.
+
+   Ella lo vio sin medirlo: «me estresa que no se vea igual la
+   separación entre ellas». Eso es lo que pasa con un hueco
+   desparejo, molesta antes de que sepas qué es.
+
+   Ahora es una fila con tres columnas iguales y UN solo hueco,
+   escrito una vez. Ya no hay forma de que queden distintos:
+   el navegador reparte lo que sobra. */
 .cartas{
-  position: relative;
-  height: calc(700 * var(--u));
+  display: flex;
+  align-items: stretch;   /* las tres de la misma altura */
+  gap: calc(56 * var(--u));
+  /* 96 a la izquierda y 103 a la derecha. No es un descuido:
+     son los dos extremos de la línea del Figma (empieza en 96 y
+     mide 1676, o sea que termina en 1772). Con esos números las
+     cartas quedan a ras de la línea de arriba en los dos lados. */
+  padding-left: calc(96 * var(--u));
+  padding-right: calc(103 * var(--u));
   margin-top: calc(87 * var(--u));
 }
 
 .carta{
-  position: absolute;
+  flex: 1;              /* las tres miden lo mismo, sin excepción */
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Las tres cajas miden lo mismo de alto, pero las fotos no:
+     `space-between` empuja el texto al fondo de cada una, así
+     que los tres párrafos terminan a la misma altura aunque la
+     foto de arriba sea más alta o más baja. Sin esto, las
+     cartas quedaban del mismo alto con el texto flotando a
+     distintas alturas, que es peor que no alinearlas. */
+  justify-content: space-between;
   gap: calc(28 * var(--u));
   padding: calc(36 * var(--u)) calc(44 * var(--u));
   background: var(--papel);
@@ -663,21 +793,40 @@ body{
    `rotate` y el hover es `scale` y `box-shadow`. Si el hover
    usara `transform` en vez de propiedades sueltas, borraría el
    giro de base y las cartas se enderezarían de golpe. */
-.carta--1{ left: calc(82 * var(--u));   top: calc(10 * var(--u)); width: calc(518 * var(--u)); rotate: -5deg }
-.carta--2{ left: calc(696 * var(--u));  top: 0;                   width: calc(482 * var(--u)) }
-.carta--3{ left: calc(1199 * var(--u)); top: 0;                   width: calc(542 * var(--u)); rotate: 5deg }
+/* ⚠️ NINGUNA lleva giro de base: las tres arrancan rectas y
+   alineadas, que es lo que pidió. El movimiento sale entero del
+   balanceo de abajo.
 
+   Es un cambio más grande de lo que parece. Antes la de la
+   izquierda estaba a -5 grados y la de la derecha a +5, o sea
+   que el desorden estaba CONGELADO en el diseño: se veía igual
+   de torcido en el primer segundo que en el minuto diez.
+
+   Ahora el desorden lo pone el tiempo. Las tres oscilan
+   alrededor del cero con duraciones que no son múltiplos entre
+   sí (7,7 / 9,1 / 6,4 segundos), así que en cualquier instante
+   están en ángulos distintos y nunca vuelven a repetir la misma
+   foto. Rectas de base y vivas en movimiento. */
+
+/* El recorrido es chico a propósito: poco más de un grado para
+   cada lado. Con el hueco de 56 que tienen, un grado largo las
+   haría rozarse por las esquinas, y ahí se perdería justo lo
+   que ella quiere, que se vean alineadas.
+
+   Cada una sube y baja un poco además de girar, porque un giro
+   solo se lee como una bisagra, y un giro con un paso de
+   vertical se lee como algo que flota. */
 @keyframes mece-carta-1{
-  0%, 100%{ rotate: -5.6deg }
-  50%     { rotate: -4.3deg }
+  0%, 100%{ rotate: -1.1deg; translate: 0 0 }
+  50%     { rotate:  1.1deg; translate: 0 calc(-7 * var(--u)) }
 }
 @keyframes mece-carta-2{
-  0%, 100%{ rotate: -.7deg }
-  50%     { rotate:  .7deg }
+  0%, 100%{ rotate:  1.3deg; translate: 0 calc(-5 * var(--u)) }
+  50%     { rotate: -1.3deg; translate: 0 0 }
 }
 @keyframes mece-carta-3{
-  0%, 100%{ rotate: 4.4deg }
-  50%     { rotate: 5.7deg }
+  0%, 100%{ rotate: -1.4deg; translate: 0 0 }
+  50%     { rotate:  1.4deg; translate: 0 calc(-9 * var(--u)) }
 }
 .about:not(.quieto) .carta--1{ animation: mece-carta-1 7.7s ease-in-out infinite 1.1s }
 .about:not(.quieto) .carta--2{ animation: mece-carta-2 9.1s ease-in-out infinite  .5s }
@@ -730,9 +879,18 @@ body{
      archivo: las cartas crecían el doble de alto y se comían la
      línea, el botón del currículum y el pie. */
   height: auto;
-  aspect-ratio: 430 / 300;
+  /* ⚠️ NI `aspect-ratio` NI `object-fit`. Antes esto forzaba
+     430/300 y recortaba, y en la de niña el recorte se comía
+     justo su mano y el libro: lo único que explica la foto.
+
+     Lo pidió el 29/12 mandando su Figma: «me gustaría que acá
+     se vea más mi mano y el libro como en la referencia».
+
+     Y es la regla de siempre con sus imágenes: una foto que
+     ella ya resolvió entra entera, el CSS solo le da ancho. Las
+     tres tienen proporciones distintas (casi cuadrada, vertical
+     y apaisada) y así es como están en su Figma. */
   border-radius: calc(29 * var(--u));
-  object-fit: cover;
   display: block;
   /* Un pelín de gris de menos al pasar el mouse: la foto se
      "enciende" sin que haga falta moverla. */
@@ -756,7 +914,10 @@ body{
   position: absolute;
   left: calc(96 * var(--u));
   width: calc(1676 * var(--u));
-  top: calc(2177 * var(--u));
+  /* Bajó de 2177 a 2454 el 29/12: las fotos de la historia
+     dejaron de recortarse, así que las cartas crecieron y se
+     comían la línea. */
+  top: calc(2454 * var(--u));
   height: 0;
   border: 0;
   border-top: 1px solid var(--linea);
@@ -767,7 +928,7 @@ body{
   position: absolute;
   left: calc(96 * var(--u));
   right: calc(163 * var(--u));
-  top: calc(2251 * var(--u));
+  top: calc(2528 * var(--u));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -812,15 +973,50 @@ body{
    7. EL PIE (Frame 42)
    Va FUERA del panel, sobre el crema, igual que en la portada.
    ------------------------------------------------------------ */
-.barra{
+
+/* ============================================================
+   EL PIE
+
+   ⚠️ Las mismas medidas que el pie del resto del sitio, que
+   vive en css/estilos.css. Esta hoja no carga aquella, así que
+   los números están repetidos a propósito; si allá cambian,
+   acá también.
+
+   Son rem y no `--u`, igual que allá, porque el pie NO escala
+   con el dibujo: pertenece al sitio, no al About.
+
+   Antes esto era una barra propia de una sola fila, pegada al
+   panel y sin el crédito. Ella lo vio el 29/12: «está feo el
+   espaciado y no sale el designed y creado por Carlota Corzo
+   que usábamos en las otras páginas».
+   ============================================================ */
+.pie{
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: calc(1703 * var(--u));
-  margin: calc(28 * var(--u)) auto 0;
+  flex-direction: column;
+  gap: 1.75rem;
+  /* 4rem de aire antes del pie, que es `--sobre-el-pie` allá.
+     Los 1.5 de arriba y 2 de abajo son lo que le da cuerpo a la
+     banda en vez de dejar los enlaces pegados al borde. */
+  margin-top: 4rem;
+  padding: 1.5rem clamp(1.5rem, 12.6vw, 18.4375rem) 2rem;
+  background: transparent;
 }
-.barra a,
-.barra button{
+.pie-enlaces{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  min-height: 3.5rem;
+}
+.pie-credito{
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--gris);
+  text-align: center;
+}
+.pie-enlaces a,
+.pie-enlaces button{
   position: relative;
   font-family: inherit;
   font-size: calc(24 * var(--u));
@@ -832,9 +1028,9 @@ body{
   cursor: pointer;
   text-decoration: none;
 }
-.barra a.activo{ text-decoration: underline }
-.barra a::after,
-.barra button::after{
+.pie-enlaces a.activo{ text-decoration: underline }
+.pie-enlaces a::after,
+.pie-enlaces button::after{
   content: '';
   position: absolute;
   left: 0;
@@ -846,8 +1042,8 @@ body{
   transform-origin: left;
   transition: transform .28s cubic-bezier(.2,.8,.25,1);
 }
-.barra a:hover::after,
-.barra button:hover::after{ transform: scaleX(1) }
+.pie-enlaces a:hover::after,
+.pie-enlaces button:hover::after{ transform: scaleX(1) }
 
 
 /* ============================================================
@@ -872,10 +1068,10 @@ body{
 }
 
 @media (prefers-reduced-motion: no-preference){
-  .nav, .intro, .barra{ animation: sube .6s cubic-bezier(.16,.9,.3,1) backwards }
+  .nav, .intro, .pie{ animation: sube .6s cubic-bezier(.16,.9,.3,1) backwards }
   .nav  { animation-delay: .04s }
   .intro{ animation-delay: .12s }
-  .barra{ animation-delay: .5s }
+  .pie{ animation-delay: .5s }
 
   .retrato{ animation: aparece .7s cubic-bezier(.16,.9,.3,1) backwards .18s }
   .obj    { animation: aparece .62s cubic-bezier(.16,.9,.3,1) backwards }
@@ -1042,15 +1238,16 @@ body{
   .cierre p{ font-size: calc(26 * var(--u)); line-height: calc(34 * var(--u)) }
   .boton{ height: calc(62 * var(--u)); font-size: calc(26 * var(--u)) }
 
-  .barra{
-    width: 100%;
+  /* En celular los cinco enlaces no entran en una fila, así
+     que se parten en dos y se alinean a la izquierda. El
+     crédito se queda centrado debajo. */
+  .pie{ padding-inline: 24px }
+  .pie-enlaces{
     flex-wrap: wrap;
     gap: calc(20 * var(--u)) calc(34 * var(--u));
     justify-content: flex-start;
-    padding: 0 24px;
-    margin-top: calc(34 * var(--u));
   }
-  .barra a, .barra button{ font-size: calc(24 * var(--u)) }
+  .pie-enlaces a, .pie-enlaces button{ font-size: calc(24 * var(--u)) }
 }
 
 
@@ -1076,8 +1273,8 @@ body{
 .soy__palabra:focus-visible,
 .nav-links a:focus-visible,
 .nav-logo:focus-visible,
-.barra a:focus-visible,
-.barra button:focus-visible{
+.pie-enlaces a:focus-visible,
+.pie-enlaces button:focus-visible{
   outline: 2px solid var(--rosa);
   outline-offset: calc(6 * var(--u));
   border-radius: calc(6 * var(--u));

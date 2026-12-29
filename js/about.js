@@ -27,61 +27,123 @@ const QUIETO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ============================================================
    1. LA PALABRA QUE CAMBIA
 
-   Tres oficios, y cada uno es un enlace a su sección: designer
-   lleva a Work, illustrator a Illustration, writer a Writing.
+   Tres oficios distintos, no tres sinónimos. Esa es la regla,
+   y está cerrada en [[Portafolio — la línea I am a del About]]:
+   si rotara entre designer, diseñadora y UX/UI designer, la
+   línea se movería mucho y no diría nada nuevo.
 
-   Eso es lo que la saca de ser decoración. La frase dice tres
-   cosas y las tres se pueden comprobar bajando dos dedos: no se
-   puede ser impostora de algo que está ahí, hecho.
+   Storyteller va al final porque es la que nadie se espera, y
+   es la que une a las otras dos: su hilo es tomar la historia
+   de alguien y hacer que entre por los ojos.
 
-   Writer va al final porque es la que nadie se espera.
+   ⚠️ DOS COSAS CERRADAS EL 28/12 QUE NO SE REABREN:
+
+   «no soy writer pero sí storyteller». Es storyteller, no
+   writer. Lo volvió a pedir el 29/12.
+
+   «no linkees nada ahí y listo, solo que diga I am a y cambien
+   las palabritas». NINGUNA es enlace. Designer e illustrator
+   tienen sección propia y storyteller no, así que dos de tres
+   linkeadas se ve a medio hacer.
    ============================================================ */
-const PALABRAS = [
-  { palabra: 'designer',    donde: 'work.html' },
-  { palabra: 'illustrator', donde: 'illustration.html' },
-  { palabra: 'writer',      donde: 'writing.html' }
-];
+/* ⚠️ El artículo viaja CON la palabra, y no es un capricho.
+
+   La frase es "I am a ___" y la palabra del medio cambia. Con
+   el artículo fijo salía "I am a illustrator", que en inglés
+   está mal escrito: ahí va "an". No es una sutileza, es la
+   clase de error que a quien lee portafolios le salta de una.
+
+   Así que el artículo entra en la lista y se anima con el
+   resto. Para que no se vuelva rosa (en el Figma "I am a" es
+   negro y solo la palabra es rosa), las letras de antes del
+   primer espacio salen marcadas aparte y el CSS las pinta de
+   negro. La frase se ve igual que en su diseño y además está
+   bien escrita. */
+const PALABRAS = [ 'a designer', 'an illustrator', 'a storyteller' ];
 
 const palabra = document.getElementById('palabra');
 let cual = 0;
 
-/* El cambio son tres pasos y hay que respetarlos en orden, o se
-   ve el salto:
+/* ---------- Cómo se arma, letra por letra ----------
 
-     1. la palabra de ahora sube y se apaga        (.sale)
-     2. cuando terminó, se cambia el texto y se la
-        manda abajo SIN transición                 (.entra)
-     3. se le quita todo y sube sola a su sitio
+   Cada letra es su propio <span> con un número de orden (`--i`).
+   El CSS usa ese número para retrasarla: la primera arranca de
+   una, la segunda 34 milésimas después, y así. Eso es lo que
+   convierte un montón de letras moviéndose en una ola que va de
+   izquierda a derecha.
 
-   El paso 2 es el que no se puede saltear: si se cambiara el
-   texto sin moverla abajo primero, la palabra nueva aparecería
-   arriba y bajaría, que es al revés de como se lee. */
+   ⚠️ `aria-label` en la caja, y `aria-hidden` en cada letra.
+   Sin eso, un lector de pantalla puede leer "d, e, s, i, g, n,
+   e, r" deletreando, porque los <span> parten la palabra. Con
+   esto lee «designer» y ya.
+
+   El retraso de la última letra se devuelve, porque es lo que
+   dice cuánto dura la ola entera. */
+function escribePalabra(texto, clase){
+  palabra.textContent = '';
+
+  [...texto].forEach((letra, i) => {
+    const s = document.createElement('span');
+    /* Todo lo que está antes del primer espacio es el artículo
+       ("a" o "an") y se pinta de negro, no de rosa. */
+    const esArticulo = i <= texto.indexOf(' ');
+    s.className = 'soy__letra ' + clase + (esArticulo ? ' soy__letra--art' : '');
+    s.style.setProperty('--i', i);
+    s.setAttribute('aria-hidden', 'true');
+    /* Un espacio dentro de un inline-block se encoge a nada. El
+       espacio duro lo mantiene; por eso el CSS pone white-space
+       en `pre`. */
+    s.textContent = letra === ' ' ? '\u00A0' : letra;
+    palabra.appendChild(s);
+  });
+
+  /* La palabra entera, invisible, para quien usa lector de
+     pantalla. Va al final para que se lea después de 'I am a'. */
+  const leible = document.createElement('span');
+  leible.className = 'soy__leible';
+  leible.textContent = texto;
+  palabra.appendChild(leible);
+
+  return texto.length * 34;
+}
+
+/* El cambio son dos olas seguidas: primero se van las letras de
+   la palabra de ahora, en orden, y cuando terminó la última
+   entran las de la nueva, también en orden.
+
+   La espera no es un número fijo: se calcula con el largo de la
+   palabra, porque "illustrator" tiene once letras y "designer"
+   ocho. Con un número fijo, la palabra larga se cortaría a la
+   mitad de su propia salida. */
 function cambiaPalabra(){
   if(!palabra) return;
 
-  palabra.classList.add('sale');
+  const salida = escribePalabra(PALABRAS[cual], 'soy__letra--sale');
 
   setTimeout(() => {
     cual = (cual + 1) % PALABRAS.length;
-    palabra.textContent = PALABRAS[cual].palabra;
-    palabra.setAttribute('href', PALABRAS[cual].donde);
-
-    palabra.classList.remove('sale');
-    palabra.classList.add('entra');
-
-    /* Dos cuadros de espera. Con uno solo el navegador junta el
-       "ponte abajo sin transición" con el "sube" en el mismo
-       repintado, y la palabra aparece en su sitio sin moverse. */
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => palabra.classList.remove('entra'));
-    });
-  }, 420);   /* = la transición de .soy__palabra en el CSS */
+    escribePalabra(PALABRAS[cual], 'soy__letra--entra');
+  }, 300 + salida);   /* 300 = lo que dura una letra en irse */
 }
 
-if(palabra && !QUIETO){
-  /* 3,2 segundos: lo suficiente para leerla sin que la frase se
-     vuelva un cartel parpadeando. */
-  setInterval(cambiaPalabra, 3200);
+if(palabra){
+  /* La primera también entra letra por letra, al cargar. Si no,
+     la palabra aparecería de golpe y recién la segunda se
+     animaría, que se lee como que algo se encendió tarde. */
+  if(QUIETO){
+    /* Con el movimiento reducido se queda fija en designer, que
+       es la primera y la que más gente busca. */
+    escribePalabra(PALABRAS[0], '');
+  }else{
+    escribePalabra(PALABRAS[0], 'soy__letra--entra');
+    /* 1,8 segundos, que es lo que pide la nota del 28/12 y lo
+       que ella volvió a pedir el 29: «algo más rápida».
+
+       Aguanta ser tan corto porque la ola ya se come casi un
+       segundo: lo que se ve no es una palabra quieta esperando,
+       es una palabra terminando de entrar y empezando a irse. */
+    setInterval(cambiaPalabra, 1800);
+  }
 }
 
 

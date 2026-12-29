@@ -56,7 +56,6 @@
     <!-- El lienzo es el frame de tu Figma, 1875 de ancho,
          centrado dentro del panel. De él cuelga todo lo que
          lleva coordenadas. Está explicado en css/about.css. -->
-    <div class="lienzo">
 
     <nav class="nav" aria-label="Secciones">
       <a href="index.html" class="nav-logo">Carlota Corzo</a>
@@ -66,6 +65,7 @@
         <li><a href="writing.html">Writing</a></li>
       </ul>
     </nav>
+    <div class="lienzo">
 
 
     <!-- ------------------------------------------------------
@@ -78,15 +78,23 @@
            lee mal. -->
       <h1>Hi, i&rsquo;m<br>Carlota Corzo</h1>
 
-      <!-- La palabra cambia sola y cada una es un enlace a su
-           sección: designer a Work, illustrator a Illustration,
-           writer a Writing. Decidido el 28/12, está razonado en
-           la nota "la línea I am a del About".
+      <!-- La palabra cambia sola entre designer, illustrator y
+           storyteller. Cerrado el 28/12 y razonado en la nota
+           "la línea I am a del About".
+
+           NINGUNA es enlace, y eso es parte de la decisión, no
+           un olvido: designer e illustrator tienen sección
+           propia y storyteller no, así que dos de tres
+           linkeadas se ve a medio hacer.
+
+           El span escondido lleva la palabra más larga y le da
+           el ancho a la caja, para que el borde derecho no lata
+           en cada cambio. Está explicado en css/about.css.
 
            Si el JavaScript no corre, la palabra se queda en
-           "designer": un enlace válido y una frase verdadera. -->
+           "designer": una frase verdadera y completa. -->
       <p class="soy">
-        I am a <span class="soy__caja"><a class="soy__palabra" id="palabra" href="work.html">designer</a></span>
+        I am <span class="soy__caja"><span class="soy__ancho" aria-hidden="true">a designer</span><span class="soy__ancho" aria-hidden="true">an illustrator</span><span class="soy__ancho" aria-hidden="true">a storyteller</span><span class="soy__palabra" id="palabra"><span class="soy__letra soy__letra--art">a</span>&nbsp;designer</span></span>
       </p>
 
       <div class="bio">
@@ -242,14 +250,31 @@
 
 
   <!-- El pie va FUERA del panel, sobre el crema, igual que en
-       la portada y en el resto del sitio. -->
-  <div class="barra">
-    <button type="button" id="copiar-barra">Copy email</button>
-    <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
-    <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
-    <a href="about.html" class="activo">About me</a>
-    <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
-  </div>
+       la portada y en el resto del sitio.
+
+       ⚠️ Es la MISMA estructura y las mismas clases que el pie
+       de work.html, illustration.html y las demás: dos filas,
+       los enlaces arriba y el crédito debajo. Antes el About
+       tenía un pie propio de una sola fila y sin crédito, y por
+       eso se veía distinto al resto del sitio. -->
+  <footer class="pie">
+    <div class="pie-enlaces">
+      <button type="button" id="copiar-barra" class="pie-copiar">Copy email</button>
+      <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
+      <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
+      <a href="about.html" class="activo">About me</a>
+      <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+
+    <!-- El símbolo va con aria-hidden porque un lector de
+         pantalla leyendo "bala" en medio de la frase no aporta
+         nada: es un separador visual, no contenido. -->
+    <p class="pie-credito">
+      built &amp; designed by Carlota Corzo
+      <span aria-hidden="true">&bull;</span>
+      &copy; 2026
+    </p>
+  </footer>
 
 </section>
 
