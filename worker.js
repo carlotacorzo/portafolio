@@ -33,6 +33,82 @@
 import { onRequestGet as portero1 } from './functions/api/auth.js';
 import { onRequestGet as portero2 } from './functions/api/callback.js';
 
+/* ------------------------------------------------------------
+   LA DIRECCIÓN SE CORRIGE SOLA
+
+   En las páginas hay unas etiquetas que WhatsApp, LinkedIn y
+   Google leen para saber de qué es el link: el título, la
+   imagen que muestran y la dirección oficial de la página.
+   Esas etiquetas tienen que llevar la dirección ENTERA, no
+   valen las rutas cortas. O sea que el nombre del sitio está
+   escrito a mano en nueve archivos.
+
+   ⚠️ Y eso ya se rompió una vez. Hasta el 29/12 las nueve
+   decían `carlotacorzo.netlify.app`, el hospedaje viejo, que
+   sigue encendido pero con una copia vieja del sitio. O sea:
+   compartías el link nuevo y las redes iban a buscar la imagen
+   al sitio viejo. Peor todavía, el sitemap le decía a Google
+   que tu sitio vivía allá.
+
+   Se van a volver a romper el día que tengas dominio propio.
+   Por eso esto: antes de entregar una página, se cambia el
+   nombre del sitio por el que la persona está usando de
+   verdad. Si mañana entras por carlotacorzo.com, las etiquetas
+   dicen carlotacorzo.com sin que nadie toque nada.
+
+   Solo toca el nombre del sitio, nunca la ruta ni el resto.
+   ------------------------------------------------------------ */
+const ETIQUETAS = [
+  /* Estas dos dicen «esta página es ESTA dirección». Se arman
+     con la dirección que la persona está pidiendo de verdad,
+     la parte de la pregunta incluida (?proyecto=cachina).
+
+     ⚠️ Eso arregla algo que estaba mal y no se veía: en
+     proyecto.html la etiqueta decía siempre `/proyecto.html`,
+     a secas. O sea que si compartías Cachina y alguien
+     compartía MatchaRoom, para LinkedIn los dos links eran la
+     misma página. Y como estas etiquetas las leen robots, que
+     no ejecutan JavaScript, no había forma de arreglarlo desde
+     la página: tenía que ser acá. */
+  { el: 'meta[property="og:url"]',    attr: 'content', propia: true },
+  { el: 'link[rel="canonical"]',      attr: 'href',    propia: true },
+
+  /* Estas dos apuntan a un archivo (la imagen de compartir).
+     Se les cambia solo el nombre del sitio y se les respeta la
+     ruta, que es la del archivo y no la de la página. */
+  { el: 'meta[property="og:image"]',  attr: 'content' },
+  { el: 'meta[name="twitter:image"]', attr: 'content' }
+];
+
+function corrigeElSitio(respuesta, pedida) {
+  const tipo = respuesta.headers.get('content-type') || '';
+  if (!tipo.includes('text/html')) return respuesta;
+
+  let r = new HTMLRewriter();
+
+  for (const { el, attr, propia } of ETIQUETAS) {
+    r = r.on(el, {
+      element(e) {
+        if (propia) {
+          e.setAttribute(attr, pedida.origin + pedida.pathname + pedida.search);
+          return;
+        }
+        const valor = e.getAttribute(attr);
+        if (!valor) return;
+        try {
+          /* Se reconstruye con el origen de ahora y la ruta que
+             ya traía. Si lo que había no era una dirección
+             válida, se deja como estaba. */
+          const u = new URL(valor);
+          e.setAttribute(attr, pedida.origin + u.pathname + u.search);
+        } catch { /* no era una dirección; no se toca */ }
+      }
+    });
+  }
+
+  return r.transform(respuesta);
+}
+
 export default {
   async fetch(request, env) {
     /* Las barras repetidas se aplastan a una. Es una red de
@@ -46,6 +122,7 @@ export default {
     /* Todo lo demás es un archivo del sitio. Cloudflare ya lo
        busca solo antes de llegar hasta aquí; esto atiende lo que
        no encontró, y le deja responder con tu 404.html. */
-    return env.ASSETS.fetch(request);
+    const archivo = await env.ASSETS.fetch(request);
+    return corrigeElSitio(archivo, new URL(request.url));
   }
 };

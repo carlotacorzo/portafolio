@@ -4,4 +4,4 @@
 User-agent: *
 Disallow: /admin/
 
-Sitemap: https://carlotacorzo.netlify.app/sitemap.xml
+Sitemap: https://portafolio.carlota-belen-30.workers.dev/sitemap.xml
