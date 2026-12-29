@@ -1987,7 +1987,7 @@ body.visor-abierto { overflow: hidden; }
 
 /* ---------- EL TITULAR ---------- */
 .texto-cabecera {
-  max-width: calc(46rem + 2 * var(--margen));
+  max-width: calc(50rem + 2 * var(--margen));
   text-align: center;
   margin-bottom: 4rem;
 }
@@ -2028,7 +2028,7 @@ body.visor-abierto { overflow: hidden; }
    títulos, todas las listas que haya dentro de .texto-cuerpo.
    ------------------------------------------------------------ */
 .texto-cuerpo {
-  max-width: calc(42rem + 2 * var(--margen));   /* unos 70 caracteres por línea */
+  max-width: calc(54rem + 2 * var(--margen));   /* unos 70 caracteres por línea */
   font-size: 1.375rem;     /* 22px, más grande que el resto */
   line-height: 1.7;        /* renglones separados: se lee mejor */
   /* El bloque va centrado, pero el texto de dentro alineado a
