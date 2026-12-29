@@ -1380,3 +1380,33 @@ body{
    encima, esto no hace nada y tampoco estorba.
    ============================================================ */
 html{ scrollbar-gutter: stable }
+
+
+/* ------------------------------------------------------------
+   EL CELULAR, SEGUNDA PASADA (29/12/2026)
+
+   Lo mismo que se hizo en estilos.css, porque el About tiene
+   su propia copia del menu y del pie: centrados, y el dedo con
+   44px para tocar.
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .nav { align-items: center }
+  .nav-links { justify-content: center }
+
+  .pie-enlaces {
+    justify-content: center;
+    gap: 24px 28px;
+  }
+  .pie-credito { text-align: center }
+
+  .nav-links a::before,
+  .pie-enlaces a::before,
+  .pie-enlaces button::before {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
+  .nav-links a,
+  .pie-enlaces a,
+  .pie-enlaces button { position: relative }
+}

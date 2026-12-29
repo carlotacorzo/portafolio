@@ -928,3 +928,45 @@ body{
    encima, esto no hace nada y tampoco estorba.
    ============================================================ */
 html{ scrollbar-gutter: stable }
+
+
+/* ------------------------------------------------------------
+   EL CELULAR, SEGUNDA PASADA (29/12/2026)
+
+   Tres cosas, todas medidas a 390px en el sitio en vivo:
+
+   1. La barra de abajo empezaba a 16px del borde y el resto de
+      la pagina a 24. Ahora las dos a 24, que es --margen.
+
+   2. Los cinco enlaces iban pegados a la izquierda y el credito
+      centrado debajo, asi que el bloque salia chueco. Ahora los
+      dos centrados. El menu de arriba NO se centra: va dentro
+      del bloque del titular, que esta todo alineado a la
+      izquierda, y centrarlo solo a el lo desarma.
+
+   3. Los enlaces caian a 12,3px. El suelo sube a 13px, que es
+      lo minimo que se lee comodo en un telefono. El titular y
+      la frase no se tocan: eso es tu diseno.
+   ------------------------------------------------------------ */
+@media (max-width: 900px){
+  .barra{ padding: calc(32 * var(--u)) 24px }
+
+  .barra__enlaces{
+    justify-content: center;
+    /* 24px entre filas: las areas de pulsacion miden 44 y con
+       menos se pisarian al partirse en dos lineas. */
+    gap: 24px calc(40 * var(--u));
+  }
+
+  /* El original es calc(24 * var(--u)), que a 390px cae a 12,3px. */
+  .barra__enlaces a,
+  .barra__enlaces button{ font-size: max(13px, calc(24 * var(--u))); line-height: 1.4 }
+
+  /* El original es calc(20 * var(--u)), que a 390px cae a 10px. */
+  .hint{ font-size: max(12px, calc(20 * var(--u))); line-height: 1.4 }
+
+  /* El dedo: 11px arriba y 11 abajo, como en estilos.css */
+  .menu a::before,
+  .barra__enlaces a::before,
+  .barra__enlaces button::before{ inset: -11px 0 }
+}

@@ -1617,10 +1617,15 @@ body.visor-abierto { overflow: hidden; }
   .cuerpo { gap: 64px; }
 
   /* En celular la barra se parte en dos filas: tu nombre
-     arriba y los enlaces debajo, los dos pegados a la
-     IZQUIERDA. Estaban centrados hasta el 28/12, y por eso al
-     venir de la portada (donde van a la izquierda) el nombre y
-     los enlaces saltaban de sitio.
+     arriba y los enlaces debajo, los dos CENTRADOS.
+
+     Lo pediste el 29/12: "de preferencia las navigation bar
+     esten centradas". Estuvieron centrados hasta el 28/12,
+     cuando se pasaron a la izquierda para que no saltaran al
+     venir de la portada. Ese salto ya no existe: en celular se
+     le quita el nombre de transicion al logo (ver
+     transiciones.css), asi que el nombre se funde en vez de
+     deslizarse, y de donde venga da igual.
 
      Antes iban en una sola fila. Con la letra manuscrita, que
      es más ancha que la de antes, tu nombre ya no entra al
@@ -1629,7 +1634,7 @@ body.visor-abierto { overflow: hidden; }
   .nav {
     height: auto;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     padding: 14px var(--margen);
   }
@@ -1640,7 +1645,9 @@ body.visor-abierto { overflow: hidden; }
     white-space: nowrap;
   }
 
-  .nav-links { gap: 22px; }
+  /* flex-wrap para el iPhone SE (320px): si los tres no entran,
+     bajan, y centrados bajan parejos en vez de dejar un hueco. */
+  .nav-links { gap: 22px; justify-content: center; flex-wrap: wrap; }
 
   .nav-links a { font-size: 15px; }
 
@@ -1660,12 +1667,14 @@ body.visor-abierto { overflow: hidden; }
 
   .pie-enlaces {
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 16px 32px;
+    justify-content: center;
+    /* 24px de alto entre filas, no 16: las areas de pulsacion
+       miden 44px y con 16 se pisaban entre una fila y otra. */
+    gap: 24px 28px;
     min-height: 0;
   }
 
-  .pie-credito { font-size: 13px; text-align: left; }
+  .pie-credito { font-size: 13px; text-align: center; }
 
   .pie a,
   .pie button { font-size: 16px; line-height: 20px; }
@@ -2637,4 +2646,36 @@ html{ scrollbar-gutter: stable }
      Escrito igual a propósito: si un día se vuelve variable, se
      cambian los dos sitios juntos. */
   border-top: 1px solid #E0E0E0;
+}
+
+
+/* ------------------------------------------------------------
+   Z3. EL DEDO EN EL IPHONE
+   Agregado el 29/12/2026.
+
+   En escritorio los rectangulos invisibles de arriba (Z1) se
+   estiran 4px y dejan cada enlace en 31px de alto. Para un
+   mouse alcanza y la norma WCAG pide 24.
+
+   Apple pide 44pt, que es otra cosa: es el ancho del pulgar.
+   Medidos en el sitio en vivo a 390px, los enlaces del menu
+   daban 23px y los del pie 20. En el celular eso se falla.
+
+   Asi que en pantalla angosta el mismo rectangulo se estira
+   11px arriba y 11px abajo: 23 + 22 = 45. No cambia ni el
+   tamano de la letra, ni el subrayado, ni donde esta nada;
+   solo agranda lo que el dedo puede tocar.
+
+   ⚠️ Si alguna vez bajas el gap entre filas del pie por debajo
+   de 22px, estos rectangulos se empiezan a pisar entre una
+   fila y la otra. Por eso el de arriba esta en 24.
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .pie a::before,
+  .pie button::before,
+  .nav-links a::before,
+  .volver::before,
+  .work-mas a::before {
+    inset: -11px 0;
+  }
 }
