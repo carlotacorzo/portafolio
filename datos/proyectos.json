@@ -1,6 +1,7 @@
 {
   "proyectos": [
     {
+      "anchoCompleto": true,
       "imagenes": [
         {
           "reproduccion": "bucle",
@@ -159,6 +160,7 @@
       ]
     },
     {
+      "anchoCompleto": true,
       "imagenes": [
         {
           "ancho": "ancha",
@@ -216,6 +218,7 @@
       ]
     },
     {
+      "anchoCompleto": true,
       "imagenes": [
         {
           "ancho": "mitad",
@@ -292,6 +295,7 @@
       ]
     },
     {
+      "anchoCompleto": true,
       "imagenes": [
         {
           "ancho": "mitad",
