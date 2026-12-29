@@ -1460,3 +1460,24 @@ html{ scrollbar-gutter: stable }
     inset: -16px 0;
   }
 }
+
+
+/* El resto del barrido (29/12/2026). */
+@media (max-width: 900px){
+
+  /* Las pildoras de la banda daban 51 unidades de alto, que en
+     un telefono son 30px. Ademas se mueven solas, asi que
+     apuntarles ya es dificil de por si: con 44 al menos el
+     dedo tiene donde caer. */
+  .pildora{ position: relative }
+  .pildora::before{
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+
+  /* "Check my resume" daba 32px. Aqui no va un rectangulo
+     invisible: es un boton con borde, lo que se ve ES el area,
+     y un area invisible mas grande que el boton confunde. */
+  .boton{ min-height: 44px }
+}
