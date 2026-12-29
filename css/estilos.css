@@ -2861,3 +2861,48 @@ html{ scrollbar-gutter: stable }
 @media (max-width: 1100px) {
   .proyecto-cabecera { padding-top: 0; }
 }
+
+
+/* ============================================================
+   Z9. LA GALERIA, DE BORDE A BORDE (29/12/2026)
+
+   Ella, mirando un portafolio hecho en Framer: "si hay margenes
+   en la info pero las imagenes son de todo el ancho, y yo tengo
+   donde van dos juntas o una sola, pero me gustaria q entre
+   imagenes no tengan gap o q sea de muuuy delgadito y q se use
+   todo el ancho, se ve de impacto".
+
+   Es una decision de direccion de arte, no un arreglo, y es la
+   buena: el texto es para leer y por eso quiere margen; la
+   imagen es para mirar y el margen solo la achica.
+
+   DOS CAMBIOS, NADA MAS:
+   1. La galeria pierde sus margenes laterales. El resto de la
+      pagina (titular, descripcion, ficha, barra de proyectos)
+      los conserva, que es justo el contraste que te gusta.
+   2. El hueco entre imagenes pasa de 40px a 2. No cero: a cero,
+      dos fotos de colores parecidos se pegan y parecen una
+      sola. Dos pixeles es una linea de luz, se nota que son dos
+      piezas y no se ve como un hueco.
+
+   Tus clases siguen mandando igual: `ancha` ocupa la fila
+   entera, dos `mitad` van juntas, tres `un-tercio` por fila.
+   Lo que cambia es que ahora esa fila llega a los dos bordes
+   de la pantalla.
+
+   ⚠️ Los pies de foto si llevan margen: un texto pegado al
+   borde de la pantalla no se lee. Hoy no usas ninguno, pero
+   el dia que pongas uno va a salir bien.
+   ============================================================ */
+.galeria{
+  padding: 0;
+  gap: 2px;
+}
+.galeria .columna-doble{ gap: 2px }
+.galeria figcaption{ padding: 0 var(--margen) }
+
+@media (max-width: 1100px){
+  /* En el telefono lo mismo, y ahi pega mas todavia: una foto
+     de 390px de ancho contra una de 342. */
+  .galeria{ padding: 0; gap: 2px }
+}
