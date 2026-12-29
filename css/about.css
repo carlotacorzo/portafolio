@@ -926,11 +926,16 @@ body{
 .carta--1 .carta__foto{ object-position: center bottom }
 
 /* La de adolescente pierde 168px, que es mucho: es una foto
-   vertical metida en una caja apaisada. Se queda con la franja
-   del 45%, o sea un poco por encima del centro, que es donde
-   están la pantalla, ella y la tableta. Lo que se va es techo
-   arriba y escritorio abajo. */
-.carta--2 .carta__foto{ object-position: center 45% }
+   vertical metida en una caja apaisada.
+
+   El 75% corre la ventana hacia ABAJO, así que de esos 168 se
+   van 126 de arriba y solo 42 de abajo. Lo pidió el 29/12:
+   «menos techo y más cuerpo».
+
+   Arriba lo único que hay es pared, y lo que gana abajo es
+   ella: el hombro, el brazo y la mano sobre la tableta. En una
+   foto de alguien trabajando, las manos son el tema. */
+.carta--2 .carta__foto{ object-position: center 75% }
 
 .carta__texto{
   font-size: calc(24 * var(--u));
