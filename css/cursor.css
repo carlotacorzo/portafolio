@@ -31,15 +31,29 @@
    flechita de siempre y no con una pagina sin cursor.
    ============================================================ */
 
-/* Solo cuando el JavaScript confirmo que la bolita existe. */
+/* Solo cuando el JavaScript confirmo que la bolita existe.
+
+   ⚠️ EL !important NO SOBRA, Y ESTA MEDIDO.
+
+   El 29/12 ella: "cuando paso x encima de una imagen vuelve a
+   aparecer la manito". No era un olvido: reglas como
+   `.obj{ cursor: pointer }` pesan exactamente lo mismo que
+   `.sin-cursor *` (una clase cada una), y cuando dos reglas
+   pesan igual gana la que esta mas abajo. Esta hoja se carga
+   ANTES que portada.css y estilos.css, asi que perdia en cada
+   foto del collage, en cada tarjeta y en cada flecha del visor.
+
+   Subir la hoja de orden lo arreglaria hoy y volveria a
+   romperse el dia que alguien escriba `.galeria figure a`, que
+   ya pesa mas. El !important lo cierra de una vez. */
 .sin-cursor,
-.sin-cursor *{ cursor: none }
+.sin-cursor *{ cursor: none !important }
 
 /* ⚠️ Menos donde se escribe. Ahi el cursor de texto no es
    decoracion: es lo que te dice donde va a caer la letra. */
 .sin-cursor input,
 .sin-cursor textarea,
-.sin-cursor [contenteditable]{ cursor: text }
+.sin-cursor [contenteditable]{ cursor: text !important }
 
 .bolita,
 .bolita-punto{
@@ -113,5 +127,5 @@
   .bolita,
   .bolita-punto{ display: none }
   .sin-cursor,
-  .sin-cursor *{ cursor: auto }
+  .sin-cursor *{ cursor: auto !important }
 }

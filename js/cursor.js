@@ -40,10 +40,25 @@
      es TODO el efecto: lo que se ve como retraso elegante es
      nada mas esta resta.
 
-     El punto no usa esto. El punto va al destino y punto. */
+     El punto no usa esto. El punto va al destino y punto.
+
+     ⚠️ EL NUMERO ES TUYO, NO MIO.
+     Empezo en 0,18 y el 29/12 dijiste "no me encanta el delay".
+     Lo subi a 0,38, que es mas del doble de rapido: el aro
+     sigue llegando detras, pero ya no se arrastra.
+
+     Y para que no tengas que creerme: en /prueba-cursor hay un
+     deslizador. Lo mueves hasta que te guste y esta pagina se
+     acuerda de tu numero en TU navegador. Cuando des con el
+     bueno dimelo y lo dejo puesto para todo el mundo. */
   var destinoX = 0, destinoY = 0;
   var x = 0, y = 0;
-  var SEGUIMIENTO = 0.18;
+
+  var SEGUIMIENTO = 0.38;
+  try {
+    var guardado = parseFloat(localStorage.getItem("bolitaSeguimiento"));
+    if (guardado > 0.03 && guardado <= 1) SEGUIMIENTO = guardado;
+  } catch (e) { /* navegar en privado tira error aqui; da igual */ }
 
   var arrancada = false;
 
@@ -115,4 +130,11 @@
     requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);
+
+  /* Lo usa la pagina /prueba-cursor para que el deslizador se
+     sienta mientras lo mueves, sin tener que recargar. En el
+     resto del sitio nadie la llama. */
+  window.bolitaAjusta = function (n) {
+    if (n > 0.03 && n <= 1) SEGUIMIENTO = n;
+  };
 })();

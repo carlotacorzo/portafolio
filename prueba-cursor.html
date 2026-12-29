@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Prueba del cursor — Carlota Corzo</title>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <style>
+    :root{ --rosa:#EE588F; --texto:#444; --tenue:#767676 }
+    *{ box-sizing: border-box }
+    body{
+      margin:0; min-height:100vh; padding:48px 24px;
+      font-family:'Inter',system-ui,sans-serif; color:var(--texto);
+      background:#FDFBFA;
+      display:flex; flex-direction:column; align-items:center; gap:32px;
+    }
+    h1{ font-family:'Mansalva',cursive; font-weight:400; color:var(--rosa);
+        font-size:34px; margin:0; text-align:center }
+    .nota{ max-width:520px; text-align:center; font-size:16px; line-height:1.55 }
+    .mando{
+      width:min(520px,100%); background:#fff; border:1px solid #EEE;
+      border-radius:16px; padding:24px;
+    }
+    .valor{ display:flex; justify-content:space-between; align-items:baseline;
+            margin-bottom:12px; font-size:16px }
+    .valor b{ color:var(--rosa); font-size:26px; font-family:'Mansalva',cursive;
+              font-weight:400 }
+    input[type=range]{ width:100%; accent-color:var(--rosa) }
+    .extremos{ display:flex; justify-content:space-between; font-size:13px;
+               color:var(--tenue); margin-top:6px }
+    .campo{
+      display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+      width:min(760px,100%);
+    }
+    .campo a, .campo button{
+      font:inherit; font-size:16px; padding:14px 22px; border-radius:999px;
+      border:1.5px solid var(--rosa); color:var(--rosa); background:none;
+      text-decoration:none;
+    }
+    .caja{
+      width:min(760px,100%); height:260px; border-radius:16px;
+      background:linear-gradient(135deg,#FDE7EF,#F6F2FF);
+      display:grid; place-items:center; color:var(--tenue); font-size:15px;
+      text-align:center; padding:20px;
+    }
+    .pie{ font-size:14px; color:var(--tenue); text-align:center; max-width:520px }
+  </style>
+</head>
+<body>
+
+  <h1>Qué tanto se arrastra la bolita</h1>
+
+  <p class="nota">
+    Mueve el deslizador y pasea el mouse por esta página hasta que
+    te guste. Tu número se guarda en este navegador y vale también
+    para el sitio de verdad, así que puedes irte a Work y seguir
+    probando. Cuando des con el bueno, dime el número y lo dejo
+    puesto para todo el mundo.
+  </p>
+
+  <div class="mando">
+    <div class="valor">
+      <span>Qué tanto se arrastra</span>
+      <b id="rotulo">5</b>
+    </div>
+    <input type="range" id="palanca" min="1" max="10" step="1" value="5">
+    <div class="extremos">
+      <span>1 · se arrastra mucho</span>
+      <span>10 · pegada al mouse</span>
+    </div>
+  </div>
+
+  <div class="campo">
+    <a href="#">Un enlace</a>
+    <a href="#">Otro enlace</a>
+    <button type="button">Un botón</button>
+    <a href="work.html">Irme a Work a probar</a>
+  </div>
+
+  <div class="caja">
+    Pasa por encima de esta caja y de los botones de arriba:<br>
+    el aro crece y el punto se achica.
+  </div>
+
+  <p class="pie">
+    Esta página no sale en el menú ni en Google. Es solo para esto.
+  </p>
+
+  <script>
+    /* El deslizador va de 1 a 10 porque un numero de 0,18 no le
+       dice nada a nadie. Por dentro, 1 es 0,08 (muy arrastrada)
+       y 10 es 0,8 (casi pegada). */
+    var palanca = document.getElementById('palanca');
+    var rotulo  = document.getElementById('rotulo');
+
+    function aFraccion(n){ return Math.round((0.08 + (n - 1) * 0.08) * 100) / 100 }
+
+    /* Si ya habia un numero guardado, el deslizador arranca ahi. */
+    try {
+      var g = parseFloat(localStorage.getItem('bolitaSeguimiento'));
+      if (g > 0) {
+        var cerca = 1;
+        for (var i = 1; i <= 10; i++) {
+          if (Math.abs(aFraccion(i) - g) < Math.abs(aFraccion(cerca) - g)) cerca = i;
+        }
+        palanca.value = cerca;
+      }
+    } catch (e) {}
+    rotulo.textContent = palanca.value;
+
+    palanca.addEventListener('input', function(){
+      rotulo.textContent = palanca.value;
+      try { localStorage.setItem('bolitaSeguimiento', aFraccion(+palanca.value)) } catch (e) {}
+      /* Se avisa a la bolita sin recargar, para que el cambio se
+         sienta mientras mueves el deslizador. */
+      if (window.bolitaAjusta) window.bolitaAjusta(aFraccion(+palanca.value));
+    });
+  </script>
+  <script src="js/cursor.js" defer></script>
+</body>
+</html>
