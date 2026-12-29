@@ -2909,3 +2909,42 @@ html{ scrollbar-gutter: stable }
      pegar una imagen con la siguiente. */
   .galeria--ancha{ padding: 0; gap: 0 }
 }
+
+
+/* ============================================================
+   Z10. LA GALERIA A TODO EL ANCHO NO SE ANIMA (29/12/2026)
+
+   Ella: "quita las animaciones de carga o de pasar el mouse
+   encima en las fotos de las vistas detalladas en work cuando
+   se este en full width".
+
+   El motivo es el mismo para las dos animaciones: ahi las fotos
+   van PEGADAS, sin un pixel de hueco.
+
+   - El revelado hace entrar cada imagen subiendo 36px por su
+     cuenta, asi que entre dos vecinas se abre una rendija
+     blanca justo donde lo que se buscaba era que se leyeran
+     como una sola banda.
+   - El hover levanta la imagen 4px, y abre esa misma rendija
+     cada vez que pasas el mouse.
+
+   Las dos estaban bien pensadas para la grilla con margenes,
+   donde entre imagen e imagen hay 40px y ese movimiento se ve
+   como aire. Aqui pelean contra el efecto.
+
+   ⚠️ Lo de abajo es el cinturon, no el arreglo: el arreglo de
+   verdad esta en js/sitio.js, que directamente no les pone la
+   clase `revelar`. Esto es por si alguien se queda con una
+   version vieja de ese archivo en cache: sin esto veria las
+   imagenes invisibles para siempre, porque la clase `revelar`
+   empieza en opacidad 0 y es el JavaScript el que la enciende.
+   ============================================================ */
+.galeria--ancha figure.revelar{
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Y el hover, que levantaba 4px. */
+.galeria--ancha figure{ transition: none }
+.galeria--ancha figure:hover{ transform: none }

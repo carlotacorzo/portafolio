@@ -861,7 +861,18 @@ function activarRevelado() {
   // Qué bloques se revelan
   const candidatos = document.querySelectorAll(
     '.work-cabecera, .pieza, .entrada, .about-texto, .about-foto, ' +
-    '.timeline, .tools, .proyecto-cabecera, .galeria figure'
+    /* ⚠️ La galeria a todo el ancho se queda FUERA del revelado.
+       Ella el 29/12: "quita las animaciones de carga o de pasar
+       el mouse encima en las fotos de las vistas detalladas en
+       work cuando se este en full width".
+
+       Y tiene razon de sobra: ahi las fotos van pegadas, sin un
+       pixel de hueco. Si cada una entra subiendo 36px por su
+       cuenta, se abre una rendija blanca entre vecinas justo
+       donde lo que se buscaba era que se leyeran como una sola
+       banda. La animacion peleaba contra el efecto. */
+    '.timeline, .tools, .proyecto-cabecera,' +
+    '.galeria:not(.galeria--ancha) figure'
   );
 
   candidatos.forEach(el => el.classList.add('revelar'));
