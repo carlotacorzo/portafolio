@@ -60,7 +60,29 @@ body{
   overflow-x: clip;
   padding-bottom: calc(60 * var(--u));
 }
-.about > *{ --u: calc(100cqw / 1875) }
+
+/* ---------- ⚠️ EL TOPE DE 0,8: por qué hay un `min` ----------
+
+   Antes esto era `calc(100cqw / 1875)` a secas, o sea que la
+   página calcaba el Figma al pixel sea cual sea la ventana. En
+   una pantalla de 1900 eso deja --u en 1, y entonces la página
+   se dibuja al TAMAÑO REAL del Figma: letras de 24px donde el
+   resto del sitio pone 19, la foto a 884 de ancho, los dibujos
+   enormes. Lo dijo el 29/12 mirándolo: «enorme todo».
+
+   El resto del sitio nunca hace eso. css/estilos.css fija la
+   raíz en 12,8px, que es el 80% de los 16 del Figma, y de ahí
+   no se mueve por ancha que sea la pantalla. Solo el aire de
+   los lados respira.
+
+   El `min` hace lo mismo con dos palabras:
+
+     hasta 1500px de ancho   la página se encoge para entrar
+     de 1500 para arriba     se queda al 80%, como el resto
+
+   1500 = 1875 × 0,8. No es un número elegido al ojo: es el
+   mismo 80% del resto del sitio, escrito de otra manera. */
+.about > *{ --u: min(.8px, calc(100cqw / 1875)) }
 
 
 /* ------------------------------------------------------------
@@ -82,6 +104,23 @@ body{
   background: var(--papel);
   border-radius: 0 0 calc(30 * var(--u)) calc(30 * var(--u));
   box-shadow: 0 calc(25 * var(--u)) calc(46.9 * var(--u)) rgba(0,0,0,.1);
+}
+
+/* ---------- EL LIENZO ----------
+
+   La hoja blanca llega de borde a borde, como en el resto del
+   sitio. Pero el DIBUJO no: el dibujo mide 1875 unidades y, con
+   el tope de 0,8, en una pantalla ancha eso son 1500px.
+
+   Si las coordenadas colgaran del panel, el diseño se quedaría
+   pegado a la izquierda con un hueco de papel a la derecha.
+   Este div es el frame de tu Figma, centrado, y de él cuelga
+   todo lo que lleva coordenadas. */
+.lienzo{
+  position: relative;
+  width: calc(1875 * var(--u));
+  height: 100%;
+  margin-inline: auto;
 }
 
 
@@ -280,7 +319,15 @@ body{
 .retrato img{
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* `contain` y no `cover`. Con cover el navegador llenaba la
+     caja de 884 x 835 con una imagen de 900 x 978, y para eso
+     tenia que comerse 62px arriba y 62 abajo: el circulo rosa
+     salia mordido por los dos lados. Lo dijo el 29/12:
+     «cortada mi imagen».
+
+     Con contain entra la imagen entera y sobra aire a los
+     costados, que es papel blanco y no se ve. */
+  object-fit: contain;
   display: block;
   user-select: none;
 }
@@ -352,21 +399,21 @@ body{
 .obj--hurrem    img{ transform-origin: 50% 80% }
 
 @keyframes mece-matcha{
-  0%, 100%{ rotate: -11.1deg }
-  50%     { rotate:  -9.8deg }
+  0%, 100%{ rotate: -13.4deg; translate: 0 calc(-3 * var(--u)) }
+  50%     { rotate:  -7.6deg; translate: 0 calc(3 * var(--u)) }
 }
 @keyframes mece-audifonos{
-  0%, 100%{ rotate: 6.1deg }
-  50%     { rotate: 8deg }
+  0%, 100%{ rotate: 3.4deg }
+  50%     { rotate: 10.7deg }
 }
 @keyframes anda-hurrem{
   0%, 100%{ rotate: 11.39deg; translate: 0 0 }
-  25%     { rotate: 10.3deg;  translate: calc(-3 * var(--u)) calc(-5 * var(--u)) }
-  60%     { rotate: 12.4deg;  translate: calc(3 * var(--u))  calc(-2 * var(--u)) }
+  25%     { rotate: 7.6deg;   translate: calc(-9 * var(--u)) calc(-12 * var(--u)) }
+  60%     { rotate: 15.2deg;  translate: calc(9 * var(--u))  calc(-5 * var(--u)) }
 }
 @keyframes mece-caballete{
-  0%, 100%{ rotate: -6.9deg }
-  50%     { rotate: -5.7deg }
+  0%, 100%{ rotate: -9.1deg }
+  50%     { rotate: -3.5deg }
 }
 
 /* Las duraciones no son múltiplos entre sí a propósito: si lo
@@ -490,7 +537,7 @@ body{
 .tarjeta--matcha   { left: calc(830  * var(--u)); top: calc(418 * var(--u)) }
 .tarjeta--audifonos{ left: calc(1445 * var(--u)); top: calc(560 * var(--u)) }
 .tarjeta--hurrem   { left: calc(1000 * var(--u)); top: calc(770 * var(--u)) }
-.tarjeta--caballete{ left: calc(430  * var(--u)); top: calc(880 * var(--u)) }
+.tarjeta--caballete{ left: calc(300  * var(--u)); top: calc(802 * var(--u)) }
 
 
 /* ============================================================
@@ -636,18 +683,30 @@ body{
 .about:not(.quieto) .carta--2{ animation: mece-carta-2 9.1s ease-in-out infinite  .5s }
 .about:not(.quieto) .carta--3{ animation: mece-carta-3 6.4s ease-in-out infinite 1.6s }
 
-/* El mouse encima: se endereza, crece un pelo y levanta la
-   sombra. Enderezarse es lo que la hace sentir una foto de
-   verdad que alguien acaba de agarrar de la mesa. */
-.cartas:hover .carta{ opacity: .72 }
+/* El mouse encima: crece un pelo, levanta la sombra y frena su
+   balanceo. Frenar es la mitad del gesto: la carta se queda
+   quieta para que la leas, como cuando agarras una foto de la
+   mesa para mirarla bien. */
+/* ⚠️ Aquí había una regla que apagaba las OTRAS dos cartas al
+   pasar el mouse por una. Se quitó el 29/12: «están feas las
+   transparencias en my story».
+
+   Y tenía razón, por un motivo que vale anotar: apagar lo de al
+   lado funciona en el collage de arriba, donde los objetos son
+   dibujos recortados sobre papel blanco. Aquí no: las cartas
+   son FOTOS, y una foto a media opacidad no se lee como
+   apartada, se lee como descolorida. Parece un error de carga.
+
+   Así que la carta de encima se levanta sola, y las otras dos
+   se quedan como están. Que una suba ya es suficiente
+   diferencia. */
 .carta:hover{
-  opacity: 1;
   scale: 1.04;
   box-shadow: 0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(0,0,0,.26);
   animation-play-state: paused;
   z-index: 3;
 }
-.carta:focus-within{ opacity: 1; z-index: 3 }
+.carta:focus-within{ z-index: 3 }
 
 .carta__titulo{
   width: 100%;
@@ -867,6 +926,11 @@ body{
 @media (max-width: 900px){
   .about > *{ --u: calc(100cqw / 760) }
 
+  /* En celular el lienzo deja de ser un frame de 1875 y pasa a
+     ser la columna entera, que es lo que da el ancho a todo lo
+     que se apila. */
+  .lienzo{ width: 100%; height: auto }
+
   .panel{
     height: auto;
     padding: calc(40 * var(--u)) 24px calc(56 * var(--u));
@@ -964,7 +1028,6 @@ body{
     animation: none;
     padding: calc(28 * var(--u));
   }
-  .cartas:hover .carta{ opacity: 1 }
   .carta__titulo{ font-size: calc(28 * var(--u)); line-height: calc(34 * var(--u)) }
   .carta__texto{ font-size: calc(23 * var(--u)); line-height: calc(31 * var(--u)) }
 

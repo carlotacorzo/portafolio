@@ -135,6 +135,22 @@ objetos.forEach(o => {
   o.addEventListener('click', e => {
     e.stopPropagation();
     abrirTarjeta(o);
+
+    /* ⚠️ Soltar el foco cuando el clic vino del mouse.
+
+       Los dibujos son <button>, y un botón clickeado se queda
+       con el foco puesto. Encima lleva un aro rosa dibujado
+       para quien navega con el teclado, así que el aro se
+       quedaba pegado alrededor del objeto después de cerrar la
+       tarjeta. Lo dijo el 29/12: «que al seleccionar no se
+       quede el borde rosa».
+
+       `e.detail` cuenta los clics del mouse: vale 1 o más si lo
+       tocaste con el mouse, y 0 si llegaste con el teclado y
+       apretaste Enter o la barra. Así el aro desaparece para el
+       mouse y sigue estando para el teclado, que es justo para
+       quien se dibujó. */
+    if(e.detail > 0) o.blur();
   });
 });
 

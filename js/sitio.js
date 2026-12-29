@@ -103,6 +103,32 @@ async function datosDe(archivo) {
         return r.json();
       })
       .catch(e => {
+        /* ⚠️ Un intento más antes de darse por vencido, y solo
+           si el fallo fue de CONEXIÓN.
+
+           Un `fetch` que se corta a medio camino no trae estado
+           (no hubo respuesta que tuviera número), y eso es lo
+           que distingue «se cayó la conexión un segundo» de «el
+           servidor contestó 404». El primero se arregla solo
+           preguntando otra vez; el segundo no, y reintentarlo
+           sería hacer esperar a alguien para nada.
+
+           Pasó el 29/12: ella clickeó una etiqueta del About,
+           Work abrió, y los proyectos no cargaron. Con un
+           reintento, eso no se habría visto nunca. */
+        if (e.estado === undefined) {
+          return fetch(archivo).then(r => {
+            if (!r.ok) {
+              const fallo = new Error(archivo + ' respondió ' + r.status);
+              fallo.estado = r.status;
+              throw fallo;
+            }
+            return r.json();
+          });
+        }
+        throw e;
+      })
+      .catch(e => {
         /* Y esto es lo importante: si fallo, se borra de la
            memoria. Antes quedaba guardado el fallo, asi que
            cualquier intento posterior en la misma visita volvia
@@ -122,8 +148,17 @@ async function datosDe(archivo) {
    dice que fallo deja a alguien mirando una pantalla vacia sin
    saber si es su internet, su navegador o el sitio.
    ------------------------------------------------------------ */
-function avisoDeFallo(zona) {
+function avisoDeFallo(zona, error) {
   if (!zona) return;
+
+  /* El motivo de verdad va a la consola. El aviso de la pantalla
+     tiene que ser corto y en el idioma del sitio, pero cuando
+     esto falla hace falta saber POR QUÉ: si fue el archivo que
+     no estaba, el JSON roto o la conexión cortada. Sin esta
+     línea, un fallo pasajero no deja ni rastro y solo queda
+     volver a intentar a ciegas. */
+  if (error) console.error('[portafolio] no cargaron los datos:', error);
+
   zona.innerHTML =
     '<p class="sin-resultados">' +
       'This did not load.<br>' +
@@ -202,7 +237,7 @@ async function pintarGrilla() {
   try {
     proyectos = await traerProyectos();
   } catch (e) {
-    if (!esQueAunNoHayNada(e)) { avisoDeFallo(grilla); return; }
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(grilla, e); return; }
     proyectos = [];   /* el panel todavía no guardó ninguno */
   }
 
@@ -478,7 +513,7 @@ async function pintarWriting() {
       // año-mes-día se ordenan solas comparándolas como texto.
       .sort((a, b) => b.fecha.localeCompare(a.fecha));
   } catch (e) {
-    if (!esQueAunNoHayNada(e)) { avisoDeFallo(lista); return; }
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(lista, e); return; }
     entradas = [];   /* el panel todavía no guardó ninguna */
   }
 
@@ -606,7 +641,7 @@ async function pintarIlustraciones() {
        sitio y la página le decía al visitante «no hay dibujos
        todavía», o sea que por un corte de internet tu portafolio
        afirmaba que no tienes ilustraciones. */
-    if (!esQueAunNoHayNada(e)) { avisoDeFallo(zona); return; }
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(zona, e); return; }
     datos = null;   /* el panel todavía no guardó ninguna */
   }
 
