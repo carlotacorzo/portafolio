@@ -3,6 +3,164 @@
     {
       "imagenes": [
         {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/1.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/2.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/3.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/4.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/5.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/6.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/7.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/8.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/9.png"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/10.png"
+        }
+      ],
+      "descripcion": "Punch Social is a practice kit for teenagers learning social skills, made for the week between one session and the next. It was designed for Click Social, a workshop where everything happens out loud and the whiteboard gets erased, so students were going home with nothing in their hands to keep practising with.",
+      "visible": true,
+      "anio": 2026,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/260180315/Punch-Social-Kit-de-entrenamiento-social"
+        }
+      ],
+      "titulo": "Click Social",
+      "id": "click-social",
+      "portada": "imagenes/diseño-sin-título-9-.jpg",
+      "fecha": "December 2026",
+      "etiquetas": [
+        "packaging",
+        "illustration",
+        "editorial"
+      ]
+    },
+    {
+      "imagenes": [
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/tb2.gif"
+        },
+        {
+          "reproduccion": "controles",
+          "ancho": "mitad",
+          "archivo": "imagenes/tf.mp4"
+        }
+      ],
+      "descripcion": "ACADEMIC PROJECT\nThis project is a typographic animation inspired by Nadie Sabe Lo Que Va a Pasar Mañana by Bad Bunny, exploring Puerto Rican identity through celebration and resistance. The piece is built around the phrase “Yo soy de P f**in R”*, used as a visual manifesto that transforms pride into movement.\n\nThe animation was developed frame by frame using Procreate, embracing an organic, handcrafted aesthetic influenced by screen printing and Puerto Rican graphic traditions. ",
+      "visible": true,
+      "anio": 2026,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/240527135/Bad-Bunny-Serigrafia-en-animacion"
+        }
+      ],
+      "titulo": "Bad Bunny: Serigrafía en Movimiento",
+      "id": "bad-bunny",
+      "portada": "imagenes/tb2.gif",
+      "fecha": "December 2025",
+      "etiquetas": [
+        "motion",
+        "illustration"
+      ]
+    },
+    {
+      "imagenes": [
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/479514240463491.693f82b1c102c.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/b4739f240463491.693f82b1c1dda.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/94f75a240463491.693f82b1c2644.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/ea563f240463491.693f82b1c01b9.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/c9ce86240463491.693f82b1bf6a2.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/06fe3e240463491.693f82b1c09a6.jpg"
+        },
+        {
+          "reproduccion": "bucle",
+          "ancho": "mitad",
+          "archivo": "imagenes/a1c8e9240463491.693f82b1c15dd.jpg"
+        }
+      ],
+      "descripcion": "",
+      "visible": true,
+      "anio": 2025,
+      "enlaces": [
+        {
+          "texto": "Full project on Behance",
+          "url": "https://www.behance.net/gallery/240463491/MatchaRoom-UXUI-App-Design"
+        }
+      ],
+      "titulo": "MatchaRoom",
+      "id": "matcharoom",
+      "portada": "imagenes/diseño-sin-título-14-.jpg",
+      "fecha": "December 2025",
+      "etiquetas": [
+        "uxui"
+      ]
+    },
+    {
+      "imagenes": [
+        {
           "ancho": "ancha",
           "archivo": "imagenes/dg309-202501_2248_corzo-carlota_imagen04.jpg"
         },
@@ -136,37 +294,6 @@
     {
       "imagenes": [
         {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/tb2.gif"
-        },
-        {
-          "reproduccion": "controles",
-          "ancho": "mitad",
-          "archivo": "imagenes/tf.mp4"
-        }
-      ],
-      "descripcion": "ACADEMIC PROJECT\nThis project is a typographic animation inspired by Nadie Sabe Lo Que Va a Pasar Mañana by Bad Bunny, exploring Puerto Rican identity through celebration and resistance. The piece is built around the phrase “Yo soy de P f**in R”*, used as a visual manifesto that transforms pride into movement.\n\nThe animation was developed frame by frame using Procreate, embracing an organic, handcrafted aesthetic influenced by screen printing and Puerto Rican graphic traditions. ",
-      "visible": true,
-      "anio": 2026,
-      "enlaces": [
-        {
-          "texto": "Full project on Behance",
-          "url": "https://www.behance.net/gallery/240527135/Bad-Bunny-Serigrafia-en-animacion"
-        }
-      ],
-      "titulo": "Bad Bunny: Serigrafía en Movimiento",
-      "id": "bad-bunny",
-      "portada": "imagenes/tb2.gif",
-      "fecha": "December 2025",
-      "etiquetas": [
-        "motion",
-        "illustration"
-      ]
-    },
-    {
-      "imagenes": [
-        {
           "ancho": "mitad",
           "archivo": "imagenes/202302_dg305_vg51_carlota-corzo_01.png"
         },
@@ -203,133 +330,6 @@
       "etiquetas": [
         "editorial",
         "illustration"
-      ]
-    },
-    {
-      "imagenes": [
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/479514240463491.693f82b1c102c.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/b4739f240463491.693f82b1c1dda.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/94f75a240463491.693f82b1c2644.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/ea563f240463491.693f82b1c01b9.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/c9ce86240463491.693f82b1bf6a2.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/06fe3e240463491.693f82b1c09a6.jpg"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/a1c8e9240463491.693f82b1c15dd.jpg"
-        }
-      ],
-      "descripcion": "",
-      "visible": true,
-      "anio": 2026,
-      "enlaces": [
-        {
-          "texto": "Full project on Behance",
-          "url": "https://www.behance.net/gallery/240463491/MatchaRoom-UXUI-App-Design"
-        }
-      ],
-      "titulo": "MatchaRoom",
-      "id": "matcharoom",
-      "portada": "imagenes/diseño-sin-título-14-.jpg",
-      "fecha": "",
-      "etiquetas": [
-        "uxui"
-      ]
-    },
-    {
-      "imagenes": [
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/1.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/2.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/3.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/4.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/5.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/6.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/7.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/8.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/9.png"
-        },
-        {
-          "reproduccion": "bucle",
-          "ancho": "mitad",
-          "archivo": "imagenes/10.png"
-        }
-      ],
-      "descripcion": "Punch Social is a practice kit for teenagers learning social skills, made for the week between one session and the next. It was designed for Click Social, a workshop where everything happens out loud and the whiteboard gets erased, so students were going home with nothing in their hands to keep practising with.",
-      "visible": true,
-      "anio": 2026,
-      "enlaces": [
-        {
-          "texto": "Full project on Behance",
-          "url": "https://www.behance.net/gallery/260180315/Punch-Social-Kit-de-entrenamiento-social"
-        }
-      ],
-      "titulo": "Click Social",
-      "id": "click-social",
-      "portada": "imagenes/diseño-sin-título-9-.jpg",
-      "fecha": "December 2026",
-      "etiquetas": [
-        "packaging",
-        "illustration",
-        "editorial"
       ]
     }
   ]
