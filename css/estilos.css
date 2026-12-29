@@ -2697,3 +2697,69 @@ html{ scrollbar-gutter: stable }
 @media (max-width: 1100px) {
   .pie-enlaces { max-width: 340px; margin-inline: auto; }
 }
+
+
+/* ------------------------------------------------------------
+   Z5. EL BARRIDO DEL TELEFONO, PAGINA POR PAGINA
+   Agregado el 29/12/2026.
+
+   Medido a 390px en el sitio en vivo, pagina por pagina. Todo
+   lo de aqui abajo son cosas que el dedo no alcanzaba o que
+   alcanzaba de mas.
+   ------------------------------------------------------------ */
+
+/* ⚠️ ESTE NO ES UN PROBLEMA DE TAMANO, ES UN BOTON TRAMPA.
+
+   En la pagina de un texto, el "‹ All writing" es un <a> con
+   display:block y width:100%: ocupa los 390px de ancho de la
+   pantalla aunque el texto mida 90. O sea que tocando CUALQUIER
+   punto de ese renglon, aunque sea el vacio de la derecha, te
+   sacaba del articulo.
+
+   Con width:fit-content el enlace mide lo que mide su texto. El
+   padding de la izquierda se queda (es lo que lo alinea con el
+   margen de la pagina, que fue lo que pediste el 29/12: "el all
+   writing de arriba como estaba, no lo centres") y el de la
+   derecha se va, porque ahi solo sumaba area muerta. */
+.volver--texto {
+  width: fit-content;
+  padding-right: 0;
+}
+
+@media (max-width: 1100px) {
+
+  /* Tu nombre en la barra: 26px de alto y sin area de pulsacion.
+     Es el enlace al inicio y estaba entre los mas dificiles de
+     acertar de todo el sitio. */
+  .nav-logo { position: relative; }
+  .nav-logo::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+
+  /* Work: el filtro daba 35px y el "Clear filters" 19. */
+  .filtro-select {
+    min-height: 44px;
+  }
+  .limpiar { position: relative; }
+  .limpiar::before,
+  .proyecto-enlaces a::before {
+    content: "";
+    position: absolute;
+    inset: -13px 0;
+  }
+  .proyecto-enlaces a { position: relative; }
+
+  /* El "‹ All work" daba 42: le faltaban 2. */
+  .volver::before { inset: -13px 0; }
+
+  /* La navegacion entre proyectos daba 39. Aqui no sirve el
+     rectangulo invisible: el enlace ya es una caja con flecha y
+     nombre, asi que se le pide alto directamente. */
+  .nav-proyectos a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
