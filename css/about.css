@@ -1419,3 +1419,44 @@ html{ scrollbar-gutter: stable }
 @media (max-width: 900px) {
   .pie-enlaces{ max-width: 340px; margin-inline: auto }
 }
+
+
+/* ------------------------------------------------------------
+   EL BARRIDO DEL TELEFONO (29/12/2026)
+
+   Esta pagina NO carga estilos.css, asi que todo lo que se
+   arreglo alla hay que repetirlo aqui. Medido a 390px en el
+   sitio en vivo.
+   ------------------------------------------------------------ */
+@media (max-width: 900px){
+
+  /* Tu nombre en la barra daba 34px de alto y no tenia area de
+     pulsacion ninguna. Es el enlace al inicio. */
+  .nav-logo{ position: relative }
+  .nav-logo::before{
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+
+  /* Los tres del menu daban 43: faltaba 1 para los 44. */
+  .nav-links a::before{ inset: -13px 0 }
+
+  /* La X de las tarjetitas daba 17 x 17. Diecisiete pixeles es
+     menos de la mitad de lo que mide un dedo: para cerrar una
+     tarjeta habia que apuntar. El rectangulo invisible la deja
+     en 45 x 45 sin mover ni agrandar la X que se ve. */
+  .tarjeta__cerrar::before{
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+
+  /* El enlace de la playlist daba 13px de alto. */
+  .tarjeta__texto a{ position: relative }
+  .tarjeta__texto a::before{
+    content: "";
+    position: absolute;
+    inset: -16px 0;
+  }
+}
