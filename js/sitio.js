@@ -501,7 +501,7 @@ async function pintarProyecto() {
       </div>
     </section>
 
-    ${imagenes ? `<section class="galeria">${imagenes}</section>` : ''}
+    ${imagenes ? `<section class="galeria${p.anchoCompleto ? ' galeria--ancha' : ''}">${imagenes}</section>` : ''}
 
     ${(anterior || siguiente) ? `
       <nav class="nav-proyectos">

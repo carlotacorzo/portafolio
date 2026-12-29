@@ -149,6 +149,16 @@ collections:
                 required: false
                 hint: "La que se ve en la grilla de Work y en el carrusel que gira. Sin ella, el proyecto sale como un cuadro gris."
 
+              # La casilla va ANTES de la lista de imagenes, no
+              # despues: es una decision sobre como se van a ver
+              # todas, asi que se toma antes de subirlas.
+              - name: "anchoCompleto"
+                label: "Imágenes a todo el ancho"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Encendida, las imágenes de ESTE proyecto llegan de borde a borde de la pantalla y van pegadas una a la otra, sin hueco. Se ve de impacto con fotos grandes y renders. Apagada, se ven en la grilla de siempre, con márgenes a los lados. Ojo con las piezas que ya traen su propio margen dibujado: pegadas al borde parecen cortadas."
+
               - name: "imagenes"
                 label: "Imágenes y videos"
                 label_singular: "imagen o video"

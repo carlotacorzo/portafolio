@@ -2863,46 +2863,49 @@ html{ scrollbar-gutter: stable }
 }
 
 
+
 /* ============================================================
-   Z9. LA GALERIA, DE BORDE A BORDE (29/12/2026)
+   Z9. LA GALERIA A TODO EL ANCHO, PROYECTO POR PROYECTO
+   Puesta el 29/12/2026.
 
-   Ella, mirando un portafolio hecho en Framer: "si hay margenes
-   en la info pero las imagenes son de todo el ancho, y yo tengo
-   donde van dos juntas o una sola, pero me gustaria q entre
-   imagenes no tengan gap o q sea de muuuy delgadito y q se use
-   todo el ancho, se ve de impacto".
+   Ella empezo pidiendolo para todos, mirando un portafolio
+   hecho en Framer: "si hay margenes en la info pero las
+   imagenes son de todo el ancho (...) se ve de impacto". Lo
+   probamos asi y ella misma lo corrigio: "tengo una idea mejor,
+   que sea una opcion dentro de admin, un checkbox de si quiero
+   o no full width, pq por ejemplo en bad bunny no se ve bien".
 
-   Es una decision de direccion de arte, no un arreglo, y es la
-   buena: el texto es para leer y por eso quiere margen; la
-   imagen es para mirar y el margen solo la achica.
+   Tenia razon y es la decision correcta: a todo el ancho le
+   queda bien a una foto de producto o a un render grande, y le
+   queda mal a una pieza que ya trae su propio margen dibujado,
+   como las de Bad Bunny, que al pegarse al borde se ven
+   cortadas.
 
-   DOS CAMBIOS, NADA MAS:
-   1. La galeria pierde sus margenes laterales. El resto de la
-      pagina (titular, descripcion, ficha, barra de proyectos)
-      los conserva, que es justo el contraste que te gusta.
-   2. El hueco entre imagenes pasa de 40px a 2. No cero: a cero,
-      dos fotos de colores parecidos se pegan y parecen una
-      sola. Dos pixeles es una linea de luz, se nota que son dos
-      piezas y no se ve como un hueco.
+   ASI QUE NO MANDA LA HOJA DE ESTILO, MANDA ELLA:
+   en el panel, dentro de cada proyecto, hay una casilla
+   "Imagenes a todo el ancho". Encendida, el sitio le pone a la
+   galeria la clase `galeria--ancha`. Apagada, no pasa nada y el
+   proyecto se ve como siempre.
 
-   Tus clases siguen mandando igual: `ancha` ocupa la fila
-   entera, dos `mitad` van juntas, tres `un-tercio` por fila.
-   Lo que cambia es que ahora esa fila llega a los dos bordes
-   de la pantalla.
-
-   ⚠️ Los pies de foto si llevan margen: un texto pegado al
-   borde de la pantalla no se lee. Hoy no usas ninguno, pero
-   el dia que pongas uno va a salir bien.
+   SIN HUECO, CERO, pegadas. Lo probe con 2px y ella: "no, sin
+   gap, 0px, a eso me refiero". Es lo que hace que dos fotos
+   lean como una sola banda de color.
    ============================================================ */
-.galeria{
+.galeria--ancha{
   padding: 0;
-  gap: 2px;
+  gap: 0;
 }
-.galeria .columna-doble{ gap: 2px }
-.galeria figcaption{ padding: 0 var(--margen) }
+.galeria--ancha .columna-doble{ gap: 0 }
+
+/* ⚠️ Los pies de foto si conservan su margen. Una foto puede
+   tocar el borde de la pantalla; un texto no, porque no se
+   lee. Hoy no usas ninguno, pero el dia que pongas uno va a
+   salir bien sin tener que acordarte de esto. */
+.galeria--ancha figcaption{ padding: 0 var(--margen) }
 
 @media (max-width: 1100px){
-  /* En el telefono lo mismo, y ahi pega mas todavia: una foto
-     de 390px de ancho contra una de 342. */
-  .galeria{ padding: 0; gap: 2px }
+  /* En el telefono la galeria ya es una sola columna, asi que
+     esto es solo quitarle los 24px de margen a cada lado y
+     pegar una imagen con la siguiente. */
+  .galeria--ancha{ padding: 0; gap: 0 }
 }
