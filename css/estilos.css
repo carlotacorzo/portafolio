@@ -576,10 +576,10 @@ a {
 .filtro-caja::after {
   content: "";
   position: absolute;
-  right: 1.5rem;
+  right: 1.25rem;
   top: 50%;
-  width: 14px;
-  height: 9px;
+  width: 12px;
+  height: 8px;
   margin-top: -4px;
   pointer-events: none;
   background: no-repeat center/contain
@@ -590,11 +590,15 @@ a {
   appearance: none;
   -webkit-appearance: none;
   font-family: inherit;
-  font-size: 1.5rem;       /* 24px */
+  /* 18px: el mismo que "See everything on Behance", con el que
+     hacen pareja en esa fila. Estaba en 24px y competia con el
+     titular de al lado (26px): un control no puede pesar lo mismo
+     que el titulo de la seccion. Bajado el 28/12/2026. */
+  font-size: 1.125rem;
   color: var(--texto);     /* era negro puro; ahora el gris del sitio */
   background: transparent;
   border: none;
-  padding: 0.6rem 3.5rem 0.6rem 1.75rem;  /* el hueco de la derecha es para la flecha */
+  padding: 0.5rem 3rem 0.5rem 1.375rem;  /* el hueco de la derecha es para la flecha */
   cursor: pointer;
   transition: color 0.3s var(--curva);
 }
@@ -603,7 +607,7 @@ a {
    en la página, no lleva a otro lado. Pero se ve como texto. */
 .limpiar {
   font-family: inherit;
-  font-size: 1.5rem;
+  font-size: 1.125rem;   /* igual que el desplegable, su pareja */
   color: var(--gris);
   background: none;
   border: none;
@@ -1431,12 +1435,6 @@ a {
   transform: scale(1.03);
 }
 
-.ilustracion-titulo {
-  display: block;
-  margin-top: 1rem;
-  font-size: 1.125rem;     /* 18px */
-  line-height: 1.4;
-}
 
 /* El foco del teclado, visible. Sin esto, quien navega con el
    tabulador no sabe en qué dibujo está. */
@@ -1727,7 +1725,6 @@ body.visor-abierto { overflow: hidden; }
 
   .ilustracion { --alto: 180px; }
 
-  .ilustracion-titulo { font-size: 15px; margin-top: 10px; }
 
   /* El visor, con menos respiro alrededor: en el celular la
      pantalla es el recurso escaso. */
@@ -1851,7 +1848,13 @@ body.visor-abierto { overflow: hidden; }
    ============================================================ */
 
 .texto-cabecera {
-  max-width: 54rem;
+  /* El max-width tiene que contar el margen de pagina aparte.
+     Antes decia 54rem a secas, y como box-sizing es border-box,
+     los dos margenes (217px cada uno a 1728px de ancho) se comian
+     435 de esos 691 y dejaban 256px para el titulo. Un titular de
+     48px en 256px se parte palabra por palabra: era eso lo que se
+     veia horrible. Arreglado el 28/12/2026. */
+  max-width: calc(54rem + 2 * var(--margen));
   padding: 0 var(--margen);
 }
 
@@ -1883,7 +1886,8 @@ body.visor-abierto { overflow: hidden; }
    títulos, todas las listas que haya dentro de .texto-cuerpo.
    ------------------------------------------------------------ */
 .texto-cuerpo {
-  max-width: 44rem;        /* unos 70 caracteres por línea */
+  /* Mismo arreglo que la cabecera: el margen va aparte. */
+  max-width: calc(44rem + 2 * var(--margen));   /* unos 70 caracteres por linea */
   padding: 0 var(--margen);
   font-size: 1.375rem;     /* 22px, más grande que el resto */
   line-height: 1.7;        /* renglones separados: se lee mejor */
@@ -2321,3 +2325,85 @@ body.visor-abierto { overflow: hidden; }
    su rectángulo se cuelgue de él. (Un ::before absoluto no se
    vuelve hijo flexible, así que no le descoloca la flecha.) */
 .volver { position: relative; }
+
+
+/* ------------------------------------------------------------
+   Z2. EL AIRE ANTES DEL PIE, PÁGINA POR PÁGINA
+   Agregado el 28/12/2026.
+
+   El problema: medido a 1728px, work y about dejaban 66px entre
+   lo último y el pie, mientras illustration dejaba 313px. Esos
+   66px no son una decisión, son lo que sobró: en work el último
+   elemento es la línea de categorías de una tarjeta, y en about
+   la última fila de herramientas. Los dos son texto chiquito y
+   denso, así que el pie se les venía encima.
+
+   No se tocó --sobre-el-pie (los 64px de todas las páginas)
+   porque illustration ya tiene aire de sobra por su propia
+   grilla, y subirlo ahí dejaría un vacío.
+
+   Si te parece mucho o poco, el número de abajo es el único
+   que hay que mover.
+   ------------------------------------------------------------ */
+:root {
+  --aire-final: 6rem;   /* 96px, que se suman a los 64px del pie */
+}
+
+.cuerpo--work,
+.cuerpo--about,
+#proyecto,
+#texto {
+  padding-bottom: var(--aire-final);
+}
+
+@media (max-width: 900px) {
+  :root { --aire-final: 3rem; }   /* 48px: en celular el dedo ya hace de margen */
+}
+
+
+/* ------------------------------------------------------------
+   Z3. EL VISOR DE ILUSTRACIONES
+   Agregado el 28/12/2026, a pedido suyo.
+
+   Tres cosas:
+
+   1. CUANDO SE ABRE, SE VA TODO LO DEMÁS
+      El visor tapa la pantalla, pero el pie y la barra seguían
+      asomando debajo. Quedaba raro: estás mirando un dibujo a
+      pantalla completa y abajo te ofrecen "Resume".
+
+   2. LA ENTRADA DEJA DE SER UN GOLPE
+      Antes aparecía de un fotograma al otro. Ahora el fondo
+      aparece suave y la imagen entra creciendo un pelín.
+
+   3. LA IMAGEN ENTRA DESPUÉS QUE EL FONDO
+      Son dos tiempos distintos a propósito: si entran juntos
+      parece un parpadeo, y escalonados parece que se abre.
+   ------------------------------------------------------------ */
+
+/* 1. El resto de la página se va mientras el visor está abierto */
+body.visor-abierto .pie,
+body.visor-abierto .nav { display: none; }
+
+/* 2 y 3. La entrada */
+.visor:not([hidden]) { animation: visor-fondo 0.28s var(--curva) both; }
+
+.visor:not([hidden]) .visor-marco {
+  animation: visor-pieza 0.34s var(--curva) 0.06s both;
+}
+
+@keyframes visor-fondo {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+@keyframes visor-pieza {
+  from { opacity: 0; transform: scale(0.97) }
+  to   { opacity: 1; transform: none }
+}
+
+/* Si pediste menos movimiento en tu sistema, aparece y ya. */
+@media (prefers-reduced-motion: reduce) {
+  .visor:not([hidden]),
+  .visor:not([hidden]) .visor-marco { animation: none }
+}

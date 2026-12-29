@@ -26,8 +26,7 @@ const FICHAS = {
   work: {
     titulo: 'My work',
     texto: [
-      'I work across UX/UI, branding, editorial, packaging and motion.',
-      'They look like different jobs, but they\u2019re the same one: understanding what someone needs to say, and finding the form that says it.'
+      'I work across UX/UI, branding, editorial, packaging and motion, understanding what someone needs to say, and finding the form that says it.'
     ],
     ir: { href: 'work.html', texto: 'Go to my work \u2192' }
   },
@@ -52,8 +51,7 @@ const FICHAS = {
        Si algún día hay que cambiarlo, se le pregunta: es su voz,
        no una frase de relleno que se pueda reescribir. */
     texto: [
-      'I’m a graphic designer with an endless curiosity for art, culture and the little details people often overlook.',
-      'I have too many ideas and a love for learning new things.'
+      'I’m a graphic designer with an endless curiosity for art, culture and the little details people often overlook.'
     ],
     ir: { href: 'about.html', texto: 'Go to about me \u2192' }
   },

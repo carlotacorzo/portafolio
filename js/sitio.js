@@ -601,10 +601,13 @@ async function pintarIlustraciones() {
 
   zona.innerHTML = ILUSTRACIONES.map((i, n) => `
     <button class="ilustracion" type="button" data-n="${n}">
+      <!-- Sin titulo a la vista: lo pidio ella el 28/12. La grilla
+           es solo fotos. El titulo sigue viviendo en el alt de la
+           imagen, asi que el boton no se queda mudo para un lector
+           de pantalla ni para Google. -->
       <span class="ilustracion-marco">
         <img src="${limpio(i.imagen)}" alt="${limpio(i.titulo)}" loading="lazy" decoding="async">
       </span>
-      <span class="ilustracion-titulo">${limpio(i.titulo)}</span>
     </button>
   `).join('');
 
