@@ -489,10 +489,11 @@ async function pintarProyecto() {
 
     ${imagenes ? `<section class="galeria">${imagenes}</section>` : ''}
 
-    <nav class="nav-proyectos">
-      ${enlace(anterior, 'prev')}
-      ${enlace(siguiente, 'next')}
-    </nav>
+    ${(anterior || siguiente) ? `
+      <nav class="nav-proyectos">
+        ${enlace(anterior, "prev")}
+        ${enlace(siguiente, "next")}
+      </nav>` : ""}
   `;
 }
 
@@ -584,20 +585,59 @@ async function pintarTexto() {
     cuerpo = '<p class="texto-pendiente">Coming soon.</p>';
   }
 
+  /* La foto de arriba. Es opcional: si no la pusiste en el
+     panel, aquí no queda ni el hueco.
+
+     El alt sale vacío a propósito cuando no escribiste qué se
+     ve: un alt vacío le dice al lector de pantalla "esto es
+     decoración, sáltatelo", que es mejor que leerle en voz alta
+     el nombre del archivo. */
+  const foto = e.imagen ? `
+    <figure class="texto-foto">
+      <img src="${limpio(e.imagen)}" alt="${limpio(e.imagenAlt || '')}"
+           loading="eager" decoding="async">
+      ${e.imagenPie ? `<figcaption>${limpio(e.imagenPie)}</figcaption>` : ''}
+    </figure>` : '';
+
+  /* Anterior y siguiente, igual que entre proyectos: salen
+     solos del orden de la lista, sin que haya que enlazarlos a
+     mano. Ordenadas por fecha, de la más nueva a la más vieja,
+     que es como se ven en Writing. */
+  const visibles = todas
+    .filter(x => x.visible)
+    .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+  const i = visibles.findIndex(x => x.id === e.id);
+  const anterior = visibles[i - 1];
+  const siguiente = visibles[i + 1];
+
+  const enlace = (ent, lado) => {
+    if (!ent) return '<span></span>';
+    const texto = lado === 'prev' ? 'Previous piece' : 'Next piece';
+    const flecha = lado === 'prev' ? '&#8249;' : '&#8250;';
+    const nombre = `<span>${texto}<span class="nombre">${limpio(ent.titulo)}</span></span>`;
+    return `<a href="texto.html?t=${encodeURIComponent(ent.id)}">${
+      lado === 'prev' ? flecha + nombre : nombre + flecha
+    }</a>`;
+  };
+
   cont.innerHTML = `
-    <section class="texto-cabecera">
-      <a href="writing.html" class="volver">&#8249; All writing</a>
-      <p class="texto-fecha"><time datetime="${limpio(e.fecha)}">${limpio(e.fechaVisible)}</time></p>
+    <a href="writing.html" class="volver volver--texto">&#8249; All writing</a>
+
+    ${foto}
+
+    <header class="texto-cabecera">
       <h1 class="texto-titulo">${limpio(e.titulo)}</h1>
       <p class="texto-bajada">${limpio(e.bajada)}</p>
-    </section>
+      <p class="texto-fecha"><time datetime="${limpio(e.fecha)}">${limpio(e.fechaVisible)}</time></p>
+    </header>
 
     <article class="texto-cuerpo">${cuerpo}</article>
 
-    <nav class="nav-proyectos">
-      <a href="writing.html"><span>&#8249;</span><span>All writing</span></a>
-      <span></span>
-    </nav>
+    ${(anterior || siguiente) ? `
+      <nav class="nav-proyectos">
+        ${enlace(anterior, "prev")}
+        ${enlace(siguiente, "next")}
+      </nav>` : ""}
   `;
 }
 

@@ -34,6 +34,70 @@ import { onRequestGet as portero1 } from './functions/api/auth.js';
 import { onRequestGet as portero2 } from './functions/api/callback.js';
 
 /* ------------------------------------------------------------
+   LA FICHA DE UN TEXTO O DE UN PROYECTO
+
+   Añadido el 29/12/2026, y es la razón de que el Worker
+   exista de verdad.
+
+   El problema: en tu sitio, los artículos y los proyectos NO
+   están escritos en el HTML. Los pinta el navegador al cargar,
+   leyendo los JSON de datos/. Eso está bien para quien entra a
+   mirar, pero las etiquetas de compartir las leen robots
+   (Google, LinkedIn, WhatsApp) que NO ejecutan JavaScript.
+
+   O sea: escribías un artículo largo, lo compartías en
+   LinkedIn, y el recuadro mostraba "Writing — Carlota Corzo"
+   y la imagen genérica del sitio. El título que escribiste no
+   aparecía en ningún lado, y Google tampoco lo veía.
+
+   Lo que hace esto: cuando alguien (o un robot) pide
+   /texto?t=doomscrolling, el Worker abre datos/writing.json,
+   busca esa entrada y le mete su título, su resumen y su foto
+   a las etiquetas ANTES de entregar la página.
+
+   El navegador sigue pintando lo mismo que antes. Esto es
+   solo para los que no miran.
+   ------------------------------------------------------------ */
+const FICHAS = {
+  '/texto':    { datos: 'datos/writing.json',   lista: 'entradas',  clave: 't', resumen: 'bajada',      imagen: 'imagen'  },
+  '/proyecto': { datos: 'datos/proyectos.json', lista: 'proyectos', clave: 'p', resumen: 'descripcion', imagen: 'portada' }
+};
+
+async function fichaDe(pedida, env) {
+  /* Sirve igual con /texto y con /texto.html: las dos llegan. */
+  const f = FICHAS[pedida.pathname.replace(/\.html$/, '')];
+  if (!f) return null;
+
+  const id = pedida.searchParams.get(f.clave);
+  if (!id) return null;
+
+  try {
+    const r = await env.ASSETS.fetch(new URL('/' + f.datos, pedida.origin));
+    if (!r.ok) return null;
+
+    const json = await r.json();
+    /* `visible` apagado = borrador. Un borrador no debe salir
+       bonito al compartirlo: no debe salir. */
+    const item = (json[f.lista] || []).find(x => x && x.id === id && x.visible);
+    if (!item) return null;
+
+    return {
+      titulo:  item.titulo || '',
+      resumen: item[f.resumen] || '',
+      /* encodeURI porque dos portadas tuyas tienen tildes y eñe
+         en el nombre del archivo (diseño-sin-título-9-.jpg). Sin
+         esto, la dirección que ve LinkedIn está rota. */
+      imagen:  item[f.imagen] ? encodeURI(item[f.imagen].replace(/^\/+/, '')) : ''
+    };
+  } catch {
+    /* Si el JSON no se puede leer, la página sale con sus
+       etiquetas de siempre. Nunca se cae por esto. */
+    return null;
+  }
+}
+
+
+/* ------------------------------------------------------------
    LA DIRECCIÓN SE CORRIGE SOLA
 
    En las páginas hay unas etiquetas que WhatsApp, LinkedIn y
@@ -80,11 +144,47 @@ const ETIQUETAS = [
   { el: 'meta[name="twitter:image"]', attr: 'content' }
 ];
 
-function corrigeElSitio(respuesta, pedida) {
+function corrigeElSitio(respuesta, pedida, ficha) {
   const tipo = respuesta.headers.get('content-type') || '';
   if (!tipo.includes('text/html')) return respuesta;
 
   let r = new HTMLRewriter();
+
+  /* ---------- LA FICHA, SI LA HAY ----------
+     Solo en /texto?t=... y /proyecto?p=... Para el resto del
+     sitio nada de esto se ejecuta y todo sigue igual. */
+  if (ficha) {
+    const nombre = ficha.titulo ? ficha.titulo + ' \u2014 Carlota Corzo' : null;
+    const foto   = ficha.imagen ? pedida.origin + '/' + ficha.imagen : null;
+
+    if (nombre) {
+      /* setInnerContent cambia el texto de DENTRO de la
+         etiqueta, no un atributo. Es lo que se lee en la
+         pestaña del navegador y lo que Google pone como
+         titular del resultado. */
+      r = r.on('title', { element(e) { e.setInnerContent(nombre); } });
+      for (const sel of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        r = r.on(sel, { element(e) { e.setAttribute('content', nombre); } });
+      }
+    }
+
+    if (ficha.resumen) {
+      for (const sel of ['meta[name="description"]',
+                         'meta[property="og:description"]',
+                         'meta[name="twitter:description"]']) {
+        r = r.on(sel, { element(e) { e.setAttribute('content', ficha.resumen); } });
+      }
+    }
+
+    /* La foto del artículo manda sobre la imagen genérica del
+       sitio. Si no pusiste foto, se queda la de siempre: por
+       eso esto va dentro del if y no borra nada. */
+    if (foto) {
+      for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        r = r.on(sel, { element(e) { e.setAttribute('content', foto); } });
+      }
+    }
+  }
 
   for (const { el, attr, propia } of ETIQUETAS) {
     r = r.on(el, {
@@ -131,7 +231,11 @@ export default {
        Con esto, si algo sale mal se entrega la página tal cual
        y lo único que se pierde es la corrección. */
     try {
-      return corrigeElSitio(archivo, new URL(request.url));
+      const pedida = new URL(request.url);
+      /* La ficha solo se busca en /texto y /proyecto; en
+         cualquier otra dirección fichaDe devuelve null de
+         inmediato, sin abrir ningún archivo. */
+      return corrigeElSitio(archivo, pedida, await fichaDe(pedida, env));
     } catch {
       return archivo;
     }

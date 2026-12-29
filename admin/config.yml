@@ -303,6 +303,28 @@ collections:
                 widget: "text"
                 hint: "Una o dos líneas. Es lo que de verdad decide si alguien entra a leer."
 
+              # ---------- LA FOTO DE ARRIBA, 29/12/2026 ----------
+              # Sale grande antes del título, como en las revistas.
+              # Es opcional: si no pones ninguna, el texto empieza
+              # directo por el titular y no queda ningún hueco.
+              - name: "imagen"
+                label: "Foto de arriba"
+                widget: "image"
+                required: false
+                hint: "Opcional. Sale grande, antes del título. Si no pones ninguna, el texto empieza por el titular."
+
+              - name: "imagenAlt"
+                label: "Qué se ve en la foto"
+                widget: "string"
+                required: false
+                hint: "Una frase describiendo la foto, para quien no puede verla. También es lo que sale si la imagen no carga."
+
+              - name: "imagenPie"
+                label: "Pie de foto"
+                widget: "string"
+                required: false
+                hint: "Opcional. Sale debajo de la foto, en chiquito."
+
               - name: "texto"
                 label: "El texto"
                 widget: "markdown"

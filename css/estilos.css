@@ -1890,33 +1890,125 @@ body.visor-abierto { overflow: hidden; }
    del sitio y los renglones más separados.
    ============================================================ */
 
-.texto-cabecera {
-  /* El max-width tiene que contar el margen de pagina aparte.
-     Antes decia 54rem a secas, y como box-sizing es border-box,
-     los dos margenes (217px cada uno a 1728px de ancho) se comian
-     435 de esos 691 y dejaban 256px para el titulo. Un titular de
-     48px en 256px se parte palabra por palabra: era eso lo que se
-     veia horrible. Arreglado el 28/12/2026. */
-  max-width: calc(54rem + 2 * var(--margen));
+/* ------------------------------------------------------------
+   LA PÁGINA DE UN TEXTO, REHECHA EL 29/12/2026
+
+   Ella mandó una página de la revista System y dijo: "al abrir
+   quisiera algo más así que como está".
+
+   Lo que cambia respecto de antes:
+
+   1. TODO VA CENTRADO. Antes el artículo se pegaba al borde
+      izquierdo y dejaba media pantalla vacía a la derecha. No
+      era una decisión: faltaba el `margin-inline: auto`, así
+      que el bloque se quedaba donde cae por defecto.
+
+   2. LA FOTO VA PRIMERO, grande, antes del titular.
+
+   3. EL TITULAR ES GRANDE Y VA CENTRADO, con los renglones
+      juntos. En la referencia el titular ocupa tres líneas y
+      es lo primero que se lee.
+
+   4. EL ORDEN ES foto, titular, resumen, fecha. Antes la fecha
+      iba arriba del todo. En la referencia la fecha va después
+      del resumen, justo antes de empezar a leer, que es cuando
+      de verdad importa.
+
+   Lo que NO cambia: la letra es la misma del resto del sitio.
+   La referencia usa una serif de revista, y meter una letra
+   nueva es una decisión tuya, no mía.
+   ------------------------------------------------------------ */
+
+/* El ancho de lectura, en un solo sitio para no repetirlo.
+   Los max-width suman el margen de página aparte porque
+   box-sizing es border-box: si no, los dos márgenes se comen
+   el ancho del texto. Eso fue lo que rompió el titular el
+   28/12 y por eso está escrito así. */
+.texto-foto,
+.texto-cabecera,
+.texto-cuerpo {
+  /* ⚠️ LOS DOS JUNTOS, Y HACEN FALTA LOS DOS.
+
+     `margin-inline: auto` centra. Pero .cuerpo es un flex en
+     columna, y en un flex los márgenes automáticos se comen el
+     espacio sobrante: el bloque deja de estirarse y se encoge
+     al tamaño de su contenido. O sea que el max-width de abajo
+     no mandaba nada y el ancho de la columna dependía de lo
+     largas que fueran las frases.
+
+     Con `width: 100%` vuelve a ocupar lo que se le dice, y el
+     max-width es el que manda otra vez. Medido el 29/12. */
+  width: 100%;
+  margin-inline: auto;
   padding: 0 var(--margen);
 }
 
-.texto-fecha {
-  font-size: 1rem;         /* 16px */
+/* El "All writing" NO va centrado. Ella: "el all writing de
+   arriba como estaba, no lo centres".
+
+   Va pegado al margen de la página, como en el resto del
+   sitio, no al borde de la columna de lectura. Por eso no
+   lleva max-width: ocupa todo el ancho y su padding lo deja
+   donde empieza el texto de las demás páginas. */
+.volver--texto {
+  display: block;
+  width: 100%;
+  padding: 0 var(--margen);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- LA FOTO DE ARRIBA ---------- */
+/* Es opcional. Si no pusiste ninguna en el panel, aquí no
+   queda ni el hueco: la figure entera no se escribe. */
+.texto-foto {
+  max-width: calc(58rem + 2 * var(--margen));
+  margin-bottom: 4rem;
+}
+
+.texto-foto img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.texto-foto figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;      /* 15px */
+  line-height: 1.5;
   color: var(--gris);
-  margin-bottom: 1rem;
+}
+
+/* ---------- EL TITULAR ---------- */
+.texto-cabecera {
+  max-width: calc(46rem + 2 * var(--margen));
+  text-align: center;
+  margin-bottom: 4rem;
 }
 
 .texto-titulo {
-  font-size: 3rem;         /* 48px */
+  /* Crece con la pantalla pero con tope, para que en un
+     monitor muy ancho no se vuelva un cartel. */
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem);
   font-weight: 500;
-  line-height: 1.15;
+  /* Renglones juntos: en un titular de varias líneas, el aire
+     de un párrafo normal lo desarma. */
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin-bottom: 1.5rem;
+  text-wrap: balance;        /* reparte las líneas parejas */
 }
 
 .texto-bajada {
-  font-size: 1.5rem;       /* 24px */
-  line-height: 1.5;
+  font-size: 1.375rem;       /* 22px */
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--texto);
+  margin-bottom: 2rem;
+  text-wrap: balance;
+}
+
+.texto-fecha {
+  font-size: 1rem;           /* 16px */
   color: var(--gris);
 }
 
@@ -1929,11 +2021,14 @@ body.visor-abierto { overflow: hidden; }
    títulos, todas las listas que haya dentro de .texto-cuerpo.
    ------------------------------------------------------------ */
 .texto-cuerpo {
-  /* Mismo arreglo que la cabecera: el margen va aparte. */
-  max-width: calc(44rem + 2 * var(--margen));   /* unos 70 caracteres por linea */
-  padding: 0 var(--margen);
+  max-width: calc(42rem + 2 * var(--margen));   /* unos 70 caracteres por línea */
   font-size: 1.375rem;     /* 22px, más grande que el resto */
   line-height: 1.7;        /* renglones separados: se lee mejor */
+  /* El bloque va centrado, pero el texto de dentro alineado a
+     la izquierda. Centrar párrafos largos los vuelve ilegibles:
+     el ojo pierde dónde empieza el renglón siguiente. En la
+     referencia pasa exactamente esto. */
+  text-align: left;
 }
 
 .texto-cuerpo p { margin-bottom: 1.75rem; }
@@ -2503,3 +2598,34 @@ img,
    encima, esto no hace nada y tampoco estorba.
    ============================================================ */
 html{ scrollbar-gutter: stable }
+
+
+/* ------------------------------------------------------------
+   LA NAVEGACIÓN DEL FINAL, EN LA PÁGINA DE UN TEXTO
+
+   Ella: "abajo la navegación debe ser como la de entre los
+   post de work". Es la misma pieza (.nav-proyectos), así que
+   solo hay que ajustarle dos cosas de esta página.
+
+   1. El ancho. En un proyecto la barra cruza la pantalla
+      entera porque arriba hay imágenes a todo lo ancho. Aquí
+      arriba hay una columna de lectura centrada, y una barra
+      que la desborda se ve suelta. Va al mismo ancho que la
+      foto de arriba, así todo cae en la misma línea.
+
+   2. El margen negativo. El -1.25rem de allá está calibrado
+      para pegarse a la última imagen de la galería. Aquí
+      debajo hay un párrafo, no una foto, y ese tirón hacia
+      arriba lo deja apretado contra el texto.
+   ------------------------------------------------------------ */
+#texto .nav-proyectos {
+  max-width: calc(58rem + 2 * var(--margen));
+  width: 100%;
+  margin-inline: auto;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  /* El mismo gris de las rayas de la lista de Writing (.entrada).
+     Escrito igual a propósito: si un día se vuelve variable, se
+     cambian los dos sitios juntos. */
+  border-top: 1px solid #E0E0E0;
+}
