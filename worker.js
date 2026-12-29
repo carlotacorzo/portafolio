@@ -35,10 +35,13 @@ import { onRequestGet as portero2 } from './functions/api/callback.js';
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    /* Las barras repetidas se aplastan a una. Es una red de
+       seguridad: si el panel alguna vez arma la direccion como
+       //api/auth, igual entra en vez de caerse con un 404. */
+    const ruta = new URL(request.url).pathname.replace(/\/{2,}/g, '/');
 
-    if (pathname === '/api/auth')     return portero1({ request, env });
-    if (pathname === '/api/callback') return portero2({ request, env });
+    if (ruta === '/api/auth')     return portero1({ request, env });
+    if (ruta === '/api/callback') return portero2({ request, env });
 
     /* Todo lo demás es un archivo del sitio. Cloudflare ya lo
        busca solo antes de llegar hasta aquí; esto atiende lo que

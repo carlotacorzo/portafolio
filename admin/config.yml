@@ -18,21 +18,17 @@ backend:
   repo: carlotacorzo/portafolio
   branch: main
 
-  # ---------- CUANDO SE MUDE A CLOUDFLARE ----------
+  # ---------- EL PORTERO, ENCENDIDO EL 28/12/2026 ----------
   #
-  # Hoy no hay base_url, y eso quiere decir que el panel usa el
-  # portero de Netlify (api.netlify.com) sin que se lo pidamos.
-  # Es lo que te deja entrar hoy. Si el sitio sale de Netlify,
-  # ese portero deja de responder y el panel no te deja pasar.
+  # Esto le dice al panel a quien pedirle permiso para entrar.
+  # Antes no estaba, y eso hacia que usara el portero de Netlify
+  # sin pedirlo. Ahora usa el tuyo, en Cloudflare.
   #
-  # El portero nuevo ya esta escrito, en functions/api/. Para
-  # encenderlo se quitan los dos # de abajo y se pone la
-  # direccion nueva. NO antes de que el sitio este en
-  # Cloudflare: si se activa estando todavia en Netlify, deja
-  # de funcionar el que si anda.
-  #
-  # base_url: https://TU-DIRECCION-NUEVA
-  # auth_endpoint: /api/auth
+  # auth_endpoint va SIN barra al principio: el panel arma la
+  # direccion pegando base_url + "/" + auth_endpoint, asi que
+  # una barra de mas daria //api/auth y no entraria.
+  base_url: https://portafolio.carlota-belen-30.workers.dev
+  auth_endpoint: api/auth
 
 
 # Dónde se suben las imágenes que arrastres al panel
