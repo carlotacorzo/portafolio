@@ -66,3 +66,9 @@ imagenes/originales/
 # de verdad: Work se quedó sin proyectos en producción el
 # 29/12 hasta que se corrigió. Con la barra, solo la raíz.
 /proyectos.json
+
+# La página de prueba de la grilla de Illustration. Es para que
+# ella la abra con doble clic desde D:\Portafolio, no para el
+# sitio: el 29/12/2026 pidió que las pruebas no gasten
+# publicaciones. Sigue en el repositorio, solo no se sirve.
+/prueba-grilla.html
