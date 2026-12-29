@@ -985,3 +985,182 @@ html{ scrollbar-gutter: stable }
   .barra__enlaces a::before,
   .barra__enlaces button::before{ inset: -12px 0 }
 }
+
+
+/* ============================================================
+   LA PORTADA EN EL TELEFONO, TERCERA PASADA (29/12/2026)
+
+   De tu revision en el iPhone: "no esta centrado en la
+   navegacion, deberia estar arriba, o sea deberia decir Carlota
+   Corzo y abajo la navegacion y abajo el texto, y el boton no
+   deberia ser tan gigante... cuando le clicas a uno pues sale
+   hasta abajo y como que te obliga al scroll".
+
+   Son tres cosas y van una por una.
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* ----- 1. EL ORDEN: NOMBRE, NAVEGACION, TEXTO -----
+
+     Antes el menu iba despues del boton, al final de todo el
+     bloque de texto. En las otras siete paginas va pegado al
+     nombre, arriba del todo, asi que la portada era la unica
+     distinta y por eso al entrar a cualquier pagina el menu
+     saltaba de sitio.
+
+     ⚠️ COMO SE REORDENA SIN TOCAR EL HTML.
+
+     El menu NO es hijo de .hero: los dos cuelgan de .panel. Y
+     en escritorio los dos van en absoluto, asi que ahi el orden
+     del codigo da igual y no se puede mover el HTML sin romper
+     el escritorio.
+
+     La salida es `display: contents` en .hero: en celular el
+     <header> deja de dibujar una caja y sus hijos pasan a ser
+     hijos directos del flex de .panel. Ahi ya si se pueden
+     intercalar con `order`.
+
+     Como .hero deja de existir como caja, su gap y su margen se
+     reparten a mano entre los hijos, que es lo que hacen los
+     margin-bottom de aqui abajo. */
+  .panel{ display: flex; flex-direction: column }
+  .hero{ display: contents }
+
+  /* El nombre y el "UX/UI Designer" van JUNTOS: son el
+     logotipo y su bajada, partirlos con el menu en medio los
+     desarma. "El texto" que pediste abajo es la frase. */
+  .hero > div{ order: 1; margin-bottom: 18px }
+  .menu     { order: 2 }
+  .hero .frase{ order: 3 }
+  .cta      { order: 4 }
+  .collage  { order: 5 }
+  .esquina  { order: 6 }
+
+  /* ----- 2. CENTRADO -----
+
+     Con el menu centrado y el nombre a la izquierda el bloque
+     queda chueco, asi que en celular se centra la cabecera
+     entera. Es el mismo bloque que tienen las otras siete
+     paginas: nombre centrado, tres enlaces centrados debajo.
+
+     ⚠️ Esto SOLO pasa en celular. En escritorio tu portada
+     sigue exactamente igual que en tu Figma. */
+  .hero h1,
+  .hero .rol,
+  .hero .frase{ text-align: center }
+  .menu{ justify-content: center; margin-bottom: 20px }
+  .cta { align-self: center }
+  .hint{ text-align: center }
+
+  /* ----- 3. EL BOTON -----
+
+     Medido a 430px: daba 188 x 49, con 24px de padding a cada
+     lado y un borde de 2. Al lado de un menu de 15px era lo
+     mas grande de la pantalla sin ser lo mas importante.
+
+     Ahora 163 x 44: 44 es justo el minimo de Apple para el
+     dedo, asi que no se puede bajar mas sin que deje de ser
+     comodo de tocar. */
+  .cta{
+    margin-top: 4px;
+    margin-bottom: calc(24 * var(--u));
+    padding: 10px 20px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* ----- 4. LOS CINCO ENLACES DEL PIE, SIEMPRE 3 Y 2 -----
+
+     Al ser flex-wrap, cuantos entran por fila depende del
+     ancho: a 390 se partian 3 y 2, y a 430 quedaban 4 arriba y
+     "Resume" solito abajo. Con el tope de 340px entran tres y
+     no mas, asi que se parte igual en todos los telefonos. */
+  .barra__enlaces{ max-width: 340px; margin-inline: auto }
+}
+
+
+/* ============================================================
+   LA FICHA EN EL TELEFONO: UNA HOJA QUE SUBE
+
+   El problema que encontraste: en el celular la ficha se abre
+   DEBAJO del collage, o sea a 660px del principio de la
+   pagina. En un iPhone, con la barra de Safari, ahi ya no se
+   ve nada: tocas un objeto y aparentemente no pasa nada.
+
+   Por que una hoja desde abajo y no simplemente llevarte el
+   scroll hasta la ficha:
+
+   - Llevarte el scroll resuelve el "no pasa nada", pero te
+     saca el collage de la pantalla. Para ver el siguiente
+     objeto tendrias que volver a subir. Son dos viajes por
+     cada cosa que tocas.
+
+   - La hoja aparece en el unico sitio que SIEMPRE se ve, se
+     queda quieta ahi, y deja el collage visible arriba. Tocas
+     otro objeto y la hoja cambia de contenido sin moverse.
+     Cero scroll.
+
+   - Es ademas el gesto que un iPhone ya conoce: asi se abre
+     todo lo que sube desde abajo en iOS.
+
+   Se cierra con la X, que ya estaba, o tocando fuera, que el
+   JavaScript ya hacia.
+
+   ⚠️ EN ESCRITORIO NO CAMBIA NADA. La ficha sigue en su
+   esquina, como en tu Figma.
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* El aviso se esconde pero SIGUE OCUPANDO SU SITIO. Con
+     display:none la pagina se encogia 30px de golpe al abrir
+     una ficha y todo daba un salto hacia arriba. */
+  .portada.abierta .hint{ display: block; visibility: hidden }
+
+  .portada.abierta .ficha{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+
+    /* 70svh y no 70vh: en un iPhone, vh mide la pantalla SIN
+       la barra de Safari, asi que un 70vh se mete debajo de la
+       barra. svh mide lo que de verdad se ve. */
+    max-height: 70svh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* Solo las esquinas de arriba: las de abajo no se ven, la
+       hoja termina en el borde de la pantalla. */
+    border-radius: 20px 20px 0 0;
+
+    /* El padding de abajo se suma al hueco del iPhone (la raya
+       de inicio). En un telefono sin raya, env() vale 0 y no
+       cambia nada. */
+    padding: 22px 24px calc(22px + env(safe-area-inset-bottom));
+
+    /* La sombra va hacia ARRIBA: la hoja viene de abajo. */
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, .18);
+
+    animation: hoja-sube .34s cubic-bezier(.16, .9, .3, 1) both;
+  }
+
+  @keyframes hoja-sube{
+    from{ translate: 0 100% }
+    to  { translate: 0 0 }
+  }
+
+  /* La X, mas grande y separada del borde: en la hoja es el
+     unico modo evidente de cerrarla. */
+  .portada.abierta .ficha__cerrar{
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px 0 0;
+    font-size: 26px;
+  }
+}
+
+/* Si pediste que no haya movimiento, la hoja aparece y ya. */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce){
+  .portada.abierta .ficha{ animation: none }
+}

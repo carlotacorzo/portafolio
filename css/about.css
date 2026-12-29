@@ -1413,3 +1413,9 @@ html{ scrollbar-gutter: stable }
   .pie-enlaces a,
   .pie-enlaces button { position: relative }
 }
+
+
+/* Los cinco del pie, siempre 3 y 2. Ver Z4 en estilos.css. */
+@media (max-width: 900px) {
+  .pie-enlaces{ max-width: 340px; margin-inline: auto }
+}
