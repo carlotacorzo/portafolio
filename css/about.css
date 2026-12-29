@@ -109,12 +109,12 @@ body{
 .panel{
   position: relative;
   width: 100%;
-  /* 2654: el cierre termina en 2579 y abajo quedan 75 de aire.
+  /* 2450: el cierre termina en 2375 y abajo quedan 75 de aire.
      Antes eran 2517 con el cierre terminando en 2332, o sea 185
      de papel en blanco. Lo vio el 29/12: «está feo el
      espaciado». Un margen se lee como margen; 185 se lee como
      que algo no cargó. */
-  height: calc(2654 * var(--u));
+  height: calc(2450 * var(--u));
   background: var(--papel);
   border-radius: 0 0 calc(30 * var(--u)) calc(30 * var(--u));
   box-shadow: 0 calc(25 * var(--u)) calc(46.9 * var(--u)) rgba(0,0,0,.1);
@@ -952,10 +952,18 @@ body{
   position: absolute;
   left: calc(96 * var(--u));
   width: calc(1676 * var(--u));
-  /* Bajó de 2177 a 2454 el 29/12: las fotos de la historia
+  /* 2250. Se movió dos veces el 29/12: primero bajó de 2177
+     porque las fotos dejaron de recortarse y las cartas
+     crecieron; después subió otra vez cuando ella pidió las
+     fotos a 300 y las cartas volvieron a achicarse. Quedaban
+     372 de hueco: «mucho espacio acá».
+
+     Los 168 de ahora no son al ojo: son los mismos que había
+     entre las cartas y la línea en su Figma. El número sale de
+     restar, no de mirar. Las fotos de la historia
      dejaron de recortarse, así que las cartas crecieron y se
      comían la línea. */
-  top: calc(2454 * var(--u));
+  top: calc(2250 * var(--u));
   height: 0;
   border: 0;
   border-top: 1px solid var(--linea);
@@ -966,7 +974,7 @@ body{
   position: absolute;
   left: calc(96 * var(--u));
   right: calc(163 * var(--u));
-  top: calc(2528 * var(--u));
+  top: calc(2324 * var(--u));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1338,3 +1346,37 @@ body{
 .boton:focus-visible{ border-radius: calc(54 * var(--u)) }
 .tarjeta__cerrar:focus-visible{ border-radius: 50% }
 .carta:focus-within{ border-radius: calc(20 * var(--u)) }
+
+/* ============================================================
+   ⚠️ EL SITIO SIEMPRE DEJA EL HUECO DE LA BARRA DE SCROLL
+
+   Esto arregla algo que ella vio el 29/12 y nombró bien:
+   «oficialmente todas las navigation bars se mueven, tanto la
+   de Work como la de Illustration como la de Writing como la
+   de About».
+
+   Medido a 1600px de ancho, los enlaces del menú caían así:
+
+     Work          972,7     (con barra de scroll)
+     Illustration  972,7     (con barra)
+     Writing       987,7     (SIN barra)
+     About         972,7     (con barra)
+
+   Writing es la única página corta: entra en la pantalla sin
+   scroll, así que el navegador no dibuja la barra y la página
+   mide 15px más. Los enlaces están pegados al borde derecho,
+   o sea que se corren esos 15px. Y como el menú tiene nombre
+   de transición, ese salto no se ve como un salto: se ve
+   deslizándose.
+
+   El logo no se movía nunca, porque su margen se mide en `vw`,
+   que cuenta la barra de scroll aunque no esté. Por eso el
+   problema se veía solo de un lado, que es lo que lo hacía
+   difícil de nombrar.
+
+   `scrollbar-gutter: stable` reserva el hueco SIEMPRE, haya
+   scroll o no. Todas las páginas miden lo mismo y el menú deja
+   de moverse. En celulares y en Mac, donde la barra flota
+   encima, esto no hace nada y tampoco estorba.
+   ============================================================ */
+html{ scrollbar-gutter: stable }

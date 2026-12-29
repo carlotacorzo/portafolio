@@ -2469,3 +2469,37 @@ img,
   -webkit-user-drag: none;
   user-select: none;
 }
+
+/* ============================================================
+   ⚠️ EL SITIO SIEMPRE DEJA EL HUECO DE LA BARRA DE SCROLL
+
+   Esto arregla algo que ella vio el 29/12 y nombró bien:
+   «oficialmente todas las navigation bars se mueven, tanto la
+   de Work como la de Illustration como la de Writing como la
+   de About».
+
+   Medido a 1600px de ancho, los enlaces del menú caían así:
+
+     Work          972,7     (con barra de scroll)
+     Illustration  972,7     (con barra)
+     Writing       987,7     (SIN barra)
+     About         972,7     (con barra)
+
+   Writing es la única página corta: entra en la pantalla sin
+   scroll, así que el navegador no dibuja la barra y la página
+   mide 15px más. Los enlaces están pegados al borde derecho,
+   o sea que se corren esos 15px. Y como el menú tiene nombre
+   de transición, ese salto no se ve como un salto: se ve
+   deslizándose.
+
+   El logo no se movía nunca, porque su margen se mide en `vw`,
+   que cuenta la barra de scroll aunque no esté. Por eso el
+   problema se veía solo de un lado, que es lo que lo hacía
+   difícil de nombrar.
+
+   `scrollbar-gutter: stable` reserva el hueco SIEMPRE, haya
+   scroll o no. Todas las páginas miden lo mismo y el menú deja
+   de moverse. En celulares y en Mac, donde la barra flota
+   encima, esto no hace nada y tampoco estorba.
+   ============================================================ */
+html{ scrollbar-gutter: stable }
