@@ -1244,3 +1244,26 @@ html{ scrollbar-gutter: stable }
 @media (max-width: 900px){
   .portada.abierta .panel{ view-transition-name: none }
 }
+
+
+/* ============================================================
+   EL TEXTO DEL HOME, AL TAMANO DE UN ARTICULO (29/12/2026)
+
+   Ella: "el texto que esta en el home me gustaria que sea del
+   mismo tamano que usas en el detalle de un writing".
+
+   El cuerpo de un articulo mide 17px en celular. Tu frase
+   medida a 430px daba 14,7, porque escala con el ancho de la
+   pantalla y a esa altura ya habia encogido.
+
+   17px fijos, los mismos. El "UX/UI Designer" se queda en 18,
+   que es tu bajada y tiene que verse por encima de la frase, y
+   el aviso del collage se queda chiquito a proposito: es un
+   pie, no un parrafo, y asi lo pediste.
+   ============================================================ */
+@media (max-width: 900px){
+  .hero .frase{
+    font-size: 17px;
+    line-height: 1.5;
+  }
+}
