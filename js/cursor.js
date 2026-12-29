@@ -88,6 +88,27 @@
        agregues desde el panel funciona sin tocar este archivo. */
     var bajo = document.elementFromPoint(destinoX, destinoY);
     var encima = !!(bajo && bajo.closest && bajo.closest(TOCABLE));
+
+    /* ⚠️ EL COLLAGE DE LA PORTADA NO SE PUEDE PREGUNTAR ASI.
+
+       Ella el 29/12: "cuando es clickeable si se cambia el
+       estado pero en las fotos lo quitaste". Era verdad: el aro
+       crecia sobre "Work" y no sobre la tableta ni los post-its.
+
+       El motivo es que los dibujos del collage llevan
+       `pointer-events: none` a proposito. Son PNG con fondo
+       transparente y se pisan entre ellos, asi que si cada uno
+       respondiera por su caja rectangular, el polaroid de abajo
+       seria inalcanzable desde la esquina vacia del que tiene
+       encima. Lo que hay en su lugar es portada.js mirando el
+       pixel real bajo el mouse y marcando al ganador con la
+       clase `encima`.
+
+       Preguntar `elementFromPoint` ahi devuelve el fondo del
+       collage, nunca el dibujo. Asi que en la portada no se
+       pregunta: se le hace caso a quien ya lo resolvio bien. */
+    if (!encima && document.querySelector('.obj.encima')) encima = true;
+
     aro.classList.toggle('encima', encima);
     punto.classList.toggle('encima', encima);
   }, { passive: true });
