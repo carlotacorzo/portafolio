@@ -1,54 +1,80 @@
 /* ============================================================
-   LA BOLITA QUE SIGUE AL CURSOR
+   LA BOLITA QUE REEMPLAZA AL CURSOR
    Puesta el 29/12/2026. Ella: "me gusta lo q hace el cursor en
-   la web de la chica, ns si me quedaria bien el mismo efecto?
-   o q otro sugieres, pero si me gusta q sea una bolita".
+   la web de la chica (...) pero si me gusta q sea una bolita",
+   y despues: "no desaparece la manita :(".
 
-   LO QUE HACE: un circulito rosa persigue al mouse con un pelo
-   de retraso, y al pasar por encima de algo en lo que se puede
-   hacer clic (un enlace, un boton, una foto del collage, una
-   imagen de la galeria) crece y se rellena.
+   O sea que la flechita y la manita del sistema se van, y la
+   bolita queda sola. Eso es lo que pidio.
 
-   TRES DECISIONES, Y LAS TRES A PROPOSITO:
+   ⚠️ ESCONDER EL CURSOR TIENE UN COSTO, Y POR ESO SON DOS
+   PIEZAS Y NO UNA.
 
-   1. El cursor de verdad NO se esconde. Las paginas que lo
-      esconden se sienten bonitas diez segundos y molestas
-      despues: dejas de saber donde vas a hacer clic. La bolita
-      acompana, no reemplaza.
+   Si se esconde el cursor y se pone en su lugar UNA SOLA bolita
+   con retraso, dejas de saber donde vas a hacer clic: apuntas a
+   un enlace, el circulito todavia viene llegando, y le das al
+   de al lado.
 
-   2. Es un aro, no un disco. Un disco rosa tapa la letra que
-      estas por leer. El aro deja ver lo que hay debajo.
+   Asi que hay dos:
+   - EL PUNTO va pegado al mouse, sin un milisegundo de retraso.
+     Es el que dice "aqui vas a hacer clic". Es chiquito a
+     proposito: no tapa lo que estas por tocar.
+   - EL ARO viene detras con retraso. Ese es el efecto que te
+     gusto, y al no ser el que apunta, puede darse el lujo de
+     llegar tarde.
 
-   3. Solo existe en computadora. En tu iPhone no hay cursor,
-      asi que esto es un regalo para quien te abra desde el
-      escritorio, no algo que cambie tu pagina.
+   Juntos se leen como una sola cosa que se estira al moverse.
 
-   ⚠️ Si alguien tiene activado "reducir movimiento" en su
-   sistema, la bolita no aparece. Eso no es opcional: a mucha
-   gente las cosas que persiguen al cursor le dan mareo.
+   ⚠️ El `cursor: none` NO esta aqui: lo pone el JavaScript, con
+   la clase `sin-cursor` en el html. Si por lo que sea el
+   archivo js/cursor.js no carga, el visitante se queda con la
+   flechita de siempre y no con una pagina sin cursor.
    ============================================================ */
 
-.bolita{
+/* Solo cuando el JavaScript confirmo que la bolita existe. */
+.sin-cursor,
+.sin-cursor *{ cursor: none }
+
+/* ⚠️ Menos donde se escribe. Ahi el cursor de texto no es
+   decoracion: es lo que te dice donde va a caer la letra. */
+.sin-cursor input,
+.sin-cursor textarea,
+.sin-cursor [contenteditable]{ cursor: text }
+
+.bolita,
+.bolita-punto{
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
-
-  /* 18px es el tamano de descanso. Lo bastante chico para no
-     estorbar y lo bastante grande para verse sobre una foto. */
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;   /* para que el centro caiga en la punta del mouse */
   border-radius: 50%;
 
-  border: 1.5px solid var(--rosa, #EE588F);
-  background: transparent;
-
-  /* ⚠️ Sin esto la bolita se come todos los clics de la
-     pagina: estaria siempre encima de lo que quieres tocar. */
+  /* ⚠️ Sin esto las dos se comen todos los clics de la pagina:
+     estarian siempre encima de lo que quieres tocar. */
   pointer-events: none;
 
   opacity: 0;
+  transition: opacity .25s ease;
+}
+
+/* ---------- EL PUNTO: va pegado al mouse ---------- */
+.bolita-punto{
+  z-index: 10000;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--rosa, #EE588F);
+  transition: opacity .25s ease,
+              scale .2s cubic-bezier(.16,.9,.3,1);
+}
+
+/* ---------- EL ARO: viene con retraso ---------- */
+.bolita{
+  z-index: 9999;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1.5px solid var(--rosa, #EE588F);
+  background: transparent;
   transition:
     width .22s cubic-bezier(.16,.9,.3,1),
     height .22s cubic-bezier(.16,.9,.3,1),
@@ -57,29 +83,35 @@
     opacity .25s ease;
 }
 
-/* Aparece recien cuando el mouse se mueve por primera vez. Si
-   no, en una pantalla tactil o en una pagina que nadie toco
-   todavia se quedaria una bolita suelta en la esquina. */
-.bolita.viva{ opacity: 1 }
+/* Las dos aparecen recien con el primer movimiento del mouse.
+   Si no, en una pagina que nadie toco todavia se quedaria una
+   bolita suelta en la esquina de arriba. */
+.bolita.viva,
+.bolita-punto.viva{ opacity: 1 }
 
-/* Encima de algo en lo que se hace clic: crece y se rellena un
-   poco. El relleno es muy suave a proposito, para que se siga
-   leyendo lo que hay debajo. */
+/* ---------- Encima de algo en lo que se hace clic ----------
+   El aro crece y se rellena apenas; el punto se achica, para
+   que no tape el centro de lo que estas por tocar. */
 .bolita.encima{
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  background: color-mix(in srgb, var(--rosa, #EE588F) 18%, transparent);
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: color-mix(in srgb, var(--rosa, #EE588F) 15%, transparent);
 }
+.bolita-punto.encima{ scale: .55 }
 
-/* Al apretar el boton, se encoge. Es el detalle que hace que
-   se sienta fisica y no un adorno. */
-.bolita.apretada{ scale: .8 }
+/* Al apretar, las dos se encogen. Es el detalle que la hace
+   sentir fisica y no un adorno. */
+.bolita.apretada{ scale: .82 }
+.bolita-punto.apretada{ scale: 1.6 }
 
 /* ⚠️ Ni en pantallas tactiles ni para quien pidio menos
    movimiento. La consulta `hover: none` es la que de verdad
    distingue un dedo de un mouse; medir el ancho no sirve,
    porque hay laptops angostas y tablets anchas. */
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce){
-  .bolita{ display: none }
+  .bolita,
+  .bolita-punto{ display: none }
+  .sin-cursor,
+  .sin-cursor *{ cursor: auto }
 }

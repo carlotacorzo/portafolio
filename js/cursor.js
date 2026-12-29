@@ -1,9 +1,12 @@
 /* ============================================================
-   LA BOLITA QUE SIGUE AL CURSOR (29/12/2026)
-   Su hoja de estilo es css/cursor.css, y ahi esta explicado
-   por que es un aro y por que no esconde el cursor real.
+   LA BOLITA QUE REEMPLAZA AL CURSOR (29/12/2026)
+   La hoja de estilo es css/cursor.css, y ahi esta explicado por
+   que son dos piezas y no una.
 
-   Aqui solo esta el movimiento.
+   Aqui esta el movimiento y la unica decision importante de
+   este archivo: el `cursor: none` se enciende DESDE AQUI y no
+   desde el CSS, para que una pagina sin este archivo cargado no
+   se quede sin ningun cursor.
    ============================================================ */
 (function () {
   'use strict';
@@ -15,16 +18,29 @@
   var quietud = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!puedeHover || quietud) return;
 
-  var bolita = document.createElement('div');
-  bolita.className = 'bolita';
-  bolita.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bolita);
+  var aro = document.createElement('div');
+  aro.className = 'bolita';
+  aro.setAttribute('aria-hidden', 'true');
+
+  var punto = document.createElement('div');
+  punto.className = 'bolita-punto';
+  punto.setAttribute('aria-hidden', 'true');
+
+  document.body.appendChild(aro);
+  document.body.appendChild(punto);
+
+  /* Recien ahora se esconde la flechita del sistema. Si el
+     navegador nunca llego hasta esta linea, el visitante se
+     queda con su cursor de siempre. */
+  document.documentElement.classList.add('sin-cursor');
 
   /* Dos pares de coordenadas: donde esta el mouse de verdad
-     (destino) y donde va la bolita (actual). La bolita se
-     acerca al destino un 18% en cada cuadro, y ese "no llegar
-     del todo" es TODO el efecto: lo que se ve como retraso
-     elegante es nada mas esta resta. */
+     (destino) y donde va el aro (actual). El aro se acerca al
+     destino un 18% en cada cuadro, y ese "no llegar del todo"
+     es TODO el efecto: lo que se ve como retraso elegante es
+     nada mas esta resta.
+
+     El punto no usa esto. El punto va al destino y punto. */
   var destinoX = 0, destinoY = 0;
   var x = 0, y = 0;
   var SEGUIMIENTO = 0.18;
@@ -35,45 +51,56 @@
     destinoX = e.clientX;
     destinoY = e.clientY;
 
+    /* El punto se mueve aqui mismo, en el evento, y no en el
+       bucle de animacion: asi no pierde ni un cuadro contra el
+       mouse de verdad. */
+    punto.style.translate = destinoX + 'px ' + destinoY + 'px';
+
     if (!arrancada) {
-      /* El primer movimiento la coloca de golpe donde esta el
-         mouse. Sin esto entraria volando desde la esquina
+      /* El primer movimiento coloca el aro de golpe donde esta
+         el mouse. Sin esto entraria volando desde la esquina
          superior izquierda cada vez que carga una pagina. */
       x = destinoX;
       y = destinoY;
       arrancada = true;
-      bolita.classList.add('viva');
+      aro.classList.add('viva');
+      punto.classList.add('viva');
     }
+
+    /* QUE LAS HACE CRECER.
+       Se pregunta por lo que de verdad se puede tocar, no por
+       una lista de clases: asi cualquier enlace nuevo que
+       agregues desde el panel funciona sin tocar este archivo. */
+    var bajo = document.elementFromPoint(destinoX, destinoY);
+    var encima = !!(bajo && bajo.closest && bajo.closest(TOCABLE));
+    aro.classList.toggle('encima', encima);
+    punto.classList.toggle('encima', encima);
   }, { passive: true });
 
-  /* Si el mouse se va de la ventana la bolita se apaga, para
-     que no se quede un circulito pegado en el borde. */
-  document.addEventListener('mouseleave', function () {
-    bolita.classList.remove('viva');
-  });
-  document.addEventListener('mouseenter', function () {
-    if (arrancada) bolita.classList.add('viva');
-  });
-
-  window.addEventListener('mousedown', function () {
-    bolita.classList.add('apretada');
-  }, { passive: true });
-  window.addEventListener('mouseup', function () {
-    bolita.classList.remove('apretada');
-  }, { passive: true });
-
-  /* QUE LA HACE CRECER.
-     Se pregunta por lo que de verdad se puede tocar, no por una
-     lista de clases: asi cualquier enlace nuevo que agregues
-     desde el panel funciona sin tocar este archivo. */
   var TOCABLE = 'a, button, select, summary, input, textarea, label,' +
                 '[role="button"], .obj, .galeria figure, .pildora, .boton,' +
                 '.tarjeta, .work-card, .filtro-select';
 
-  window.addEventListener('mousemove', function (e) {
-    var bajo = document.elementFromPoint(e.clientX, e.clientY);
-    var encima = !!(bajo && bajo.closest && bajo.closest(TOCABLE));
-    bolita.classList.toggle('encima', encima);
+  /* Si el mouse se va de la ventana las dos se apagan, para que
+     no quede un circulito pegado en el borde. */
+  document.addEventListener('mouseleave', function () {
+    aro.classList.remove('viva');
+    punto.classList.remove('viva');
+  });
+  document.addEventListener('mouseenter', function () {
+    if (arrancada) {
+      aro.classList.add('viva');
+      punto.classList.add('viva');
+    }
+  });
+
+  window.addEventListener('mousedown', function () {
+    aro.classList.add('apretada');
+    punto.classList.add('apretada');
+  }, { passive: true });
+  window.addEventListener('mouseup', function () {
+    aro.classList.remove('apretada');
+    punto.classList.remove('apretada');
   }, { passive: true });
 
   function cuadro() {
@@ -83,8 +110,8 @@
     /* translate y no top/left: translate lo hace la tarjeta de
        video y no obliga al navegador a recalcular la pagina
        entera sesenta veces por segundo. */
-    bolita.style.translate = Math.round(x * 10) / 10 + 'px ' +
-                             Math.round(y * 10) / 10 + 'px';
+    aro.style.translate = Math.round(x * 10) / 10 + 'px ' +
+                          Math.round(y * 10) / 10 + 'px';
     requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);
