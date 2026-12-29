@@ -1,0 +1,85 @@
+/* ============================================================
+   LA BOLITA QUE SIGUE AL CURSOR
+   Puesta el 29/12/2026. Ella: "me gusta lo q hace el cursor en
+   la web de la chica, ns si me quedaria bien el mismo efecto?
+   o q otro sugieres, pero si me gusta q sea una bolita".
+
+   LO QUE HACE: un circulito rosa persigue al mouse con un pelo
+   de retraso, y al pasar por encima de algo en lo que se puede
+   hacer clic (un enlace, un boton, una foto del collage, una
+   imagen de la galeria) crece y se rellena.
+
+   TRES DECISIONES, Y LAS TRES A PROPOSITO:
+
+   1. El cursor de verdad NO se esconde. Las paginas que lo
+      esconden se sienten bonitas diez segundos y molestas
+      despues: dejas de saber donde vas a hacer clic. La bolita
+      acompana, no reemplaza.
+
+   2. Es un aro, no un disco. Un disco rosa tapa la letra que
+      estas por leer. El aro deja ver lo que hay debajo.
+
+   3. Solo existe en computadora. En tu iPhone no hay cursor,
+      asi que esto es un regalo para quien te abra desde el
+      escritorio, no algo que cambie tu pagina.
+
+   ⚠️ Si alguien tiene activado "reducir movimiento" en su
+   sistema, la bolita no aparece. Eso no es opcional: a mucha
+   gente las cosas que persiguen al cursor le dan mareo.
+   ============================================================ */
+
+.bolita{
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+  /* 18px es el tamano de descanso. Lo bastante chico para no
+     estorbar y lo bastante grande para verse sobre una foto. */
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;   /* para que el centro caiga en la punta del mouse */
+  border-radius: 50%;
+
+  border: 1.5px solid var(--rosa, #EE588F);
+  background: transparent;
+
+  /* ⚠️ Sin esto la bolita se come todos los clics de la
+     pagina: estaria siempre encima de lo que quieres tocar. */
+  pointer-events: none;
+
+  opacity: 0;
+  transition:
+    width .22s cubic-bezier(.16,.9,.3,1),
+    height .22s cubic-bezier(.16,.9,.3,1),
+    margin .22s cubic-bezier(.16,.9,.3,1),
+    background-color .22s ease,
+    opacity .25s ease;
+}
+
+/* Aparece recien cuando el mouse se mueve por primera vez. Si
+   no, en una pantalla tactil o en una pagina que nadie toco
+   todavia se quedaria una bolita suelta en la esquina. */
+.bolita.viva{ opacity: 1 }
+
+/* Encima de algo en lo que se hace clic: crece y se rellena un
+   poco. El relleno es muy suave a proposito, para que se siga
+   leyendo lo que hay debajo. */
+.bolita.encima{
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: color-mix(in srgb, var(--rosa, #EE588F) 18%, transparent);
+}
+
+/* Al apretar el boton, se encoge. Es el detalle que hace que
+   se sienta fisica y no un adorno. */
+.bolita.apretada{ scale: .8 }
+
+/* ⚠️ Ni en pantallas tactiles ni para quien pidio menos
+   movimiento. La consulta `hover: none` es la que de verdad
+   distingue un dedo de un mouse; medir el ancho no sirve,
+   porque hay laptops angostas y tablets anchas. */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce){
+  .bolita{ display: none }
+}
