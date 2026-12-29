@@ -844,3 +844,13 @@ body{
     border-width: 2px;
   }
 }
+
+
+/* El mismo freno que en el resto del sitio (ver Z4 de
+   estilos.css y js/imagenes.js): la portada no carga
+   estilos.css, así que lo necesita aparte. */
+.obj img,
+.obj {
+  -webkit-user-drag: none;
+  user-select: none;
+}

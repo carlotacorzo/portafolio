@@ -395,13 +395,39 @@ a {
    ------------------------------------------------------------ */
 .pie {
   margin-top: var(--sobre-el-pie);   /* el aire antes del pie, aparte del de arriba */
+
+  /* Dos filas desde el 28/12/2026: los enlaces arriba y el
+     credito debajo. Antes era una sola fila con alto fijo de
+     107px; ese alto se quito porque ahora el contenido manda. */
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.5rem var(--margen) 2rem;
+  background: transparent;
+}
+
+/* La fila de enlaces conserva el reparto de antes: cada uno a
+   su sitio, de borde a borde. */
+.pie-enlaces {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  height: 6.6875rem;           /* 107px */
-  padding: 1.5rem var(--margen);
-  background: transparent;
+  min-height: 3.5rem;
+}
+
+/* El credito. Gris y chico a proposito: firma, no reclama.
+   Centrado debajo de una fila que va de borde a borde, cierra
+   la pagina sin pelearse con los enlaces rosas. */
+.pie-credito {
+  margin: 0;
+  /* 1rem = 12,8px reales. Estaba en 0.875rem y salia a 11,2px,
+     demasiado chico para leerlo comodo. Sigue por debajo de los
+     enlaces (14,4px), que es lo que se queria. */
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--gris);
+  text-align: center;
 }
 
 .pie a,
@@ -1292,12 +1318,23 @@ a {
   gap: 2rem;
   padding: 2rem var(--margen);
 
-  /* Los márgenes negativos recortan las separaciones generales
-     del sitio, que aquí quedaban enormes: 160px contra la última
-     imagen y 192px contra el pie. Esto es un cierre de página,
-     no una sección más, y pide ir apretado. */
-  margin-top: -7rem;       /* deja unos 48px con las imágenes */
-  margin-bottom: -10rem;   /* deja unos 32px con el pie */
+  /* ⚠️ ESTE NÚMERO DEPENDE DEL gap DE .cuerpo (hoy 5rem = 80px).
+     Si ese gap cambia, este margen hay que recalcularlo.
+
+     Era -7rem, calibrado cuando el gap valía 160px. El 28/12 el
+     gap bajó a 80px y nadie tocó esto: la correccion quedó al
+     doble de fuerte y la barra se subió 26px POR ENCIMA de la
+     última imagen. El texto se montaba sobre la foto.
+
+     Medido en el navegador: con -1.25rem quedan 48px reales de
+     aire con la última imagen, que es lo que siempre se quiso.
+     (Con -2.5rem quedaban 32: la galeria se come 16px por su
+     cuenta, asi que la cuenta a mano no alcanzaba.) */
+  margin-top: -1.25rem;
+
+  /* Abajo ya no se recorta nada: #proyecto pone su propio aire
+     final (--aire-final) y el pie el suyo, igual que en work y
+     en about. Antes había un -10rem que peleaba contra los dos. */
 }
 
 .nav-proyectos a {
@@ -1610,12 +1647,18 @@ body.visor-abierto { overflow: hidden; }
      cuatro links sueltos uno debajo del otro parecen un menú
      más, y esto es un pie. */
   .pie {
-    height: auto;
+    gap: 20px;
+    padding: 24px var(--margen) 28px;
+  }
+
+  .pie-enlaces {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 16px 32px;
-    padding: 24px var(--margen);
+    min-height: 0;
   }
+
+  .pie-credito { font-size: 13px; text-align: left; }
 
   .pie a,
   .pie button { font-size: 16px; line-height: 20px; }
@@ -2406,4 +2449,23 @@ body.visor-abierto .nav { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .visor:not([hidden]),
   .visor:not([hidden]) .visor-marco { animation: none }
+}
+
+
+/* ------------------------------------------------------------
+   Z4. EL FRENO DE LAS IMÁGENES
+   Acompaña a js/imagenes.js, donde está explicado qué frena
+   esto y qué no (spoiler: no impide que te las bajen).
+
+   Esto apaga el arrastrar-para-guardar, que en varios
+   navegadores funciona aunque el clic derecho esté bloqueado.
+
+   El user-select va solo sobre imágenes: el texto de la página
+   se sigue pudiendo seleccionar y copiar con normalidad.
+   ------------------------------------------------------------ */
+img,
+.ilustracion-marco,
+.visor-imagen {
+  -webkit-user-drag: none;
+  user-select: none;
 }
