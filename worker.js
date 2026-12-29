@@ -63,6 +63,14 @@ const FICHAS = {
   '/proyecto': { datos: 'datos/proyectos.json', lista: 'proyectos', clave: 'p', resumen: 'descripcion', imagen: 'portada' }
 };
 
+/* Solo valen los formatos que un recuadro de compartir sabe
+   pintar. Un .mp4 o un .webm aquí deja el recuadro vacío. */
+function imagenDe(ruta) {
+  if (!ruta) return '';
+  if (!/\.(jpe?g|png|webp|gif)$/i.test(ruta)) return '';
+  return encodeURI(ruta.replace(/^\/+/, ''));
+}
+
 async function fichaDe(pedida, env) {
   /* Sirve igual con /texto y con /texto.html: las dos llegan. */
   const f = FICHAS[pedida.pathname.replace(/\.html$/, '')];
@@ -86,8 +94,14 @@ async function fichaDe(pedida, env) {
       resumen: item[f.resumen] || '',
       /* encodeURI porque dos portadas tuyas tienen tildes y eñe
          en el nombre del archivo (diseño-sin-título-9-.jpg). Sin
-         esto, la dirección que ve LinkedIn está rota. */
-      imagen:  item[f.imagen] ? encodeURI(item[f.imagen].replace(/^\/+/, '')) : ''
+         esto, la dirección que ve LinkedIn está rota.
+
+         ⚠️ Y solo si es una IMAGEN. La portada de Bad Bunny es un
+         .mp4, y una etiqueta og:image apuntando a un vídeo no la
+         pinta nadie: el recuadro sale sin nada, que es peor que
+         la imagen genérica del sitio. Si la portada es vídeo,
+         esto devuelve vacío y se queda la de siempre. */
+      imagen:  imagenDe(item[f.imagen])
     };
   } catch {
     /* Si el JSON no se puede leer, la página sale con sus
