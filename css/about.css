@@ -1522,3 +1522,55 @@ html{ scrollbar-gutter: stable }
     gap: 20px;
   }
 }
+
+
+/* ============================================================
+   EL TEXTO DEL ABOUT, QUE EN EL TELEFONO NO SE LEIA
+   Agregado el 29/12/2026.
+
+   Esta pagina mide TODO en unidades --u, que encogen con el
+   ancho de la pantalla para calcar tu Figma de 1875. En una
+   computadora funciona. En un telefono de 390px cada unidad
+   vale 0,51px, asi que el texto se encoge a la mitad.
+
+   Medido en vivo a 390px:
+
+     tu biografia                11,3px
+     el texto de las tarjetitas  11,8px
+     la pregunta de arriba       13,3px
+     las pildoras                13,3px
+     el cierre y el boton        13,3px
+
+   Para comparar: el cuerpo de un articulo mide 17px y el pie
+   16. O sea que lo que cuenta quien eres era lo mas chico de
+   todo el sitio. Once pixeles es lo que Apple usa para un pie
+   de foto, no para un parrafo.
+
+   La forma del arreglo es `max(suelo, lo que ya habia)`: en
+   pantalla ancha no cambia nada, y en el telefono no baja del
+   suelo. El titular ("Hi, i'm Carlota Corzo") y el "I am a
+   storyteller" NO se tocan: esos se leen bien y son tu diseno.
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* Tu biografia. 16px es lo que mide el pie del sitio. */
+  .bio{
+    font-size: max(16px, calc(22 * var(--u)));
+    line-height: 1.55;
+  }
+
+  /* Las tarjetitas de los dibujos. */
+  .tarjeta__pregunta{
+    font-size: max(16px, calc(26 * var(--u)));
+    line-height: 1.3;
+  }
+  .tarjeta__texto{
+    font-size: max(15px, calc(23 * var(--u)));
+    line-height: 1.5;
+  }
+
+  /* La banda de las pildoras y el cierre. */
+  .pildora{ font-size: max(14px, calc(24 * var(--u))) }
+  .cierre p{ font-size: max(15px, calc(24 * var(--u))); line-height: 1.5 }
+  .boton{ font-size: max(15px, calc(24 * var(--u))) }
+}
