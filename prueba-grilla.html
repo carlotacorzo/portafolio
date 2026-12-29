@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/fuentes.css">
 <style>
 :root{ --rosa:#EE588F; --crema:#FBF7F2; --tinta:#1A1A1A; --gris:#6B6B6B;
-       --hueco:16px; --desorden:60; --porfila:3; }
+       --hueco:16px; --desorden:60; --porfila:3; --margen:40px; }
 *{ box-sizing:border-box }
 body{ margin:0; background:var(--crema); color:var(--tinta);
       font-family:Inter,system-ui,sans-serif }
@@ -87,6 +87,12 @@ img{ display:block; width:100%; height:100%; object-fit:cover;
     <span class="cifra" id="cHueco">16px</span>
   </div>
 
+  <div class="fila" id="filaMar">
+    <b>Margen</b>
+    <input type="range" id="margen" min="0" max="200" step="4" value="40">
+    <span class="cifra" id="cMar">40px</span>
+  </div>
+
   <div class="fila" id="filaDes">
     <b>Desorden</b>
     <input type="range" id="desorden" min="0" max="160" step="4" value="60">
@@ -151,6 +157,7 @@ function num(v){ return parseFloat(getComputedStyle(document.documentElement).ge
 function pintar(){
   document.getElementById('porque').textContent = PORQUE[forma];
   document.getElementById('filaDes').hidden = (forma !== 'snap');
+  document.getElementById('filaMar').hidden = (forma !== 'snap');
   document.getElementById('filaPf').hidden  = (forma !== 'borde');
   lienzo.innerHTML = '<div class="g-'+forma+'" id="g">' +
     lista(cuantos).map(function(u){
@@ -176,37 +183,68 @@ function acomodar(){
   var hueco=num('--hueco');
 
   if (forma==='snap'){
-    /* Lo de Ballarat. Columnas estrictas, altura libre, y NADA
-       recortado: el alto de cada pieza es el de su proporcion. */
-    var W = Math.min(innerWidth - 80, 1500);
+    /* Lo de Ballarat, con una regla de mas: CADA FILA LLENA EL
+       ANCHO EXACTO. Antes colocaba cada pieza donde menos se
+       habia bajado, y eso dejaba el lado derecho mordido. Ahora
+       las filas salen de recetas que suman justo el numero de
+       columnas, asi que el bloque siempre queda parejo a los dos
+       lados y el desorden solo pasa a lo alto. */
+    var margen = num('--margen');
+    /* clientWidth y no innerWidth: innerWidth cuenta la barra
+       de desplazamiento y el bloque se salia por la derecha */
+    var visible = document.documentElement.clientWidth;
+    var W = Math.max(280, visible - margen*2);
     g.style.width = W + 'px';
-    var COLS  = innerWidth > 900 ? 12 : 6;
-    var paso  = W / COLS;
-    var SPANS = innerWidth > 900 ? [3,5,2,4,3,6,2,3,4,2,5,3] : [3,2,4,2,3,2];
-    var fondo = new Array(COLS).fill(0);   // hasta donde llega cada columna
-    var az = dado(11);
-    var des = num('--desorden');
+    var COLS = visible > 900 ? 12 : 6;
+    /* el canal del final cae FUERA, si no el bloque queda
+       16px mas corto por la derecha y se nota descentrado */
+    var paso = (W + hueco) / COLS;
+    var RECETAS = COLS === 12
+      ? [[5,7],[4,3,5],[7,5],[3,5,4],[8,4],[4,5,3],
+         [6,3,3],[5,4,3],[4,8],[3,4,5],[3,6,3],[5,3,4]]
+      : [[2,4],[3,3],[4,2],[2,2,2],[4,2],[2,3,1]];
+    var az = dado(11), des = num('--desorden');
+    var i = 0, r = 0, y = 0, fondoTotal = 0;
 
-    piezas.forEach(function(p,n){
-      var span = SPANS[n % SPANS.length];
-      if (span > COLS) span = COLS;
-      // la columna donde menos se ha bajado, entre las que caben
-      var mejor=0, mejorY=Infinity;
-      for (var c=0; c+span<=COLS; c++){
-        var y=0; for(var k=c;k<c+span;k++) y=Math.max(y,fondo[k]);
-        if (y < mejorY){ mejorY=y; mejor=c; }
+    while (i < piezas.length){
+      var quedan = piezas.length - i;
+      var sp;
+      if (quedan === 1){
+        /* una sola suelta al final: media pagina y al centro,
+           que a todo el ancho un cuadrado queda gigante */
+        sp = [Math.max(2, Math.round(COLS/2))];
+      } else {
+        var rec = RECETAS[r % RECETAS.length];
+        sp = rec.slice(0, Math.min(rec.length, quedan));
+        var suma = sp.reduce(function(a,b){ return a+b; }, 0);
+        sp[sp.length-1] += (COLS - suma);          // cuadra la fila
+        if (sp[sp.length-1] < 2){                   // nunca una astilla
+          sp[sp.length-2] += sp[sp.length-1] - 2;
+          sp[sp.length-1] = 2;
+        }
       }
-      var ancho = span*paso - hueco;
-      var alto  = ancho / prop(p);
-      var baja  = mejorY + az()*des;        // el desorden vertical
-      p.style.left = (mejor*paso) + 'px';
-      p.style.top  = baja + 'px';
-      p.style.width  = ancho + 'px';
-      p.style.height = alto + 'px';
-      for (var k2=mejor;k2<mejor+span;k2++) fondo[k2] = baja + alto + hueco;
-    });
-    g.style.height = (Math.max.apply(null,fondo)+40) + 'px';
+      var usadas = sp.reduce(function(a,b){ return a+b; }, 0);
+      var x = (COLS - usadas) * paso / 2;           // la suelta, centrada
+      var fondo = y;
+      for (var k = 0; k < sp.length; k++){
+        var p = piezas[i+k];
+        var ancho = sp[k]*paso - hueco;
+        var alto  = ancho / prop(p);
+        var baja  = y + az()*des;
+        p.style.left = x + 'px';
+        p.style.top  = baja + 'px';
+        p.style.width  = ancho + 'px';
+        p.style.height = alto + 'px';
+        fondo = Math.max(fondo, baja + alto);
+        x += sp[k]*paso;
+      }
+      y = fondo + hueco;
+      fondoTotal = fondo;
+      i += sp.length; r++;
+    }
+    g.style.height = (fondoTotal + 40) + 'px';
   }
+
 
   if (forma==='borde'){
     g.style.width=''; g.style.height='';
@@ -241,6 +279,7 @@ function mando(id,cif,prop,suf){
   });
 }
 mando('hueco','cHueco','--hueco','px');
+mando('margen','cMar','--margen','px');
 mando('desorden','cDes','--desorden','');
 mando('porfila','cPf','--porfila','');
 
