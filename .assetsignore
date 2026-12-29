@@ -74,3 +74,10 @@ imagenes/originales/
 /prueba-grilla.html
 /Ver pruebas.bat
 herramientas/
+
+# La página con los deslizadores de la bolita del cursor. El
+# 29/12/2026 ella cerró el tema («la bolita está perfecta», se
+# queda en 0,38 de seguimiento), así que esta página ya no sirve
+# para nada y estaba publicada: cualquiera podía caer en ella.
+# Sigue en el repositorio por si algún día hay que recalibrar.
+/prueba-cursor.html
