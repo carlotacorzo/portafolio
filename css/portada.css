@@ -1213,3 +1213,34 @@ html{ scrollbar-gutter: stable }
   /* ----- Los cinco del pie, siempre 3 y 2 ----- */
   .barra__enlaces{ max-width: 340px; margin-inline: auto }
 }
+
+
+/* ============================================================
+   ⚠️ LA HOJA SEGUIA DEBAJO DEL PIE, Y NO ERA EL Z-INDEX
+   Arreglado el 29/12/2026, segundo intento.
+
+   Despues de desatar la hoja del contenedor, seguia pasando
+   que los cinco enlaces del pie se pintaban ENCIMA de ella.
+   Probado en el navegador: subirle el z-index a 9999 no
+   cambiaba nada, y en cambio mandar el pie a z-index -1 si.
+   O sea que el z-index de la hoja no estaba compitiendo con
+   el del pie: estaba encerrado.
+
+   LA CAUSA: `.panel` lleva `view-transition-name: hoja`, que es
+   lo que hace que el papel blanco se quede quieto al navegar de
+   una pagina a otra. Y una propiedad asi crea un CONTEXTO DE
+   APILAMIENTO: a partir de ahi, los z-index de los hijos solo
+   valen entre ellos. La hoja podia ser la numero 9999 dentro
+   del panel y seguir estando debajo del pie, que es hermano del
+   panel y se pinta despues.
+
+   EL ARREGLO: mientras hay una ficha abierta, y solo en celular,
+   el panel suelta su nombre de transicion. Deja de ser contexto
+   de apilamiento y la hoja vuelve a competir de tu a tu.
+
+   No se pierde nada: ese nombre solo hace falta al navegar
+   entre paginas, y nadie navega con una ficha abierta.
+   ============================================================ */
+@media (max-width: 900px){
+  .portada.abierta .panel{ view-transition-name: none }
+}

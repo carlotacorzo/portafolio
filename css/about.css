@@ -1574,3 +1574,37 @@ html{ scrollbar-gutter: stable }
   .cierre p{ font-size: max(15px, calc(24 * var(--u))); line-height: 1.5 }
   .boton{ font-size: max(15px, calc(24 * var(--u))) }
 }
+
+
+/* ============================================================
+   EL ABOUT: CENTRAR LA PRESENTACION (29/12/2026)
+
+   Ella: "aun no centras el hi im carlota corzo y el im a word",
+   y el cierre en dos renglones "para q se vea bonito".
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* El "Hi, i'm Carlota Corzo" y el "I am a storyteller".
+     El resto de la pagina ya iba centrado (el nombre de la
+     barra, el menu, las tarjetitas, el cierre) y estos dos se
+     habian quedado a la izquierda. */
+  .intro h1{ text-align: center }
+
+  /* ⚠️ El "I am" y la palabra que cambia son dos cajas en una
+     fila, asi que aqui no alcanza text-align: hay que centrar
+     la fila. Y white-space: nowrap se queda, que es lo que
+     impide que "a storyteller" se parta en dos. */
+  .soy{
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: .25em;
+  }
+
+  /* La bio tambien, para que el bloque entero sea uno. */
+  .bio{ text-align: center }
+
+  /* El cierre, en dos renglones. Cada frase en su span; en
+     computadora siguen en una sola linea. */
+  .cierre p span{ display: block }
+}
