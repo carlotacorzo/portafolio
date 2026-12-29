@@ -622,7 +622,8 @@ body{
    en el teléfono. */
 .barra__credito{
   margin: 0;
-  font-size: max(11px, calc(16 * var(--u)));
+  /* = 1rem de estilos.css. Salia a 12,16 contra 12,8. */
+  font-size: 12.8px;
   line-height: 1.4;
   color: var(--gris);
   text-align: center;
@@ -634,8 +635,12 @@ body{
   padding: 0;
   cursor: pointer;
   font-family: inherit;
-  font-size: calc(24 * var(--u));
-  line-height: calc(29 * var(--u));
+  /* ⚠️ EN PX, NO EN --u, por lo mismo que .menu a: esta pagina
+     no lleva el html de 12,8px, asi que aqui no hay rem que
+     valga, y el pie tiene que medir lo mismo que en las otras
+     siete paginas. Medido el 29/12: salia a 18,24 contra 19,2. */
+  font-size: 19.2px;       /* = 1.5rem de estilos.css */
+  line-height: 23.2px;     /* = 1.8125rem de estilos.css */
   color: var(--rosa);
   text-decoration: none;
   white-space: nowrap;

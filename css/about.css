@@ -1065,8 +1065,13 @@ body{
 .pie-enlaces button{
   position: relative;
   font-family: inherit;
-  font-size: calc(24 * var(--u));
-  line-height: calc(29 * var(--u));
+  /* ⚠️ EN REM, NO EN --u. Medido el 29/12 a 1440px: aqui salian
+     a 18,24px y en Work a 19,2, o sea que el MISMO pie cambiaba
+     de tamano al navegar. El menu de arriba ya estaba en rem
+     por esto mismo (ver el comentario de .nav-links a); al pie
+     se le habia pasado. */
+  font-size: 1.5rem;        /* 24px de Figma, 19,2 reales */
+  line-height: 1.8125rem;
   color: var(--rosa);
   background: none;
   border: 0;
@@ -1301,15 +1306,13 @@ body{
   .boton{ height: calc(62 * var(--u)); font-size: calc(26 * var(--u)) }
 
   /* En celular los cinco enlaces no entran en una fila, así
-     que se parten en dos y se alinean a la izquierda. El
-     crédito se queda centrado debajo. */
+     que se parten en dos. El centrado y el gap definitivos
+     estan en el bloque del 29/12 al final de este archivo. */
   .pie{ padding-inline: 24px }
-  .pie-enlaces{
-    flex-wrap: wrap;
-    gap: calc(20 * var(--u)) calc(34 * var(--u));
-    justify-content: flex-start;
-  }
-  .pie-enlaces a, .pie-enlaces button{ font-size: calc(24 * var(--u)) }
+  .pie-enlaces{ flex-wrap: wrap }
+  /* 16px, los mismos que .pie a en celular en estilos.css.
+     Estaban en calc(24 * var(--u)), que a 390px cae a 12,3. */
+  .pie-enlaces a, .pie-enlaces button{ font-size: 16px; line-height: 20px }
 }
 
 
