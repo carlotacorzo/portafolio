@@ -1267,3 +1267,39 @@ html{ scrollbar-gutter: stable }
     line-height: 1.5;
   }
 }
+
+
+/* ============================================================
+   EL TEXTO DE LA HOJA, LEGIBLE (29/12/2026)
+
+   Ella: "esta dmsd chiquitito el texto de los popup de abajo,
+   lo demas lo veo muy biennn".
+
+   Medido: 10,3px. Es la misma trampa de siempre, la hoja mide
+   todo en unidades `--u` y en una pantalla de 390px cada unidad
+   vale medio pixel, asi que 20 unidades son diez pixeles.
+
+   Diez pixeles es el tamano de la letra chica de un contrato.
+   Y esto es lo primero que lee alguien que toco una foto de tu
+   escritorio para saber que es.
+
+   Los mismos 17 del cuerpo de un articulo.
+   ============================================================ */
+@media (max-width: 900px){
+  .ficha__titulo{
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .ficha__texto{
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .ficha__ir,
+  .ficha__dato{
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  /* Y el hueco entre los enlaces de abajo, que tambien venia en
+     unidades y quedaba en 14px: muy junto para el dedo. */
+  .ficha__datos{ gap: 24px }
+}
