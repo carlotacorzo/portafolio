@@ -43,10 +43,21 @@
 
 <body>
   <!-- El programa se carga desde internet, no vive en tu carpeta.
-       La versión está fijada (3.8.4) a propósito: así una
-       actualización suya no te rompe el panel de un día para otro. -->
-  <script src="https://unpkg.com/decap-cms@3.8.4/dist/decap-cms.js"
-          integrity="sha384-JNjmpWfdPuQ3I7ac38W0teoHcVxx7YdfDVpcgehfGqcu6ZBt26m/nmmBM2FzuO41"
-          crossorigin="anonymous"></script>
+       Vive en tu propio sitio, no en unpkg. Se bajó el 28/12/2026
+       y se comprobó que la huella coincide con la oficial.
+
+       ⚠️ POR QUÉ NO SE CARGA DE INTERNET
+       Antes venía de unpkg.com. El panel abría en Chrome pero NO
+       en Opera: su bloqueador de anuncios se come las peticiones
+       a los CDN, y sin ese archivo el panel no arranca ni alcanza
+       a dibujar un error. Queda en blanco y mudo.
+       Sirviéndolo desde tu dominio no hay bloqueador que valga,
+       y además no dependes de que unpkg esté vivo.
+
+       La versión está fijada (3.8.4) a propósito. Para cambiarla
+       hay que bajar el archivo nuevo y su huella, no basta tocar
+       un número. -->
+  <script src="decap-cms.js"
+          integrity="sha384-JNjmpWfdPuQ3I7ac38W0teoHcVxx7YdfDVpcgehfGqcu6ZBt26m/nmmBM2FzuO41"></script>
 </body>
 </html>
