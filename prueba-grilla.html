@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Prueba de grilla — Illustration</title>
+<link rel="stylesheet" href="css/fuentes.css">
+<style>
+:root{ --rosa:#EE588F; --crema:#FBF7F2; --tinta:#1A1A1A; --gris:#767676;
+       --margen:180px; --hueco:48px; }
+*{ box-sizing:border-box }
+body{ margin:0; background:var(--crema); color:var(--tinta);
+      font-family:Inter,system-ui,sans-serif; }
+
+/* ---- el panel de control, arriba y pegado ---- */
+.mando{ position:sticky; top:0; z-index:50; background:#fff;
+        border-bottom:1px solid #E8E0D8; padding:16px 24px;
+        box-shadow:0 2px 12px rgba(0,0,0,.05) }
+.mando h1{ font-family:Mansalva,cursive; color:var(--rosa);
+           font-size:20px; margin:0 0 12px }
+.fila{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+       margin-bottom:10px }
+.fila:last-child{ margin-bottom:0 }
+.fila > span{ font-size:12px; color:var(--gris); width:110px;
+              flex:0 0 110px }
+button.op{ appearance:none; border:1.5px solid #DDD; background:#fff;
+  border-radius:999px; padding:9px 16px; font:inherit; font-size:13px;
+  cursor:pointer; min-height:44px }
+button.op[aria-pressed="true"]{ border-color:var(--rosa);
+  background:var(--rosa); color:#fff }
+input[type=range]{ flex:1; min-width:140px; max-width:280px;
+  accent-color:var(--rosa); height:44px }
+.cifra{ font-size:12px; color:var(--gris); width:52px;
+        font-variant-numeric:tabular-nums }
+.nota{ font-size:12px; color:var(--gris); line-height:1.5;
+       max-width:70ch; margin:10px 0 0 }
+
+/* ---- el lienzo ---- */
+.lienzo{ padding:48px 0 120px }
+.lienzo figure{ margin:0 }
+.lienzo img{ display:block; width:100%; height:100%;
+             object-fit:cover; background:#EEE }
+
+/* A. FILAS CON DESNIVEL */
+.g-desnivel{ display:flex; flex-wrap:wrap; padding:0 var(--margen);
+             gap:var(--hueco) }
+.g-desnivel figure{ flex:0 0 auto; width:var(--w) }
+.g-desnivel figure > span{ display:block; height:var(--h);
+  overflow:hidden; transform:translateY(var(--baja,0px)) }
+
+/* B. COLUMNAS DESPAREJAS */
+.g-columnas{ display:grid; padding:0 var(--margen);
+  gap:var(--hueco); grid-template-columns:repeat(var(--cols,3),1fr);
+  align-items:start }
+.g-columnas figure{ grid-column:span var(--ancho,1) }
+.g-columnas figure img{ height:auto }
+
+/* C. COLLAGE SUELTO */
+.g-collage{ position:relative; padding:0 }
+.g-collage figure{ position:absolute }
+
+/* D. ABANICO */
+.g-abanico{ display:flex; justify-content:center; align-items:center;
+  gap:0; padding:40px var(--margen); perspective:1600px;
+  min-height:560px }
+.g-abanico figure{ flex:0 0 auto; width:170px; height:var(--ha,380px);
+  border-radius:12px; overflow:hidden; transition:all .4s
+  cubic-bezier(.16,1,.3,1); box-shadow:0 10px 40px rgba(0,0,0,.18) }
+.g-abanico figure.centro{ width:260px; height:520px; z-index:3 }
+
+@media (max-width:900px){
+  :root{ --margen:20px }
+  .fila > span{ width:100%; flex:0 0 100% }
+}
+</style>
+</head>
+<body>
+
+<div class="mando">
+  <h1>Prueba de grilla, Illustration</h1>
+
+  <div class="fila">
+    <span>Forma</span>
+    <button class="op" data-g="desnivel" aria-pressed="true">A. Filas con desnivel</button>
+    <button class="op" data-g="columnas" aria-pressed="false">B. Columnas desparejas</button>
+    <button class="op" data-g="collage"  aria-pressed="false">C. Collage suelto</button>
+    <button class="op" data-g="abanico"  aria-pressed="false">D. Abanico</button>
+  </div>
+
+  <div class="fila">
+    <span>Cuántos</span>
+    <button class="op" data-n="4"  aria-pressed="true">Tus 4 de ahora</button>
+    <button class="op" data-n="12" aria-pressed="false">12, cuando agregues</button>
+    <button class="op" data-n="24" aria-pressed="false">24</button>
+  </div>
+
+  <div class="fila">
+    <span>Separación</span>
+    <input type="range" id="hueco" min="0" max="80" step="2" value="48">
+    <span class="cifra" id="cHueco">48px</span>
+  </div>
+
+  <div class="fila">
+    <span>Margen lateral</span>
+    <input type="range" id="margen" min="0" max="220" step="4" value="180">
+    <span class="cifra" id="cMargen">180px</span>
+  </div>
+
+  <p class="nota">Las 4 primeras son tus dibujos de verdad. Las de
+  relleno son otras imágenes tuyas del sitio, solo para que veas
+  cómo se acomoda cuando tengas más. Mueve los deslizadores y
+  dime qué letra y qué números te gustan.</p>
+</div>
+
+<div class="lienzo" id="lienzo"></div>
+
+<script>
+/* Sus 4 de verdad, primero. Despues relleno con otras imagenes
+   suyas que ya viven en el sitio, para poder ver 12 y 24. */
+var REALES = [
+  '/imagenes/ilustraciones/untitled_artwork-2.jpg',
+  '/imagenes/ilustraciones/untitled_artwork-1.jpg',
+  '/imagenes/ilustraciones/untitled_artwork.jpg',
+  '/imagenes/ilustraciones/untitled_artwork-3.jpg'
+];
+var RELLENO = [
+  '/imagenes/1.webp','/imagenes/2.webp','/imagenes/3.webp',
+  '/imagenes/4.webp','/imagenes/5.webp','/imagenes/6.webp',
+  '/imagenes/7.webp','/imagenes/8.webp','/imagenes/9.webp',
+  '/imagenes/10.webp',
+  '/imagenes/202302_dg305_vg51_carlota-corzo_01.webp',
+  '/imagenes/202302_dg305_vg51_carlota-corzo_02.webp',
+  '/imagenes/202302_dg305_vg51_carlota-corzo_03.webp',
+  '/imagenes/202302_dg305_vg51_carlota-corzo_04.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_01.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_02.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_03.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_04.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_05.webp',
+  '/imagenes/202501_1adg0303_1986_carlota-corzo_06.webp'
+];
+
+var forma = 'desnivel', cuantos = 4;
+var lienzo = document.getElementById('lienzo');
+
+function lista(n){
+  var out = REALES.slice(0, Math.min(n, REALES.length));
+  for (var i = 0; out.length < n; i++) out.push(RELLENO[i % RELLENO.length]);
+  return out;
+}
+
+/* Azar con semilla: la misma composicion en cada recarga, para
+   que puedas comparar dos opciones sin que se te mueva sola. */
+function dado(semilla){
+  var s = semilla;
+  return function(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+}
+
+function pintar(){
+  var urls = lista(cuantos);
+  lienzo.innerHTML = '<div class="g-' + forma + '" id="g">' +
+    urls.map(function(u){
+      return '<figure><span><img src="' + u + '" alt="" loading="lazy"></span></figure>';
+    }).join('') + '</div>';
+
+  if (forma === 'columnas' || forma === 'collage' || forma === 'abanico'){
+    /* esos tres no quieren el <span> de marco */
+    [].forEach.call(lienzo.querySelectorAll('figure'), function(f){
+      var img = f.querySelector('img');
+      f.innerHTML = ''; f.appendChild(img);
+    });
+  }
+  acomodar();
+  [].forEach.call(lienzo.querySelectorAll('img'), function(img){
+    if (!img.complete) img.addEventListener('load', pedirAcomodo);
+  });
+}
+
+var pedido = null;
+function pedirAcomodo(){
+  if (pedido) return;
+  pedido = requestAnimationFrame(function(){ pedido = null; acomodar(); });
+}
+window.addEventListener('resize', pedirAcomodo);
+
+function proporcion(f){
+  var img = f.querySelector('img');
+  return (img && img.naturalWidth && img.naturalHeight)
+    ? img.naturalWidth / img.naturalHeight : 1;
+}
+
+function acomodar(){
+  var g = document.getElementById('g');
+  if (!g) return;
+  var piezas = [].slice.call(g.querySelectorAll('figure'));
+  if (!piezas.length) return;
+
+  var est = getComputedStyle(g);
+  var ancho = g.clientWidth - parseFloat(est.paddingLeft) - parseFloat(est.paddingRight);
+  var hueco = parseFloat(getComputedStyle(document.documentElement)
+                .getPropertyValue('--hueco')) || 0;
+
+  if (forma === 'desnivel'){
+    /* Filas justificadas, igual que ahora, pero cada pieza baja
+       un poco segun un patron que se repite. Eso rompe el borde
+       recto de abajo, que es lo que te aburria. */
+    var alto = ancho > 900 ? 380 : 200;
+    var BAJA = [0, 56, 16, 80, 32, 64];
+    var fila = [], suma = 0;
+    function cerrar(just){
+      if (!fila.length) return;
+      var disp = ancho - hueco * (fila.length - 1);
+      var h = just ? disp / suma : alto;
+      fila.forEach(function(n){
+        piezas[n].style.setProperty('--h', h + 'px');
+        piezas[n].style.setProperty('--w', (proporcion(piezas[n]) * h) + 'px');
+        piezas[n].style.setProperty('--baja', BAJA[n % BAJA.length] + 'px');
+      });
+      fila = []; suma = 0;
+    }
+    piezas.forEach(function(p, n){
+      fila.push(n); suma += proporcion(p);
+      if ((ancho - hueco * (fila.length - 1)) / suma < alto) cerrar(true);
+    });
+    cerrar(false);
+    g.style.paddingBottom = '96px';
+  }
+
+  if (forma === 'columnas'){
+    /* Rejilla de 6 columnas finas. Cada pieza ocupa 2 o 3 de
+       ancho segun un patron, asi ninguna fila queda pareja. */
+    var COLS = ancho > 900 ? 6 : 4;
+    var ANCHOS = ancho > 900 ? [3,2,2,3,2,3,2,2] : [2,2,2,2];
+    g.style.setProperty('--cols', COLS);
+    piezas.forEach(function(p, n){
+      p.style.setProperty('--ancho', ANCHOS[n % ANCHOS.length]);
+      p.style.removeProperty('--baja');
+    });
+  }
+
+  if (forma === 'collage'){
+    /* Suelto: cada pieza cae en una banda vertical, con el
+       tamano y la posicion movidos a mano por el dado. Se pisan
+       un poco a proposito, como en tu referencia del mosaico. */
+    var az = dado(7);
+    var y = 0, altoMax = 0;
+    var W = g.clientWidth;
+    piezas.forEach(function(p, n){
+      var prop = proporcion(p);
+      var base = W * (0.16 + az() * 0.16);     // 16% a 32% del ancho
+      var x = W * (0.02 + az() * 0.74);
+      var h = base / prop;
+      if (x + base > W * 0.98) x = W * 0.98 - base;
+      p.style.left = x + 'px';
+      p.style.top  = y + 'px';
+      p.style.width = base + 'px';
+      p.style.height = h + 'px';
+      p.style.zIndex = n;
+      y += h * (0.42 + az() * 0.3);            // se pisan un poco
+      altoMax = Math.max(altoMax, p.offsetTop + h);
+    });
+    g.style.height = (altoMax + 80) + 'px';
+  }
+
+  if (forma === 'abanico'){
+    /* El de tu primera referencia. Una al centro, grande, y las
+       demas en abanico a los lados, giradas. */
+    var medio = Math.floor(piezas.length / 2);
+    piezas.forEach(function(p, n){
+      var d = n - medio;
+      p.classList.toggle('centro', d === 0);
+      p.style.transform =
+        'rotateY(' + (d * -9) + 'deg) translateX(' + (d * -14) + 'px) ' +
+        'translateY(' + Math.abs(d) * 12 + 'px)';
+      p.style.zIndex = 10 - Math.abs(d);
+    });
+    g.style.overflow = 'hidden';
+  }
+}
+
+/* ---- los mandos ---- */
+[].forEach.call(document.querySelectorAll('button.op'), function(b){
+  b.addEventListener('click', function(){
+    var grupo = b.dataset.g ? 'g' : 'n';
+    [].forEach.call(document.querySelectorAll('button.op[data-' + grupo + ']'),
+      function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    if (b.dataset.g) forma = b.dataset.g; else cuantos = Number(b.dataset.n);
+    pintar();
+  });
+});
+
+function mando(id, cifra, prop){
+  var r = document.getElementById(id), c = document.getElementById(cifra);
+  r.addEventListener('input', function(){
+    document.documentElement.style.setProperty(prop, r.value + 'px');
+    c.textContent = r.value + 'px';
+    acomodar();
+  });
+}
+mando('hueco', 'cHueco', '--hueco');
+mando('margen', 'cMargen', '--margen');
+
+pintar();
+</script>
+</body>
+</html>
