@@ -1164,3 +1164,52 @@ html{ scrollbar-gutter: stable }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce){
   .portada.abierta .ficha{ animation: none }
 }
+
+
+/* ============================================================
+   LA PORTADA EN EL TELEFONO, CUARTA PASADA (29/12/2026)
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* ----- EL MISMO AIRE ENTRE LAS TRES COSAS -----
+
+     Ella: "los espaciados estan feos entre la navegacion el
+     texto y el boton, deberia ser el mismo espaciado ahi entre
+     ellos".
+
+     Medido antes a 390px:  nombre 18, menu 20, frase 4.
+     Ahora los tres en 20. El collage se separa mas (36) porque
+     ya no es la cabecera: es otra cosa. */
+  .hero > div{ margin-bottom: 20px }
+  .menu     { margin-bottom: 20px }
+  .cta      { margin-top: 20px; margin-bottom: 36px }
+
+  /* ----- LA HOJA QUE SE QUEDABA ENCERRADA -----
+
+     ⚠️ ESTE ES EL BUG DE "TRANSPARENCIA" QUE VISTE.
+
+     No era transparencia: era que la hoja no estaba pegada a la
+     PANTALLA sino al final de la PORTADA, y los enlaces del pie
+     le quedaban encima.
+
+     La causa: `container-type: inline-size` en .portada (lo que
+     hace funcionar las unidades --u del Figma) activa tambien
+     `contain: layout`. Y un elemento con `contain: layout` pasa
+     a ser el marco de referencia de sus hijos `position: fixed`.
+     O sea que `bottom: 0` dejaba de significar "abajo de la
+     pantalla" y pasaba a significar "abajo de la portada".
+
+     En una pantalla alta no se notaba, porque la portada
+     terminaba casi donde terminaba la pantalla. En un iPhone de
+     verdad, con la barra de Safari comiendose espacio, la
+     diferencia salta.
+
+     El arreglo: en celular la portada deja de ser contenedor y
+     --u se mide contra el ancho de la ventana. Da lo mismo,
+     porque en celular la portada ocupa el ancho entero. */
+  .portada{ container-type: normal }
+  .portada > *{ --u: calc(100vw / 760) }
+
+  /* ----- Los cinco del pie, siempre 3 y 2 ----- */
+  .barra__enlaces{ max-width: 340px; margin-inline: auto }
+}

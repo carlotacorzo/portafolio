@@ -1818,23 +1818,20 @@ body.visor-abierto { overflow: hidden; }
 
 
   /* ----- La página de un texto en pantalla angosta ----- */
+  /* ⚠️ LAS REGLAS DE ESTA PÁGINA YA NO ESTÁN AQUÍ.
 
-  .texto-cabecera,
-  .texto-cuerpo { max-width: none; }
+     Estaban, y NO HACÍAN NADA. Un @media no suma peso: si dos
+     reglas pesan lo mismo, gana la que está más abajo en el
+     archivo. Y las reglas normales de .texto-titulo y compañía
+     están 170 líneas MÁS ABAJO que este bloque, así que las
+     pisaban enteras.
 
-  .texto-titulo { font-size: 28px; margin-bottom: 12px; }
+     Resultado, medido el 29/12 a 390px: el cuerpo del artículo
+     salía a 22px en vez de 17 y el titular a 40 en vez de 28.
+     Era eso lo que se veía "muy grande" en el teléfono.
 
-  .texto-bajada { font-size: 17px; }
-
-  .texto-fecha { font-size: 13px; }
-
-  .texto-cuerpo { font-size: 17px; line-height: 1.65; }
-
-  .texto-cuerpo p { margin-bottom: 20px; }
-
-  .texto-cuerpo h2 { font-size: 21px; margin: 32px 0 12px; }
-
-  .texto-cuerpo h3 { font-size: 18px; margin: 24px 0 10px; }
+     Ahora viven al final del archivo, en Z6, que es donde sí
+     mandan. */
 
 
   /* ----- Las páginas de mensaje en pantalla angosta ----- */
@@ -2762,4 +2759,89 @@ html{ scrollbar-gutter: stable }
     display: flex;
     align-items: center;
   }
+}
+
+
+/* ------------------------------------------------------------
+   Z6. LA PAGINA DE UN TEXTO EN EL TELEFONO
+   Agregado el 29/12/2026, movido desde la linea 1820.
+
+   ⚠️ ESTAS REGLAS TIENEN QUE ESTAR AL FINAL DEL ARCHIVO.
+
+   Estaban arriba, dentro del @media de la linea 1609, y NO
+   HACIAN NADA: un @media no suma peso, asi que entre dos reglas
+   que pesan igual gana la que esta mas abajo, y las reglas
+   normales de .texto-titulo y compania estan 170 lineas mas
+   abajo. Las pisaban enteras.
+
+   Lo que se veia en el iPhone, medido a 390px:
+
+     el cuerpo del articulo   22px   (tenia que ser 17)
+     el titular               40px   (tenia que ser 28)
+     la bajada                22px   (tenia que ser 17)
+
+   Ella: "texto muy grande en la pagina al leer un writing me
+   parece, afecta la experiencia". Tenia razon y la causa era
+   esta.
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+
+  .texto-foto,
+  .texto-cabecera,
+  .texto-cuerpo { max-width: none; }
+
+  /* ----- Los tamanos ----- */
+  .texto-titulo  { font-size: 28px; line-height: 1.15; margin-bottom: 12px; }
+  .texto-bajada  { font-size: 17px; line-height: 1.45; margin-bottom: 16px; }
+  .texto-fecha   { font-size: 13px; }
+  .texto-cuerpo  { font-size: 17px; line-height: 1.65; }
+  .texto-cuerpo p { margin-bottom: 20px; }
+  .texto-cuerpo h2 { font-size: 21px; margin: 32px 0 12px; }
+  .texto-cuerpo h3 { font-size: 18px; margin: 24px 0 10px; }
+
+  /* ----- EL AIRE, QUE SE CONTABA DOS VECES -----
+
+     #texto ES el .cuerpo: lleva su `gap: 64px` entre el "All
+     writing", la cabecera y el articulo. Y ademas cada uno de
+     los tres llevaba su propio margin-bottom de 40 o 64.
+
+     Medido: entre el "All writing" y el titular habia 104px, y
+     entre la fecha y la primera linea del articulo, 128. En una
+     pantalla de 844 eso es una pantalla y media de nada.
+
+     Ahora manda UNA sola cosa, el gap, y los margenes se van a
+     cero. */
+  #texto { gap: 28px; }
+  .volver--texto  { margin-bottom: 0; }
+  .texto-foto     { margin-bottom: 0; }
+  .texto-cabecera { margin-bottom: 0; }
+}
+
+
+/* ------------------------------------------------------------
+   Z7. EL AIRE DE ARRIBA, QUE EN EL TELEFONO ERA MAYOR QUE EN LA
+   COMPUTADORA
+   Agregado el 29/12/2026.
+
+   Ella: "mucho espaciado arriba en la mayoria de paginas".
+
+   La causa es una trampa de los rem. `--bajo-la-barra` vale
+   6,25rem, y el rem NO mide lo mismo en los dos sitios:
+
+     en computadora   1rem = 12,8px   ->  6,25rem = 80px
+     en el telefono   1rem = 16px     ->  6,25rem = 100px
+
+   O sea que el hueco entre la barra y el contenido era mas
+   grande en la pantalla chica que en la grande, que es justo al
+   reves de lo que tiene que ser. Lo mismo le pasaba al aire del
+   final.
+
+   En pixeles fijos para que no vuelva a pasar.
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  :root {
+    --bajo-la-barra: 40px;   /* eran 100 */
+    --aire-final: 56px;      /* eran 96 */
+  }
+  .cuerpo { gap: 48px; }     /* eran 64 */
 }

@@ -1481,3 +1481,44 @@ html{ scrollbar-gutter: stable }
      y un area invisible mas grande que el boton confunde. */
   .boton{ min-height: 44px }
 }
+
+
+/* ============================================================
+   EL ABOUT EN EL TELEFONO, SEGUNDA PASADA (29/12/2026)
+   ============================================================ */
+@media (max-width: 900px){
+
+  /* ----- LOS DIBUJOS, QUE SE SALIAN POR LOS LADOS -----
+
+     Ella: "los dibujos estan en posiciones raras".
+
+     La causa: sus coordenadas estaban en unidades --u, que se
+     miden contra el ancho ENTERO de la ventana (760 unidades =
+     100% del ancho). Pero la escena donde viven no mide eso:
+     el panel le quita 24px de padding a cada lado.
+
+     Medido a 390px: los audifonos empezaban en 600u (308px) y
+     median 118u (61px), o sea que terminaban en 369 dentro de
+     una caja de 342. Se salian 27px y el borde los cortaba. Lo
+     mismo el gato.
+
+     Ahora van en porcentaje de la escena, que es la caja que de
+     verdad los contiene, y se pegan a sus esquinas pase lo que
+     pase con el ancho. */
+  .obj--matcha   { left: 0;    right: auto; top: 4%;    bottom: auto }
+  .obj--audifonos{ left: auto; right: 0;    top: 16%;   bottom: auto }
+  .obj--caballete{ left: 0;    right: auto; top: auto;  bottom: 8% }
+  .obj--hurrem   { left: auto; right: 0;    top: auto;  bottom: 0 }
+
+  /* ----- EL CIERRE, CENTRADO COMO TODO LO DEMAS -----
+
+     Las tarjetitas de arriba van centradas y este bloque se
+     quedaba pegado a la izquierda. Ella: "centrar". */
+  .cierre{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
