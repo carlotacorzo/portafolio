@@ -1,288 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>About — Carlota Corzo</title>
-  <meta name="description" content="Carlota Corzo is a graphic designer specializing in UX/UI, based in Lima, Peru. Interested in design for education and illustration.">
+<title>About — Carlota Corzo</title>
+<meta name="description" content="Carlota Corzo. Designer, illustrator and writer from Lima, Peru. UX/UI, branding, editorial, packaging and motion.">
 
-  <!-- CÓMO SE VE EL ENLACE AL COMPARTIRLO
-       Esto es lo que WhatsApp, LinkedIn, Instagram o Slack leen
-       cuando pegas la dirección: el título, la descripción y la
-       imagen de la tarjeta. Sin esto sale el link pelado. -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="About — Carlota Corzo">
-  <meta property="og:description" content="Graphic designer specializing in UX/UI, based in Lima, Peru. Interested in design for education and illustration.">
-  <meta property="og:url" content="https://carlotacorzo.netlify.app/about.html">
-  <meta property="og:image" content="https://carlotacorzo.netlify.app/imagenes/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+<!-- CÓMO SE VE EL ENLACE AL COMPARTIRLO
+     Esto es lo que WhatsApp, LinkedIn o Slack leen cuando
+     alguien pega la dirección. Sin esto sale el link pelado. -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About — Carlota Corzo">
+<meta property="og:description" content="Designer, illustrator and writer from Lima, Peru.">
+<meta property="og:url" content="https://carlotacorzo.netlify.app/about.html">
+<meta property="og:image" content="https://carlotacorzo.netlify.app/imagenes/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
-  <!-- El iconito de la pestaña -->
-  <link rel="icon" href="imagenes/favicon.png">
-  <!-- El mismo, para cuando alguien guarda el sitio en la pantalla
-       de inicio del celular. Si falta, el celular recorta la pagina. -->
-  <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+<link rel="icon" href="imagenes/favicon.png">
+<link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="fuentes/mansalva.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fuentes/mansalva.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/transiciones.css">
-  <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/about.css">
 </head>
-
 <body>
 
-<div class="pagina">
+<!-- ==========================================================
+     ESTA PÁGINA NO USA css/estilos.css.
 
-  <!-- El panel blanco. Es la misma caja de la portada: fondo
-       blanco, esquinas de abajo redondeadas y sombra, flotando
-       sobre el crema. El pie va FUERA, sobre el crema. -->
-  <div class="panel">
+     Es la segunda del sitio con hoja propia, igual que la
+     portada, y por el mismo motivo: está dibujada como un frame
+     de Figma con todo en coordenadas, no como una columna de
+     bloques. Mezclar los dos sistemas complica los dos.
 
-  <!-- ==========================================================
-       NAVEGACIÓN
-       ========================================================== -->
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">Carlota Corzo</a>
-    <ul class="nav-links">
-      <li><a href="work.html">Work</a></li>
-      <li><a href="illustration.html">Illustration</a></li>
-      <li><a href="writing.html">Writing</a></li>
-    </ul>
-  </nav>
+     Todas las medidas están en css/about.css y salen del CSS
+     que exportó del Figma el 29/12/2026.
+     ========================================================== -->
+<section class="about" id="about">
 
+  <!-- role="main" y no un <main> de verdad: los objetos y las
+       tarjetas van posicionados contra este div, y meterle una
+       etiqueta en medio les cambiaría la referencia y se
+       desarmaría la página. El papel es lo que necesita un
+       lector de pantalla para saltar al contenido, y esto se lo
+       da sin tocar una sola medida. Es lo mismo que hace la
+       portada. -->
+  <div class="panel" role="main">
 
-  <main class="cuerpo cuerpo--about">
-
-    <!-- ==========================================================
-         1. PRESENTACIÓN
-         Texto a la izquierda, tu foto en el círculo de la derecha.
-         ========================================================== -->
-    <section class="about-intro">
-
-      <div class="about-texto">
-
-        <!-- El salto de línea va después de "I'm" y es a
-             propósito: lo pidió el 28/12. Antes la frase se
-             partía donde cayera, y caía después de "Carlota",
-             dejando "Corzo!" solo en el segundo renglón. -->
-        <h1 class="about-saludo">Hi, I&rsquo;m<br>Carlota Corzo!</h1>
-
-        <!-- La palabra cambia sola cada 1.8 segundos: designer,
-             illustrator, storyteller. Decidido el 28/12.
-
-             El <span> vacío lo llena el JavaScript. Va vacío y
-             no con "designer" escrito porque si el JavaScript
-             falla queda "I'm a" colgando sin nada, y eso se ve
-             peor que la línea entera ausente. Por eso toda la
-             línea está oculta hasta que el JavaScript la
-             enciende: el CSS la muestra solo cuando el span
-             tiene texto.
-
-             Las tres palabras NO son links. Lo dijiste el
-             28/12: "no linkees nada ahí y listo". -->
-        <p class="soy">I&rsquo;m a <span id="soy-un"></span></p>
-        <!-- Es un <h1> y no un <p> por dos razones: es el
-             encabezado principal de la página, y además así no
-             le aplica la regla ".about-texto p", que es más
-             específica que ".about-saludo" y lo achicaba. -->
-
-        <!-- Esta frase arrancaba con "I'm a graphic designer
-             specializing in UX/UI, based in Lima, Peru. I work
-             across different design disciplines." Se quitó el
-             28/12, siguiendo tu Figma.
-
-             Las dos primeras partes ya las dice la línea de
-             arriba: la palabra que cambia sola va rotando por
-             tus disciplinas, así que decirlo otra vez en prosa
-             es repetirte a ti misma dos renglones después.
-
-             Lo de Lima también se fue. Era el único dato que no
-             se repetía, pero sigue en la meta description para
-             las búsquedas, y la página no queda clavada a una
-             ciudad de la que quieres salir. -->
-        <p>
-          What I enjoy is observing details and designing solutions that
-          make an impact on people&rsquo;s lives.
-        </p>
-
-        <p>
-          I&rsquo;m particularly interested in design for education and
-          illustration, as a form of expression.
-        </p>
-
-      </div>
-
-      <div class="about-foto">
-        <!-- Es la MISMA foto de la portada, el mismo archivo.
-             A propósito: si algún día la cambias, cambia en los
-             dos lados de una vez y no se descuadran.
-
-             El alt sí lleva texto, a diferencia de la portada:
-             allí tu nombre está al lado y la foto es decoración,
-             aquí la foto es de lo que trata la página. -->
-        <img src="imagenes/carlota-portada.jpg" alt="Carlota Corzo">
-      </div>
-
-    </section>
-
-    <!-- ==========================================================
-         2. EXPERIENCIA
-
-         ⚠️ El orden va de izquierda a derecha en el sentido del
-         tiempo: lo más antiguo primero, lo actual al final. En tu
-         Figma estaba al revés, y un eje horizontal se lee como que
-         el tiempo avanza hacia la derecha.
-
-         Y está agregado el freelance, que había desaparecido.
-         Con él puesto, tres prácticas en un mismo año dejan de
-         leerse como rotación.
-
-         Para agregar o quitar un puesto: copia o borra un bloque
-         <div class="puesto"> entero. La línea rosa y los puntos
-         se reacomodan solos.
-         ========================================================== -->
-    <section>
-      <h2 class="titulo-seccion">Experience</h2>
-
-      <div class="timeline">
-
-        <div class="puesto">
-          <div class="puesto-datos">
-            <h3>Freelance</h3>
-            <span class="fecha">2023 &ndash; Present</span>
-            <span class="rol">Graphic designer and illustrator</span>
-          </div>
-        </div>
-
-        <div class="puesto">
-          <div class="puesto-datos">
-            <h3>Grafic Store Agency</h3>
-            <span class="fecha">Jan 2026 &ndash; Apr 2026</span>
-            <span class="rol">Graphic designer</span>
-          </div>
-        </div>
-
-        <div class="puesto">
-          <div class="puesto-datos">
-            <h3>Carmin Kids</h3>
-            <span class="fecha">Apr 2026 &ndash; Jun 2026</span>
-            <span class="rol">Graphic designer</span>
-          </div>
-        </div>
-
-        <div class="puesto">
-          <div class="puesto-datos">
-            <h3>LVL Consulting</h3>
-            <span class="fecha">Jun 2026 &ndash; Present</span>
-            <span class="rol">UX/UI designer and illustrator</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         3. HABILIDADES
-
-         Las nueve de tu CV, traducidas. Van ANTES de Tools y no
-         después, y es a propósito: saber Figma no te distingue
-         de nadie, lo sabe todo el que postula a lo mismo. Lo que
-         te distingue es arquitectura de información y diseño
-         centrado en el usuario.
-
-         Lo primero que se lee tiene que ser lo que sabes hacer.
-         Los programas vienen después, como el detalle que son.
-
-         Para agregar o quitar: es una lista normal, se agrega
-         o se borra un <li>. La grilla se reacomoda sola.
-         ========================================================== -->
-    <section>
-      <h2 class="titulo-seccion">Skills</h2>
-
-      <ul class="skills">
-        <li>User-centered design</li>
-        <li>Interface design (UI)</li>
-        <li>Information architecture</li>
-        <li>Visual identity and branding</li>
-        <li>Digital illustration</li>
-        <li>Editorial design and layout</li>
-        <li>Motion graphics</li>
-        <li>Adaptability and collaboration</li>
-        <li>Attention to detail</li>
+    <nav class="nav" aria-label="Secciones">
+      <a href="index.html" class="nav-logo">Carlota Corzo</a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="illustration.html">Illustration</a></li>
+        <li><a href="writing.html">Writing</a></li>
       </ul>
+    </nav>
+
+
+    <!-- ------------------------------------------------------
+         1. LA CABECERA
+         ------------------------------------------------------ -->
+    <header class="intro">
+      <!-- El corte de línea va escrito y no se deja al azar del
+           navegador: el Figma dice "Hi, i'm" arriba y "Carlota
+           Corzo" abajo, y tu nombre partido en dos renglones se
+           lee mal. -->
+      <h1>Hi, i&rsquo;m<br>Carlota Corzo</h1>
+
+      <!-- La palabra cambia sola y cada una es un enlace a su
+           sección: designer a Work, illustrator a Illustration,
+           writer a Writing. Decidido el 28/12, está razonado en
+           la nota "la línea I am a del About".
+
+           Si el JavaScript no corre, la palabra se queda en
+           "designer": un enlace válido y una frase verdadera. -->
+      <p class="soy">
+        I am a <span class="soy__caja"><a class="soy__palabra" id="palabra" href="work.html">designer</a></span>
+      </p>
+
+      <div class="bio">
+        <p>I am a multidisciplinary designer with a soft spot for visual storytelling, illustration and creating meaningful experiences.</p>
+        <p>My background in Graphic Design, along with my specialization in <b>Motion Graphics</b>, has shaped the way I approach visual communication.</p>
+        <p>Lately, I&rsquo;ve been exploring <span class="acento">UX/UI</span>, learning to understand the people behind every design challenge.</p>
+      </div>
+    </header>
+
+
+    <!-- ------------------------------------------------------
+         2. LA ESCENA: la foto y los cuatro objetos
+
+         En escritorio este div no dibuja nada (display:
+         contents) y sus hijos se colocan contra el panel con
+         las coordenadas del Figma. En celular sí se vuelve una
+         caja, con la foto al centro y los dibujos alrededor.
+         ------------------------------------------------------ -->
+    <div class="escena">
+
+      <div class="retrato">
+        <!-- El alt lleva texto de verdad, a diferencia de la
+             portada: allá la foto es decoración y el nombre
+             está al lado; aquí la foto es de lo que trata la
+             página. -->
+        <img src="imagenes/carlota-portada.jpg" alt="Carlota Corzo" width="884" height="835">
+      </div>
+
+      <div class="objetos">
+        <button type="button" class="obj obj--matcha" data-tarjeta="matcha" aria-expanded="false" aria-controls="t-matcha">
+          <img src="imagenes/about/matcha.webp" alt="Un vaso de matcha con hielo y una cañita" width="347" height="517">
+        </button>
+        <button type="button" class="obj obj--audifonos" data-tarjeta="audifonos" aria-expanded="false" aria-controls="t-audifonos">
+          <img src="imagenes/about/audifonos.webp" alt="Unos audífonos de diadema color crema" width="393" height="441">
+        </button>
+        <button type="button" class="obj obj--hurrem" data-tarjeta="hurrem" aria-expanded="false" aria-controls="t-hurrem">
+          <img src="imagenes/about/hurrem.webp" alt="Hurrem, una gata siamesa de ojos azules" width="470" height="476">
+        </button>
+        <button type="button" class="obj obj--caballete" data-tarjeta="caballete" aria-expanded="false" aria-controls="t-caballete">
+          <img src="imagenes/about/caballete.webp" alt="Un caballete con un gato dibujado en verde" width="381" height="540">
+        </button>
+      </div>
+
+      <!-- Las tarjetas.
+
+           Van en el documento desde el principio, apagadas con
+           opacidad, y no se crean ni se borran con JavaScript.
+           Dos motivos: la animación de salida existe sola, y un
+           lector de pantalla las encuentra aunque el JavaScript
+           falle. -->
+      <article class="tarjeta tarjeta--matcha" id="t-matcha" role="region" aria-labelledby="t-matcha-p">
+        <p class="tarjeta__pregunta" id="t-matcha-p">What does Carlota mean?</p>
+        <p class="tarjeta__texto"><em>/kar-lo-ta/</em> means free woman, strong and independent. It took me a while to grow into my name.</p>
+        <button type="button" class="tarjeta__cerrar" aria-label="Close">&times;</button>
+      </article>
+
+      <article class="tarjeta tarjeta--audifonos" id="t-audifonos" role="region" aria-labelledby="t-audifonos-p">
+        <p class="tarjeta__pregunta" id="t-audifonos-p">What do I listen to while designing?</p>
+        <p class="tarjeta__texto"><a href="https://open.spotify.com/playlist/475sUoAvFuky7sCKYUYPtP" target="_blank" rel="noopener">Check my design playlist!</a></p>
+        <button type="button" class="tarjeta__cerrar" aria-label="Close">&times;</button>
+      </article>
+
+      <article class="tarjeta tarjeta--hurrem" id="t-hurrem" role="region" aria-labelledby="t-hurrem-p">
+        <p class="tarjeta__pregunta" id="t-hurrem-p">Who&rsquo;s the cat?</p>
+        <p class="tarjeta__texto">Meet Hurrem, my beloved. She&rsquo;s the most beautiful thing.</p>
+        <button type="button" class="tarjeta__cerrar" aria-label="Close">&times;</button>
+      </article>
+
+      <article class="tarjeta tarjeta--caballete" id="t-caballete" role="region" aria-labelledby="t-caballete-p">
+        <p class="tarjeta__pregunta" id="t-caballete-p">Fun fact</p>
+        <p class="tarjeta__texto">I like drawing faces and women the most, but I&rsquo;m always open to experimenting. Same with design.</p>
+        <button type="button" class="tarjeta__cerrar" aria-label="Close">&times;</button>
+      </article>
+
+    </div>
+
+
+    <!-- ------------------------------------------------------
+         3. WHAT I DO
+
+         La lista va escrita DOS veces: es lo que hace que el
+         bucle no se note. Está explicado en css/about.css,
+         sección 4. La segunda copia lleva aria-hidden para que
+         un lector de pantalla lea seis etiquetas y no doce.
+         ------------------------------------------------------ -->
+    <section class="areas revela" aria-labelledby="r-areas">
+      <p class="rotulo" id="r-areas">What I do</p>
+
+      <div class="banda">
+        <div class="banda__pista">
+          <a class="pildora" href="work.html?filtro=uxui">UX/UI</a>
+          <a class="pildora" href="work.html?filtro=illustration">Illustration</a>
+          <a class="pildora" href="work.html?filtro=editorial">Editorial Design</a>
+          <a class="pildora" href="work.html?filtro=packaging">Packaging</a>
+          <a class="pildora" href="work.html?filtro=branding">Branding</a>
+          <a class="pildora" href="work.html?filtro=motion">Motion Graphics</a>
+
+          <a class="pildora" href="work.html?filtro=uxui" aria-hidden="true" tabindex="-1">UX/UI</a>
+          <a class="pildora" href="work.html?filtro=illustration" aria-hidden="true" tabindex="-1">Illustration</a>
+          <a class="pildora" href="work.html?filtro=editorial" aria-hidden="true" tabindex="-1">Editorial Design</a>
+          <a class="pildora" href="work.html?filtro=packaging" aria-hidden="true" tabindex="-1">Packaging</a>
+          <a class="pildora" href="work.html?filtro=branding" aria-hidden="true" tabindex="-1">Branding</a>
+          <a class="pildora" href="work.html?filtro=motion" aria-hidden="true" tabindex="-1">Motion Graphics</a>
+        </div>
+      </div>
     </section>
 
-    <!-- ==========================================================
-         4. HERRAMIENTAS
-         Seis, en dos filas desplazadas entre sí. El zigzag se
-         arma desde el CSS, no desde aquí: en el HTML son una
-         lista normal y corriente.
-         ========================================================== -->
-    <section>
-      <h2 class="titulo-seccion">Tools</h2>
 
-      <ul class="tools">
-        <li>Adobe Creative Suite</li>
-        <li>Procreate / Illustration Softwares</li>
-        <li>Blender</li>
-        <li>Figma</li>
-        <li>Canva</li>
-        <li>Midjourney / AI tools</li>
-      </ul>
+    <!-- ------------------------------------------------------
+         4. LA HISTORIA
+         ------------------------------------------------------ -->
+    <section class="historia" aria-labelledby="r-historia">
+      <p class="rotulo revela" id="r-historia">A little bit about my story</p>
+
+      <div class="cartas">
+        <article class="carta carta--1 revela" style="--retraso: 0s">
+          <h2 class="carta__titulo">As a child&hellip;</h2>
+          <img class="carta__foto" src="imagenes/about/historia-nina.webp" alt="Carlota de niña, dibujando en una biblioteca infantil" width="817" height="810" loading="lazy">
+          <p class="carta__texto">Born and raised in Lima, Per&uacute;. I was always drawing, reading and finding little things to be curious about. I guess I&rsquo;ve always had a pencil somewhere nearby.</p>
+        </article>
+
+        <article class="carta carta--2 revela" style="--retraso: .12s">
+          <h2 class="carta__titulo">As a teenager&hellip;</h2>
+          <img class="carta__foto" src="imagenes/about/historia-adolescente.webp" alt="Carlota dibujando letras en una tableta frente a una computadora" width="692" height="923" loading="lazy">
+          <p class="carta__texto">I had so many stories I wanted to tell. I discovered that graphic design was my way of bringing those ideas to life, communicating and expressing myself.</p>
+        </article>
+
+        <article class="carta carta--3 revela" style="--retraso: .24s">
+          <h2 class="carta__titulo">As a recent graduate&hellip;</h2>
+          <img class="carta__foto" src="imagenes/about/historia-egresada.webp" alt="Carlota al lado de su proyecto Punch Social en la exposición" width="800" height="600" loading="lazy">
+          <p class="carta__texto">Along the way, I discovered a growing interest in understanding people: what they need, what they feel and how design can turn those insights into meaningful visual solutions.</p>
+        </article>
+      </div>
     </section>
 
-  </main>
+
+    <!-- ------------------------------------------------------
+         5. EL CIERRE
+
+         No vuelve a preguntar: la página ya viene de tres
+         tarjetas de historia y una cuarta pregunta cansa. Esta
+         frase cierra, y el botón es la versión larga.
+         ------------------------------------------------------ -->
+    <hr class="linea revela">
+
+    <div class="cierre revela">
+      <p>That was the short version. Here&rsquo;s the formal one.</p>
+      <a class="boton" href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Check my resume</a>
+    </div>
+
+  </div>
 
 
-  <!-- ==========================================================
-       PIE DE PÁGINA
-       ========================================================== -->
-  <!-- ==========================================================
-       EL PIE
-
-       Es la barra rosa de tu Figma (frame 42). Va al final del
-       contenido, no fija abajo: en la portada se ve casi al
-       instante porque la pagina es corta, y en Work, que tiene
-       scroll largo, aparece cuando terminas de bajar.
-
-       Arriba estan las tres cosas que produces. Aqui abajo esta
-       quien eres y como te escriben. Es la misma division que
-       decidiste el 28/12.
-       ========================================================== -->
-  </div><!-- /.panel -->
-
-  <footer class="pie">
-    <div class="pie-enlaces">
-    <button type="button" class="pie-copiar" id="pie-copiar" data-correo="carlota.belen.30@gmail.com">Copy email</button>
+  <!-- El pie va FUERA del panel, sobre el crema, igual que en
+       la portada y en el resto del sitio. -->
+  <div class="barra">
+    <button type="button" id="copiar-barra">Copy email</button>
     <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
     <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
     <a href="about.html" class="activo">About me</a>
     <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
+  </div>
 
-    <!-- El credito. El simbolo va con aria-hidden porque un lector
-         de pantalla leyendo "bala" en medio de la frase no aporta
-         nada: es un separador visual, no contenido. -->
-    <p class="pie-credito">
-      built &amp; designed by Carlota Corzo
-      <span aria-hidden="true">&bull;</span>
-      &copy; 2026
-    </p>
-  </footer>
+</section>
 
-</div>
-
-
-<!-- El motor del sitio. En esta pagina hace poco: el boton de
-     copiar el correo del pie, y en About ademas la palabra que
-     cambia en la linea "I am a". -->
-<script src="js/imagenes.js" defer></script>
-<script src="js/sitio.js"></script>
+<script src="js/about.js"></script>
 
 </body>
 </html>

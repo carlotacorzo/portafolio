@@ -276,7 +276,31 @@ function conectarFiltro() {
   limpiar.addEventListener('click', () => {
     filtro.value = '';
     aplicar();
+    /* Al limpiar se borra el filtro de la dirección también. Si
+       no, la barra seguiría diciendo "?filtro=uxui" con todo
+       visible, y al recargar volvería el filtro que ella acaba
+       de quitar. */
+    history.replaceState(null, '', location.pathname);
   });
+
+  /* ---- El filtro puede venir en la dirección ----
+
+     work.html?filtro=uxui abre Work con esa categoría ya
+     elegida. Es lo que usan las etiquetas de la banda del
+     About: cada una lleva aquí con su filtro puesto, en vez de
+     dejar a alguien en la grilla entera buscándolo a mano.
+
+     Se comprueba que la categoría EXISTA antes de aplicarla. Si
+     alguien escribe cualquier cosa en la dirección, o si algún
+     día se renombra una etiqueta y queda un enlace viejo dando
+     vueltas, Work abre entero en vez de abrir vacío sin
+     explicar por qué. */
+  const pedido = new URLSearchParams(location.search).get('filtro');
+
+  if (pedido && [...filtro.options].some(o => o.value === pedido)) {
+    filtro.value = pedido;
+    aplicar();
+  }
 }
 
 
