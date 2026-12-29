@@ -1590,19 +1590,27 @@ html{ scrollbar-gutter: stable }
      habian quedado a la izquierda. */
   .intro h1{ text-align: center }
 
-  /* ⚠️ El "I am" y la palabra que cambia son dos cajas en una
-     fila, asi que aqui no alcanza text-align: hay que centrar
-     la fila. Y white-space: nowrap se queda, que es lo que
-     impide que "a storyteller" se parta en dos. */
-  .soy{
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: .25em;
-  }
+  /* ⚠️ AQUI VA text-align Y NO UN FLEX.
 
-  /* La bio tambien, para que el bloque entero sea uno. */
-  .bio{ text-align: center }
+     El "I am" y la palabra que cambia NO son dos bloques: son
+     texto suelto mas una caja inline-grid, o sea contenido en
+     linea. text-align los centra a los dos de una.
+
+     Lo probe con `display: flex` y rompio la linea: la caja de
+     la palabra se cayo a un renglon de abajo, porque alineada
+     por la base de un inline-grid no cae donde cae el texto.
+     Medido el 29/12. */
+  .soy{ text-align: center }
+
+  /* ⚠️ LA BIO NO SE CENTRA, Y ES A PROPOSITO.
+
+     Son tres parrafos de varias lineas. Centrar texto corrido
+     lo vuelve mas dificil de leer: cada renglon empieza en un
+     sitio distinto y el ojo tiene que buscar donde sigue. El
+     titular y el "I am" si, que son una linea cada uno.
+
+     Si lo quieres centrado igual, es esta linea. */
+  .bio{ text-align: left }
 
   /* El cierre, en dos renglones. Cada frase en su span; en
      computadora siguen en una sola linea. */
