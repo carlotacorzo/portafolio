@@ -1389,12 +1389,15 @@ a {
    I1. LA REJILLA: MASONRY
 
    Elegido por ella el 29/12/2026 mirando VSCO, con sus numeros:
-   3 columnas, 16px de hueco, 32px de margen.
+   3 columnas y 16px de hueco. El margen empezo en 32px y el
+   mismo dia lo mando al de la portada, ver abajo.
 
-   ⚠️ EL MARGEN DE ESTA PAGINA NO ES --margen. Las demas llevan
-   el margen grande del sitio; aqui lo pidio casi al borde, para
-   que los dibujos se vean grandes. Si algun dia hay que volver
-   a alinearla con el titulo, se cambia --margen-grilla y ya.
+   ⚠️ EL MARGEN DE ESTA PAGINA NO ES --margen. Las otras siete
+   llevan el margen grande del sitio (180px); esta copia el de
+   la portada (4,587% del ancho, unos 66px a 1440), para que al
+   pasar de una a otra los dibujos arranquen donde arrancaba el
+   menu. El titular SI va en --margen y queda mas adentro: lo
+   dejo asi a proposito. Se cambia en --margen-grilla y ya.
 
    Las posiciones las escribe js/sitio.js (acomodarMasonry):
    cada pieza va suelta, con left, top, width y height propios,
@@ -1407,7 +1410,19 @@ a {
    ------------------------------------------------------------ */
 .ilustraciones {
   --hueco-grilla: 16px;
-  --margen-grilla: 32px;
+  /* EL MISMO MARGEN QUE LA PORTADA, pedido por ella el 29/12:
+     «seria bueno q el margen de las fotos en illustracion sea
+     el mismo q el de home, asi si hay una rlacion».
+
+     La portada es un lienzo de 1875 unidades de Figma y su
+     barra mide 1703 centrada: deja 86 a cada lado, que es un
+     4,587% del ancho y NO un numero fijo. Por eso esto va en vw
+     y no en px, y al estirar la ventana los dos se mueven
+     juntos. Antes eran 32px, casi al borde.
+
+     En el telefono manda el bloque de abajo, que lo baja a 16px.
+     ------------------------------------------------------- */
+  --margen-grilla: calc(100vw * 86 / 1875);
   position: relative;
   /* MARGIN Y NO PADDING. Las piezas van position:absolute y
      ahi el padding no las contiene: left:0 cae en el borde de
