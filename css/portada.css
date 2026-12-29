@@ -23,6 +23,8 @@
      portada que explica cómo se usa. Con #5A5A5A da 7,5, y
      aguanta la respiración del aviso sin bajar de 4,5. */
   --tenue:  #5A5A5A;
+  /* El mismo gris del crédito del pie en css/estilos.css. */
+  --gris:   #767676;
   --papel:  #FFFFFF;
   --fondo:  #FDFCF8;
   --u: calc(100vw / 1875);        /* respaldo; el bueno se define abajo en cqw */
@@ -577,12 +579,24 @@ body{
 }
 
 /* ---------- Barra de abajo ---------- */
+/* Dos filas desde el 29/12: los enlaces arriba y el crédito
+   debajo, igual que en las otras siete páginas. Ella lo vio:
+   «en inicio tampoco está built & designed by Carlota Corzo».
+
+   El `top` NO se movió. La barra crece hacia abajo y usa el
+   aire que ya sobraba entre ella y el borde de la portada, así
+   que la página no se alarga ni un píxel. */
 .barra{
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   top: calc(1103 * var(--u));
   width: calc(1703 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+}
+.barra__enlaces{
   display: flex;
   align-items: center;
   /* Repartidos a lo ancho, no con un hueco fijo: tu Figma tenía
@@ -593,8 +607,28 @@ body{
   gap: calc(32 * var(--u));
   height: calc(29 * var(--u));
 }
-.barra a,
-.barra button{
+/* 16 contra los 24 de los enlaces: la misma proporción que
+   tiene el crédito en el pie del resto del sitio. Aquí va en
+   `--u` y no en píxeles porque en la portada escala todo.
+
+   ⚠️ El `max(11px, ...)` es un suelo, no un capricho. En la
+   portada escala TODO con el ancho, así que en un celular de
+   375 el crédito caía a 7,9px. En pantalla grande no se nota
+   (13,5px, el suelo no actúa); en celular lo levanta a 11.
+
+   Dicho sea de paso: en celular los enlaces de esta barra
+   quedan en 11,8px y la pista del escritorio en 9,9. Es de
+   antes y no lo toqué, pero la portada entera se lee chiquita
+   en el teléfono. */
+.barra__credito{
+  margin: 0;
+  font-size: max(11px, calc(16 * var(--u)));
+  line-height: 1.4;
+  color: var(--gris);
+  text-align: center;
+}
+.barra__enlaces a,
+.barra__enlaces button{
   border: 0;
   background: none;
   padding: 0;
@@ -606,10 +640,10 @@ body{
   text-decoration: none;
   white-space: nowrap;
 }
-.barra a,
-.barra button{ position: relative }
-.barra a::after,
-.barra button::after{
+.barra__enlaces a,
+.barra__enlaces button{ position: relative }
+.barra__enlaces a::after,
+.barra__enlaces button::after{
   content: "";
   position: absolute;
   left: 0;
@@ -621,10 +655,10 @@ body{
   transform-origin: left center;
   transition: scale .24s cubic-bezier(.2,.8,.25,1);
 }
-.barra a:hover::after,
-.barra button:hover::after,
-.barra a:focus-visible::after,
-.barra button:focus-visible::after{ scale: 1 1 }
+.barra__enlaces a:hover::after,
+.barra__enlaces button:hover::after,
+.barra__enlaces a:focus-visible::after,
+.barra__enlaces button:focus-visible::after{ scale: 1 1 }
 
 /* ---------- Accesibilidad ---------- */
 :focus-visible{ outline: 2px solid var(--rosa); outline-offset: 3px; border-radius: 4px }
@@ -703,9 +737,15 @@ body{
     transform: none;
     width: 100%;
     height: auto;
+    gap: calc(28 * var(--u));
+    padding: calc(32 * var(--u));
+  }
+  /* En celular los cinco enlaces no entran en una fila, así que
+     se parten. El crédito se queda centrado debajo. */
+  .barra__enlaces{
+    height: auto;
     gap: calc(40 * var(--u));
     flex-wrap: wrap;
-    padding: calc(32 * var(--u));
   }
 }
 
@@ -718,14 +758,14 @@ body{
 
    Va en ::before porque ::after ya lo usa el subrayado. */
 .menu a::before,
-.barra a::before,
-.barra button::before{
+.barra__enlaces a::before,
+.barra__enlaces button::before{
   content: "";
   position: absolute;
   inset: -4px 0;
 }
-.barra a,
-.barra button{ position: relative }
+.barra__enlaces a,
+.barra__enlaces button{ position: relative }
 
 /* El correo es un botón, pero se tiene que ver igual que los
    enlaces de al lado: lo único distinto es lo que hace. */
