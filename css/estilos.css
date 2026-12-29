@@ -2845,3 +2845,19 @@ html{ scrollbar-gutter: stable }
   }
   .cuerpo { gap: 48px; }     /* eran 64 */
 }
+
+
+/* ------------------------------------------------------------
+   Z8. LA FICHA DE UN PROYECTO EMPEZABA MAS ABAJO QUE LAS DEMAS
+   Agregado el 29/12/2026.
+
+   Con el aire de arriba ya corregido (Z7), Work y Writing
+   arrancan a 40px de la barra. La ficha de un proyecto
+   arrancaba a 73, porque ademas llevaba 24px de padding propio
+   que venian de cuando el aire general era de 100.
+
+   Sin el, las ocho paginas empiezan a la misma altura.
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .proyecto-cabecera { padding-top: 0; }
+}
