@@ -1,79 +1,72 @@
+# Cabeceras de seguridad. Cloudflare las lee de este archivo y
+# las manda con cada página. Tú no tienes que tocarlo.
+
 # ============================================================
-#   CABECERAS DE SEGURIDAD
+# ⚠️ POR QUÉ ESTE ARCHIVO SE VE TAN REPETITIVO
 #
-#   Netlify lee este archivo y le manda estas reglas al
-#   navegador en cada página. No se ve nada en pantalla: son
-#   instrucciones de "qué le está permitido hacer a esta web".
+# Lo intuitivo sería poner una lista general en /* y una lista
+# aparte para el panel. NO FUNCIONA, y cuesta un rato entender
+# por qué.
 #
-#   Para qué sirven, en corto: tu repositorio es público, así
-#   que cualquiera puede leer tu código y ver de dónde carga
-#   cosas. Esto le pone un cerco a eso.
+# Cloudflare manda LAS DOS listas cuando las dos coinciden. Y un
+# navegador que recibe dos no elige la más específica: exige
+# cumplir las dos a la vez. Como la general no deja cargar nada
+# de unpkg, el panel se queda en blanco por más permisos que le
+# des en su propia regla.
+#
+# Reordenarlas tampoco sirve: salen las dos igual.
+#
+# Por eso la lista va escrita dirección por dirección, para que
+# a cada una le toque UNA SOLA. Es fea pero es la que funciona.
+#
+# Si agregas una página nueva al sitio, agrégala también aquí
+# abajo, o se quedará sin lista de permisos.
+#
+# Descubierto el 28/12/2026, mudándose a Cloudflare. En Netlify
+# ganaba la más específica y por eso allá sí funcionaba.
 # ============================================================
 
-# ⚠️ EL ORDEN DE LAS REGLAS IMPORTA, Y NO ES EL INTUITIVO
-#
-# Cloudflare aplica LA PRIMERA regla que coincide y se detiene.
-# Netlify hacía lo contrario: ganaba la más específica.
-#
-# Por eso la regla del panel (/admin/*) va ARRIBA de la general
-# (/*). Si se ponen al revés, /* coincide con todo, gana, y la
-# del panel no se usa nunca: el panel se queda en blanco porque
-# el navegador le bloquea su propio programa.
-#
-# Pasó el 28/12/2026, al mudarse a Cloudflare. No lo reordenes
-# "para que quede más prolijo": esto es lo prolijo aquí.
+# Esto sí puede ir en /*: son iguales en todas partes, así que
+# no hay dos valores que se contradigan.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
-# El panel necesita permisos más amplios que el resto del
-# sitio: carga Decap desde unpkg y habla con GitHub y con
-# Netlify para publicar. Por eso lleva su propia regla.
+# ---------- EL PANEL ----------
 #
-# El 'unsafe-eval' de abajo no es un descuido. Decap arma sus
-# formularios en el momento, a partir de lo que dice config.yml,
-# y para eso construye funciones sobre la marcha. Sin ese
-# permiso el panel ni siquiera abre: muestra "Error loading the
-# CMS configuration". Pasó el 22/12/2026.
-#
-# Vive solo aquí, en /admin/*. El resto del sitio sigue con
-# script-src 'self' a secas, que es lo que ve cualquiera que
-# entre. Y aquí adentro el único script de fuera es Decap,
-# fijado a la versión 3.8.4 con su huella (integrity): si unpkg
-# sirviera un archivo distinto, el navegador no lo ejecuta.
-#
-# La lista de 'connect-src' es con quién puede hablar el panel.
-# El 22/12/2026 se quedó corta y guardar fallaba con "TypeError:
-# Failed to fetch": el panel pide archivos a githubusercontent
-# (el contenido de tu repositorio) y consulta githubstatus para
-# saber si GitHub está caído, y las dos estaban bloqueadas.
-# Todo lo de la lista es GitHub, Netlify o el propio Decap.
-#
-# 'blob:' y 'data:' son del 22/12/2026, cuando subir una foto
-# seguía fallando con el mismo mensaje. No son internet: son la
-# foto que acabas de arrastrar, que vive en la memoria de tu
-# navegador mientras se prepara para subirla. Decap la lee de
-# ahí, y leerla cuenta como "conectarse" para esta regla.
-# No abren el panel a ningún servidor de fuera.
+# Necesita más permisos que el resto: carga Decap desde unpkg
+# y habla con GitHub para publicar. El 'unsafe-eval' no es un
+# descuido: Decap arma sus formularios sobre la marcha y sin
+# eso ni abre. 'blob:' y 'data:' son la foto que arrastras,
+# que vive en la memoria del navegador, no en internet.
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://*.github.com https://*.githubusercontent.com https://www.githubstatus.com https://api.netlify.com https://unpkg.com; frame-ancestors 'none'; base-uri 'self'
 
-/*
-  # Nadie puede meter tu sitio dentro de un iframe suyo y
-  # hacerlo pasar por propio.
-  X-Frame-Options: DENY
-
-  # El navegador respeta el tipo de archivo que declara el
-  # servidor y no se pone a adivinar.
-  X-Content-Type-Options: nosniff
-
-  # Cuando alguien sale de tu sitio hacia otro, el otro sitio
-  # ve que vino de carlotacorzo.netlify.app, pero no de qué
-  # página exacta.
-  Referrer-Policy: strict-origin-when-cross-origin
-
-  # Tu sitio no pide cámara, micrófono ni ubicación. Esto lo
-  # deja dicho, para que ningún script pueda pedirlos.
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-
-  # La lista de lugares de los que se permite cargar cosas.
-  # Lo que no esté acá, el navegador lo bloquea.
+# ---------- EL SITIO, PÁGINA POR PÁGINA ----------
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/about.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/work.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/illustration.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/writing.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/proyecto.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/texto.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/404.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/contact.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/gracias.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+/proyecto-skinbro.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
