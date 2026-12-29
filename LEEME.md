@@ -102,3 +102,24 @@ El detalle de por qué está en el vault, en *Cómo preparar las imágenes para 
 - [ ] Los tres textos de Writing
 - [x] El favicon y el ícono de la pantalla de inicio
 - [ ] **`imagenes/og.jpg`**, la imagen que sale al pegar tu enlace en LinkedIn o WhatsApp. 1200×630
+
+
+## Dónde vive el sitio (28/12/2026)
+
+Está en dos sitios a la vez, a propósito, mientras dura la mudanza:
+
+- **Netlify**, `carlotacorzo.netlify.app`. El de siempre. Sigue
+  encendido y es el que publica de verdad por ahora.
+- **Cloudflare**, `portafolio.carlota-belen-30.workers.dev`. El
+  nuevo. Mismo repositorio, así que se actualiza solo con cada
+  subida a GitHub.
+
+Netlify no se apaga hasta que el panel de Cloudflare deje entrar
+y guardar. Hasta entonces hay dos paneles y manda el de Netlify.
+
+### Por qué hay un worker.js
+
+Los dos porteros del panel (`functions/api/`) estaban escritos
+para Cloudflare Pages, que ya no se puede crear. En Workers hace
+falta un archivo de entrada que diga qué dirección va a dónde:
+eso es `worker.js`. La lógica de los porteros no cambió.
