@@ -39,3 +39,24 @@ gracias.html
 # armaran solos desde datos/proyectos.json. Hoy esa misma ficha
 # sale en /proyecto?proyecto=...
 proyecto-skinbro.html
+
+# ---------- LOS ORIGINALES DE LAS IMÁGENES ----------
+# Apartados el 29/12/2026. NO están borrados: siguen aquí y en
+# el historial de git, en imagenes/originales/. Lo único que se
+# quitó es que se publiquen.
+#
+# Son los archivos de los que salieron los .webp del sitio:
+# ilustraciones de 3500 y 4500 píxeles que se ven a 900, más el
+# GIF de Bad Bunny. Juntos pesaban 115 MB y se subían enteros a
+# internet aunque nadie los pidiera nunca.
+#
+# Si alguna vez hay que rehacer una imagen, el original está
+# aquí al lado. Para publicar alguno otra vez, basta con
+# sacarlo de esta carpeta.
+imagenes/originales/
+
+# El proyectos.json de la raíz. El que manda es el de datos/,
+# y este se quedó de una versión vieja: nadie lo lee, pero
+# estaba publicado y es justo el tipo de archivo que te hace
+# editar el equivocado.
+proyectos.json

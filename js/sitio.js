@@ -206,12 +206,26 @@ function tarjetaProyecto(p) {
     .map(e => limpio(NOMBRES_ETIQUETAS[e] || e))
     .join(', ');
 
-  // Si tiene portada se pone; si no, queda el bloque gris.
-  // loading="lazy" es lo que hace que el navegador no baje
-  // las imágenes de abajo hasta que te acerques a ellas.
-  const imagen = p.portada
-    ? `<img src="${limpio(p.portada)}" alt="${limpio(p.titulo)}" loading="lazy" decoding="async">`
-    : '';
+  /* Si tiene portada se pone; si no, queda el bloque gris.
+     loading="lazy" es lo que hace que el navegador no baje las
+     imágenes de abajo hasta que te acerques a ellas.
+
+     ⚠️ UNA PORTADA PUEDE SER UN VÍDEO, no solo una imagen.
+     Antes aquí solo había <img>, así que el día que una portada
+     fuera un .mp4 la ficha salía en blanco y costaría entender
+     por qué. Apareció el 29/12 al convertir el GIF de Bad
+     Bunny: pesaba 18,3 MB y era la portada de la grilla, o sea
+     que Work entero cargaba 18 MB antes de enseñar nada.
+
+     El vídeo va mudo y en bucle, igual que en la galería: aquí
+     es una miniatura, no algo que alguien se ponga a ver. */
+  const portadaEsVideo = /\.(mp4|webm|mov|m4v)$/i.test(p.portada || '');
+  const imagen = !p.portada
+    ? ''
+    : portadaEsVideo
+      ? `<video src="${limpio(p.portada)}" autoplay loop muted playsinline
+                preload="metadata" aria-label="${limpio(p.titulo)}"></video>`
+      : `<img src="${limpio(p.portada)}" alt="${limpio(p.titulo)}" loading="lazy" decoding="async">`;
 
   // El año solo se muestra si hay fecha escrita
   const anio = p.fecha ? ` • ${limpio(p.fecha)}` : '';

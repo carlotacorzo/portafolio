@@ -674,10 +674,17 @@ a {
 
 .pieza:hover .pieza-imagen { opacity: 0.82; }
 
-.pieza-imagen img {
+/* ⚠️ `video` va junto a `img`, no aparte. Una portada puede
+   ser un vídeo desde el 29/12, y un <video> sin estas tres
+   líneas sale a su tamaño real: el de Bad Bunny mide 1068 y
+   reventaba la grilla entera, empujando las demás fichas fuera
+   de la pantalla. Visto en el navegador, no deducido. */
+.pieza-imagen img,
+.pieza-imagen video {
   width: 100%;
   height: 100%;
   object-fit: cover;       /* llena sin deformarse */
+  display: block;
 }
 
 .pieza-titulo {
@@ -2271,11 +2278,13 @@ body.visor-abierto { overflow: hidden; }
 /* La imagen de adentro se agranda un poquito. Como el marco
    tiene overflow hidden, el efecto es que la foto "respira"
    dentro de su recuadro sin salirse. */
-.pieza-imagen img {
+.pieza-imagen img,
+.pieza-imagen video {
   transition: transform 0.45s var(--curva);
 }
 
-.pieza:hover .pieza-imagen img {
+.pieza:hover .pieza-imagen img,
+.pieza:hover .pieza-imagen video {
   transform: scale(1.04);
 }
 
