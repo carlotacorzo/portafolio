@@ -1,0 +1,10 @@
+# Mi herramienta para calibrar el tamaño de la portada. Vive en
+# tu computadora pero NO se publica: es una página con
+# deslizadores que no pinta nada en un portafolio, y al estar en
+# la raíz del sitio cualquiera podría abrirla.
+prueba-escala.html
+
+# Basura que Windows y los visores de imágenes dejan por ahí
+Thumbs.db
+desktop.ini
+.DS_Store

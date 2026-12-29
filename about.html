@@ -26,15 +26,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="fuentes/chaloops.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/mansalva.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/transiciones.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
 <div class="pagina">
+
+  <!-- El panel blanco. Es la misma caja de la portada: fondo
+       blanco, esquinas de abajo redondeadas y sombra, flotando
+       sobre el crema. El pie va FUERA, sobre el crema. -->
+  <div class="panel">
 
   <!-- ==========================================================
        NAVEGACIÓN
@@ -44,8 +51,6 @@
     <ul class="nav-links">
       <li><a href="work.html">Work</a></li>
       <li><a href="illustration.html">Illustration</a></li>
-      <li><a href="about.html" class="activo">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
       <li><a href="writing.html">Writing</a></li>
     </ul>
   </nav>
@@ -61,17 +66,48 @@
 
       <div class="about-texto">
 
-        <h1 class="about-saludo">Hi, I&rsquo;m Carlota Corzo!</h1>
+        <!-- El salto de línea va después de "I'm" y es a
+             propósito: lo pidió el 28/12. Antes la frase se
+             partía donde cayera, y caía después de "Carlota",
+             dejando "Corzo!" solo en el segundo renglón. -->
+        <h1 class="about-saludo">Hi, I&rsquo;m<br>Carlota Corzo!</h1>
+
+        <!-- La palabra cambia sola cada 1.8 segundos: designer,
+             illustrator, storyteller. Decidido el 28/12.
+
+             El <span> vacío lo llena el JavaScript. Va vacío y
+             no con "designer" escrito porque si el JavaScript
+             falla queda "I'm a" colgando sin nada, y eso se ve
+             peor que la línea entera ausente. Por eso toda la
+             línea está oculta hasta que el JavaScript la
+             enciende: el CSS la muestra solo cuando el span
+             tiene texto.
+
+             Las tres palabras NO son links. Lo dijiste el
+             28/12: "no linkees nada ahí y listo". -->
+        <p class="soy">I&rsquo;m a <span id="soy-un"></span></p>
         <!-- Es un <h1> y no un <p> por dos razones: es el
              encabezado principal de la página, y además así no
              le aplica la regla ".about-texto p", que es más
              específica que ".about-saludo" y lo achicaba. -->
 
+        <!-- Esta frase arrancaba con "I'm a graphic designer
+             specializing in UX/UI, based in Lima, Peru. I work
+             across different design disciplines." Se quitó el
+             28/12, siguiendo tu Figma.
+
+             Las dos primeras partes ya las dice la línea de
+             arriba: la palabra que cambia sola va rotando por
+             tus disciplinas, así que decirlo otra vez en prosa
+             es repetirte a ti misma dos renglones después.
+
+             Lo de Lima también se fue. Era el único dato que no
+             se repetía, pero sigue en la meta description para
+             las búsquedas, y la página no queda clavada a una
+             ciudad de la que quieres salir. -->
         <p>
-          I&rsquo;m a graphic designer specializing in UX/UI, based in
-          Lima, Peru. I work across different design disciplines. What I
-          enjoy is observing details and designing solutions that make an
-          impact on people&rsquo;s lives.
+          What I enjoy is observing details and designing solutions that
+          make an impact on people&rsquo;s lives.
         </p>
 
         <p>
@@ -206,15 +242,35 @@
   <!-- ==========================================================
        PIE DE PÁGINA
        ========================================================== -->
+  <!-- ==========================================================
+       EL PIE
+
+       Es la barra rosa de tu Figma (frame 42). Va al final del
+       contenido, no fija abajo: en la portada se ve casi al
+       instante porque la pagina es corta, y en Work, que tiene
+       scroll largo, aparece cuando terminas de bajar.
+
+       Arriba estan las tres cosas que produces. Aqui abajo esta
+       quien eres y como te escriben. Es la misma division que
+       decidiste el 28/12.
+       ========================================================== -->
+  </div><!-- /.panel -->
+
   <footer class="pie">
-    <a href="contact.html">Contact</a>
-    <ul class="pie-redes">
-      <li><a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a></li>
-      <li><a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a></li>
-    </ul>
+    <button type="button" class="pie-copiar" id="pie-copiar" data-correo="carlota.belen.30@gmail.com">Copy email</button>
+    <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
+    <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
+    <a href="about.html" class="activo">About me</a>
+    <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
   </footer>
 
 </div>
+
+
+<!-- El motor del sitio. En esta pagina hace poco: el boton de
+     copiar el correo del pie, y en About ademas la palabra que
+     cambia en la linea "I am a". -->
+<script src="js/sitio.js"></script>
 
 </body>
 </html>

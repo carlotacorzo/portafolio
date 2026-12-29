@@ -18,6 +18,22 @@ backend:
   repo: carlotacorzo/portafolio
   branch: main
 
+  # ---------- CUANDO SE MUDE A CLOUDFLARE ----------
+  #
+  # Hoy no hay base_url, y eso quiere decir que el panel usa el
+  # portero de Netlify (api.netlify.com) sin que se lo pidamos.
+  # Es lo que te deja entrar hoy. Si el sitio sale de Netlify,
+  # ese portero deja de responder y el panel no te deja pasar.
+  #
+  # El portero nuevo ya esta escrito, en functions/api/. Para
+  # encenderlo se quitan los dos # de abajo y se pone la
+  # direccion nueva. NO antes de que el sitio este en
+  # Cloudflare: si se activa estando todavia en Netlify, deja
+  # de funcionar el que si anda.
+  #
+  # base_url: https://TU-DIRECCION-NUEVA
+  # auth_endpoint: /api/auth
+
 
 # Dónde se suben las imágenes que arrastres al panel
 media_folder: "imagenes"

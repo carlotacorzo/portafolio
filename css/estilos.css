@@ -2,19 +2,22 @@
    PORTAFOLIO DE CARLOTA CORZO
    Todas las medidas vienen de tu Figma (frame de 1875px).
 
+   Esta hoja es la del RESTO del sitio. La portada tiene la
+   suya, css/portada.css, porque escala de otra manera.
+
    Índice:
      1. La escala        cómo el diseño se adapta a cada pantalla
      2. Variables        colores y medidas
      3. Reseteo
      4. Base
      5. Navegación
-     6. Hero
-     7. Marquee          el carrusel infinito
-     8. Capabilities
-     9. Botón
-    10. Pie de página
-    11. Tablet y celular
-    12. Menos movimiento
+     6. Botón
+     7. Pie de página
+     8. Tablet y celular
+     9. Menos movimiento
+
+   Después van, en orden: Work, About, Writing, la página de un
+   proyecto, Illustration, el 404 y los detalles de interacción.
    ============================================================ */
 
 
@@ -79,37 +82,47 @@ html {
 
 
 /* ------------------------------------------------------------
-   1b. LA TIPOGRAFÍA DE TU NOMBRE
+   1b. LA TIPOGRAFIA DE TU NOMBRE
 
-   Chaloops no está en Google Fonts, así que vive dentro del
-   sitio, en la carpeta `fuentes`. Eso es mejor que traerla de
-   fuera: carga más rápido y no depende de nadie.
+   No esta aqui: vive en css/fuentes.css, que todas las paginas
+   cargan antes que esta hoja.
 
-   Van dos formatos. El navegador usa el primero que entiende:
-   woff2 es el moderno y el más liviano (46 KB), woff es el
-   de respaldo para navegadores viejos.
-
-   font-display: swap quiere decir "mientras la fuente baja,
-   muestra el texto con otra". Sin eso, tu nombre quedaría
-   invisible medio segundo cada vez que alguien entra.
+   Esta en su propio archivo porque la portada tiene su CSS
+   aparte (css/portada.css) y necesita la misma letra. Escrita
+   dos veces, un dia cambia una y se olvida la otra.
    ------------------------------------------------------------ */
-@font-face {
-  font-family: 'Chaloops';
-  src: url('../fuentes/chaloops.woff2') format('woff2'),
-       url('../fuentes/chaloops.woff')  format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 
 /* ------------------------------------------------------------
    2. VARIABLES
    ------------------------------------------------------------ */
 :root {
-  --tinta:  #000000;   /* Figma: negro puro en los textos */
+  /* El negro puro ya no se usa en ningún texto desde el 28/12.
+     Se queda definido porque es un color de tu paleta y porque
+     si alguna vez hace falta un negro de verdad, que salga de
+     aquí y no escrito a mano en medio del archivo. */
+  --tinta:  #000000;
   --papel:  #FFFFFF;
-  --gris:   #828282;   /* Figma: los textos del pie */
+  /* Era #828282. Se oscureció 12 puntos el 28/12 y la diferencia
+     no se ve a simple vista, pero #828282 daba 3,84 de contraste
+     sobre blanco y la norma pide 4,5 para texto de tamaño normal.
+     Con #767676 da 4,54 y pasa. Afecta a las etiquetas de las
+     tarjetas y a "Clear filters", que son las dos cosas más
+     chiquitas del sitio y las que más falta les hacía. */
+  --gris:   #767676;
+
+  /* Los dos que trajo el diseño nuevo del 28/12, y que son los
+     que hacen que el sitio se vea como la portada:
+
+     --fondo es el crema sobre el que flota el panel blanco. Sin
+     él no se ve que hay un panel: blanco sobre blanco no es
+     nada.
+
+     --texto reemplaza al negro puro en los titulares. Tu Figma
+     nuevo no tiene negro en ningún texto, y eso cambia el tono
+     de toda la página: el negro grita, este gris habla. */
+  --fondo:  #FDFCF8;
+  --texto:  #6A6A6A;
   --hueco:  #D9D9D9;   /* Figma: los espacios sin imagen */
   --rosa:   #EE588F;   /* Figma: el acento */
 
@@ -140,7 +153,13 @@ html {
      suelto: si se escribe dos veces, se desincronizan. */
   --bajo-la-barra: 6.25rem;   /* 80px, el mismo respiro que la portada, para que
                                  todas las páginas arranquen a la misma distancia */
-  --sobre-el-pie: 12rem;    /* el aire antes del pie, como estaba */
+  /* El aire entre el borde de abajo del panel y el pie.
+
+     Bajó de 192px a 64px el 28/12. Con el panel, esos 192px ya
+     no separaban dos bloques de la misma hoja: separaban la
+     hoja del pie que va debajo, y dejaban una franja de crema
+     tan ancha que parecía que faltaba algo ahí. */
+  --sobre-el-pie: 4rem;     /* 64px */
 
   /* El respiro de arriba y abajo de la portada. Tu pelo y tus
      hombros se salen del círculo, así que sin esto el pelo se
@@ -151,7 +170,10 @@ html {
      .nav porque la portada necesita restárselo para ocupar
      exactamente la primera pantalla. */
   --nav-alto: 6.6875rem;   /* 107px a tamaño Figma */
-  --sombra: 0 0.0625rem 1.25rem rgba(0, 0, 0, 0.05);  /* la de nav y pie */
+  /* La sombra del panel. Antes era una sombra chiquita para la
+     barra y el pie, que ya no la llevan: ahora la sombra es una
+     sola, la del panel que sostiene toda la página. */
+  --sombra: 0 1.5625rem 2.93125rem rgba(0, 0, 0, 0.1);   /* 0 25px 46.9px */
 }
 
 
@@ -174,8 +196,8 @@ body {
   font-family: 'Inter', -apple-system, system-ui, sans-serif;
   font-size: 1.5rem;       /* 24px, que es tu tamaño de texto base */
   line-height: 1.2083;     /* 29/24, el interlineado de tu Figma */
-  color: var(--tinta);
-  background: var(--papel);
+  color: var(--texto);
+  background: var(--fondo);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -195,6 +217,35 @@ a {
   gap: 0;   /* cada hueco va por su cuenta: .cuerpo pone el de arriba y .pie el de abajo */
   width: 100%;
   min-height: 100vh;       /* al menos tan alta como la ventana */
+}
+
+/* ------------------------------------------------------------
+   EL PANEL BLANCO
+
+   Es la misma caja de la portada, y por eso está aquí: lo que
+   hace que las cinco páginas se sientan un solo sitio no es el
+   menú ni los colores, es que todas son la misma hoja de papel
+   flotando sobre el mismo crema.
+
+   Arranca pegado al borde de arriba y solo redondea abajo. No
+   es un descuido: así es en tu Figma, y tiene sentido, porque
+   una hoja que empieza con un margen arriba se lee como una
+   tarjeta suelta, y esto es la página.
+
+   El pie va FUERA del panel, sobre el crema. Por eso en el HTML
+   el <footer> está afuera del div.
+   ------------------------------------------------------------ */
+.panel {
+  background: var(--papel);
+  /* El contenido no puede tocar la curva de abajo: una esquina
+     redondeada se come el texto que le pasa cerca, y el último
+     renglón de la última tarjeta quedaba mordido por el borde. */
+  padding-bottom: 4rem;    /* 64px */
+  border-radius: 0 0 1.875rem 1.875rem;   /* 30px, el de la portada */
+  box-shadow: var(--sombra);
+  flex: 1;                 /* empuja el pie hacia abajo en páginas cortas */
+  display: flex;
+  flex-direction: column;
 }
 
 /* El cuerpo crece para ocupar lo que sobre, y así el pie queda
@@ -222,25 +273,35 @@ a {
    5. NAVEGACIÓN
    Figma, Frame 2: 1875×107, padding 24px 80px, sombra suave.
    ------------------------------------------------------------ */
+/* La barra vive DENTRO del panel, arriba del todo.
+
+   Antes era una barra pegajosa, con su propia sombra, que se
+   quedaba fija al bajar. Eso tenía sentido cuando la página era
+   blanca de borde a borde. Con el panel ya no: una barra que
+   flota por encima de una hoja de papel rompe justo la idea de
+   que es una hoja.
+
+   Sin sombra tampoco, porque la sombra ahora es del panel. Dos
+   sombras a 20px de distancia se ven como un error de imprenta. */
 .nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: var(--nav-alto);
   padding: 1.5rem var(--margen);   /* 24px 80px */
-  background: var(--papel);
-  box-shadow: var(--sombra);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  flex-shrink: 0;
 }
 
 /* El logo. Siempre lleva al home, en todas las páginas. */
+/* El logo va en rosa, como en tu Figma nuevo. Antes era negro.
+   Es tu nombre: es lo único de la barra que no es un destino,
+   y el color lo separa de los tres que sí lo son. */
 .nav-logo {
-  font-family: 'Chaloops', cursive;
+  font-family: 'Mansalva', cursive;
   font-weight: 400;
   font-size: 2rem;         /* 32px */
-  line-height: 2.1875rem;  /* 35px */
+  line-height: 1.1;
+  color: var(--rosa);
 }
 
 .nav-links {
@@ -264,256 +325,18 @@ a {
 
 /* ------------------------------------------------------------
    EL CUERPO
-   Figma, Frame 19: las tres secciones con 160px entre ellas.
+   Figma: las secciones apiladas, con 80px entre ellas.
    ------------------------------------------------------------ */
 .cuerpo {
   display: flex;
   flex-direction: column;
-  gap: 10rem;              /* 160px */
-}
-
-
-/* ------------------------------------------------------------
-   6. HERO
-   Figma, Frame 16: alto 444, padding lateral 80, gap 323,
-   contenido centrado.
-   ------------------------------------------------------------ */
-/* El texto a la izquierda y el círculo a la derecha, separados
-   por todo el ancho disponible. En tu Figma iban centrados con
-   323px entre medio, pero eso era a 1875 justos; en una pantalla
-   más ancha quedarían los dos apiñados en el medio. */
-.hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: clamp(2rem, 13.76vw, 20.1875rem);   /* 323px de tu Figma; se encoge solo si la pantalla es más angosta que los 1875 en que lo dibujaste */
-  /* ---- EL ALTO LO PONE EL CONTENIDO, COMO EN TU FIGMA ----
-
-     El 22/12 esto llevaba la fórmula de Apple, que estiraba la
-     portada a toda la pantalla. El problema es que tu contenido
-     mide 470 y la pantalla 914: sobraban 444px que, al estar
-     centrado, se repartían 222 arriba y 222 abajo. Ese era el
-     aire que no te gustaba, y no se iba tocando el hueco de la
-     barra, porque el hueco no lo producía.
-
-     Tu Figma nunca tuvo la portada a pantalla completa: el
-     Frame 16 mide 444 de alto, lo justo para el círculo.
-     Esto vuelve a eso.
-
-     El padding de arriba es para tu pelo, que se sale del
-     círculo y si no se mete debajo de la barra. El de abajo
-     es el mismo, para tus hombros. */
-  padding: var(--hero-respiro) var(--margen);
-}
-
-/* La columna izquierda: la frase y, debajo, el botón */
-.hero-izq {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;   /* el botón no se estira */
-  gap: 3rem;
-  min-width: 0;   /* deja que la frase se angoste en pantallas menores a 1875, para que el círculo no se salga */
-}
-
-.hero-texto {
-  width: 46.8125rem;       /* 749px, es lo que decide dónde corta */
-  font-size: 2.25rem;      /* 36px */
-  line-height: 2.75rem;    /* 44px */
-}
-
-/* La negrita y el rosa van por dentro del párrafo */
-.hero-texto strong { font-weight: 600; }
-.acento { color: var(--rosa); }
-
-/* Tu foto de portada.
-
-   El círculo ya viene dibujado dentro de la imagen, con tu
-   pelo y tus hombros saliéndose de él. Por eso aquí NO hay
-   border-radius ni overflow: hidden. Si se los pusiéramos,
-   el navegador recortaría por su círculo y te cortaría los
-   hombros. La imagen se pone entera y ya está.
-
-   EL AJUSTE QUE IMPORTA: la caja mide 444px, que es el
-   diámetro del círculo de tu Figma, y la imagen se ajusta
-   por el ANCHO. Así el círculo rosa mide exactamente los
-   444px del prototipo. Ajustándola por el alto quedaba un
-   8% más chica, porque tu pelo y tus hombros ocupan alto
-   por fuera del círculo. */
-.hero-circulo {
-  width: 36.71875rem;      /* 470px reales, el que elegiste el 22/12 */
-  height: 36.71875rem;
-  flex-shrink: 0;
-
-  /* El idle: flota despacio, para siempre. Los dos tiempos
-     son distintos a propósito (7s y 9s): como no coinciden,
-     el movimiento nunca se repite igual y no se nota el
-     bucle. Es el truco de toda animación de respiración. */
-  animation: flotar 4.5s ease-in-out infinite,
-             respirar 6s ease-in-out infinite;
-  will-change: translate, scale;
-}
-
-/* Sube y baja. 10px sobre 444 de alto es poquísimo: se tiene
-   que sentir, no se tiene que ver.
-
-   Va con translate y no con transform a propósito: transform
-   ya lo usa el efecto de aparecer al cargar, y si los dos
-   escribieran en la misma propiedad, uno pisaría al otro. */
-@keyframes flotar {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -1.5rem; }   /* 24px, exagerado el 22/12 a pedido suyo: con 10px no se notaba */
-}
-
-/* Y a la vez crece y se achica un 1.5%. Las dos juntas dan la
-   sensación de que está vivo en vez de deslizándose. */
-@keyframes respirar {
-  0%, 100% { scale: 1; }
-  50%      { scale: 1.035; }   /* 3.5%, antes 1.5% */
-}
-
-/* La imagen sale de la caja por arriba y por abajo, y eso
-   está bien: es tu pelo y tus hombros.
-
-   El translate la sube un pelo para que lo que quede
-   centrado sea el CÍRCULO y no la imagen entera. Va en
-   porcentaje para que la cuenta siga saliendo en celular,
-   donde el círculo mide 200 en vez de 444. */
-.hero-circulo img {
-  width: 100%;
-  height: auto;
-  display: block;
-  translate: 0 -7.77%;
-}
-
-
-/* ------------------------------------------------------------
-   7. EL MARQUEE
-   Figma, Frame 17: piezas de 319×319, separadas 39px, sin
-   padding lateral (tocan los bordes de la pantalla).
-
-   Cómo funciona el bucle:
-   1. La fila está escrita DOS VECES, idéntica
-   2. La animación mueve la pista la mitad de su ancho total
-   3. Al llegar vuelve al inicio de golpe, y como la segunda
-      copia es igual a la primera, el salto cae donde la imagen
-      es la misma y el ojo no lo nota
-
-   Por eso la separación va con margin-right y no con gap: con
-   gap, la última pieza no lleva separación y la cuenta del 50%
-   se desajusta un poco, lo justo para que el salto se vea.
-   ------------------------------------------------------------ */
-.marquee {
-  height: 19.9375rem;      /* 319px */
-  overflow: hidden;
-}
-
-.marquee-pista {
-  display: flex;
-  width: max-content;
-  animation: desliza 60s linear infinite;
-}
-
-/* Sube el 60s para que vaya más lento, bájalo para más rápido */
-
-@keyframes desliza {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* Se pausa al pasar el mouse, para poder mirar una pieza */
-.marquee:hover .marquee-pista { animation-play-state: paused; }
-
-/* Cada pieza es un enlace: al hacer clic lleva a su proyecto.
-   Antes eran bloques muertos y nada avisaba que se podía. */
-.marquee-item {
-  display: block;
-  width: 19.9375rem;       /* 319px */
-  height: 19.9375rem;
-  margin-right: 2.4375rem; /* 39px */
-  flex-shrink: 0;
-  background: var(--hueco);
-  overflow: hidden;
-  transition: opacity 0.38s var(--curva);
-}
-
-.marquee-item:hover { opacity: 0.8; }
-
-.marquee-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-
-/* ------------------------------------------------------------
-   8. CAPABILITIES
-   Figma, Frame 18: alto 258, padding lateral 80, el bloque
-   pegado a la derecha. Frame 6: ancho 690, gap 24 entre partes.
-   ------------------------------------------------------------ */
-/* Centrado, siguiendo tu prototipo del 22/12. Antes iba
-   pegado a la derecha. */
-.capacidades {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* Era height fija. Pasó a min-height el 22/12, cuando entró
-     la frase del hilo: con alto fijo, el párrafo nuevo se
-     salía del bloque y se montaba sobre el botón. */
-  min-height: 16.125rem;       /* 258px */
-  padding: 2rem var(--margen);
-}
-
-.capacidades-bloque {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.5rem;                 /* 24px */
-  /* 768px. Era 552 (43.125rem) y la lista de disciplinas se
-     partía en dos líneas, que no es lo que dice el prototipo.
-     Este ancho es el que necesita para entrar de una. */
-  width: 60rem;
-}
-
-/* El rótulo.
-
-   Es lo mismo que los subtítulos de sección del About
-   (.titulo-seccion): el rotulito que nombra el bloque. Por eso
-   comparte el tratamiento de tu CV, mayúscula y separado, y el
-   gris. Está declarado junto con el otro, en el bloque A2 de
-   este archivo, para que no se desincronicen.
-
-   Aquí solo queda su tamaño, que es lo único propio. */
-.rotulo {
-  font-weight: 500;
-  font-size: 1.5rem;           /* 24px */
-  line-height: 1.8125rem;      /* 29px */
-}
-
-/* :not(.rotulo) excluye al rótulo de esta regla. Sin eso,
-   ".capacidades p" le ganaba a ".rotulo" por ser más
-   específica y los dos salían del mismo tamaño. */
-.capacidades p:not(.rotulo) {
-  font-size: 2rem;             /* 32px */
-  line-height: 2.4375rem;      /* 39px */
-}
-
-/* La separación entre las frases, dentro del mismo bloque */
-.capacidades .frase-1 { margin-bottom: 1rem; }  /* 16px */
-
-/* LA FRASE DEL HILO
-
-   Es la que explica que las cinco disciplinas son el mismo
-   trabajo. Va más chica y en gris a propósito: si saliera del
-   mismo tamaño que la lista, serían dos titulares peleándose.
-   Aquí es la que da sentido a la de arriba, así que tiene que
-   leerse: 24 y no 20, y un gris más oscuro que el del pie. */
-.capacidades p.frase-hilo {
-  font-size: 1.5rem;           /* 24px */
-  line-height: 2rem;           /* 32px */
-  color: #5A5A5A;              /* más oscuro que --gris: es para leer, no para el pie */
-  margin: 0 auto 1rem;         /* el auto la centra dentro del bloque */
-  max-width: 54rem;            /* 691px: dos líneas, acompañando el ancho de arriba */
+  /* Bajó de 160px a 80px el 28/12. En tu Figma nuevo la grilla
+     empieza casi pegada a su cabecera: los 160px venían del
+     diseño viejo, donde cada sección era un mundo aparte. Aquí
+     la cabecera y la grilla son la misma cosa, el rótulo le
+     está presentando lo que viene debajo, y 160px de aire entre
+     las dos las separa como si no se conocieran. */
+  gap: 5rem;               /* 80px */
 }
 
 
@@ -557,40 +380,88 @@ a {
 
 /* ------------------------------------------------------------
    10. PIE DE PÁGINA
-   Figma, Frame 3: idéntico a la nav, con los textos en gris.
+
+   Es la barra rosa del Figma del 28/12 (frame 42): Copy email,
+   Linkedin, About me, Resume.
+
+   No va fija abajo, va al final del contenido. En la portada se
+   ve casi al instante porque la página es corta; en Work, que
+   tiene scroll largo, aparece cuando terminas de bajar. Fija
+   taparía una franja del trabajo todo el tiempo.
+
+   Los cuatro van repartidos a lo ancho con space-between, así
+   el hueco entre ellos se acomoda solo a cualquier pantalla en
+   vez de quedarse clavado en los 427px del Figma.
    ------------------------------------------------------------ */
 .pie {
   margin-top: var(--sobre-el-pie);   /* el aire antes del pie, aparte del de arriba */
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2rem;
   height: 6.6875rem;           /* 107px */
   padding: 1.5rem var(--margen);
-  background: var(--papel);
-  color: var(--gris);
-
-  /* La sombra va hacia ARRIBA, al revés que la de la nav.
-     Una sombra siempre se proyecta hacia el contenido que está
-     al otro lado: la nav la tira hacia abajo, el pie hacia
-     arriba. Con la misma de la nav quedaba una franja gris
-     colgando debajo del pie. */
-  box-shadow: 0 -0.0625rem 1.25rem rgba(0, 0, 0, 0.05);
+  background: transparent;
 }
 
-.pie a {
-  font-size: 1.5rem;
-  line-height: 1.8125rem;
-  transition: color 0.3s var(--curva);
+.pie a,
+.pie button {
+  position: relative;          /* para el subrayado de abajo */
+  font-family: inherit;
+  font-size: 1.5rem;           /* 24px */
+  line-height: 1.8125rem;      /* 29px */
+  color: var(--rosa);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.3s var(--curva);
 }
 
-.pie a:hover { color: var(--rosa); }
+/* El subrayado que crece desde la izquierda, el mismo que la
+   barra de arriba y el mismo que el pie de la portada.
 
-.pie-redes {
-  display: flex;
-  align-items: center;
-  gap: 8rem;                   /* 128px */
-  list-style: none;
+   Antes aquí había text-decoration: underline, que aparece de
+   golpe y entero. Era lo único del sitio que se subrayaba a la
+   antigua, y se notaba justo al pasar de la portada (donde el
+   pie sí crecía) a cualquier otra página.
+
+   currentColor y no var(--rosa) a propósito: así la raya es
+   siempre del color del texto que subraya, pase lo que pase con
+   el color del enlace. */
+.pie a::after,
+.pie button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;                /* los mismos de la barra de arriba */
+  height: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 0.24s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
+
+.pie a:hover::after,
+.pie button:hover::after,
+.pie a:focus-visible::after,
+.pie button:focus-visible::after { scale: 1 1; }
+
+/* En About no hay link en el menú de arriba, así que el
+   indicador de "estás aquí" vive donde vive el link: subrayado
+   en la barra de abajo. Lo decidiste tú en el frame 14.
+
+   Va con la misma raya, ya crecida, y no con text-decoration:
+   si fueran dos subrayados distintos se vería al pasar el mouse
+   por encima del que ya está marcado. */
+.pie a.activo::after { scale: 1 1; }
+
+/* Mientras el correo se copia, el botón lo dice. Sin eso no hay
+   manera de saber si el clic hizo algo. */
+.pie button[data-copiado] { opacity: 0.6; }
 
 
 /* ============================================================
@@ -610,13 +481,54 @@ a {
   padding: 0 var(--margen);
 }
 
+/* El titular. Bajó de 40px a 26px el 28/12.
+
+   A 40px ocupaba dos líneas y pesaba más que la grilla, que es
+   lo que la gente viene a ver. En tu Figma entra en una sola
+   línea y se lee como una frase, no como un cartel. */
 .work-titular {
-  margin-top: 1.5rem;      /* 24px */
-  max-width: 37rem;        /* fuerza el corte en dos líneas */
-  font-size: 2.5rem;       /* 40px */
-  line-height: 1.22;
+  margin-top: 0.75rem;     /* 12px */
+  font-size: 1.625rem;     /* 26px */
+  line-height: 1.3;
   font-weight: 400;        /* el titular NO va en negrita */
+  color: var(--texto);
 }
+
+/* "This is a selection" + el link a Behance.
+
+   Va debajo del titular y no al lado del filtro, porque no es
+   un control: es la respuesta a la pregunta que deja abierta la
+   palabra "selected". Quien la lee ya se está preguntando dónde
+   está el resto. */
+.work-mas {
+  margin-top: 0.75rem;     /* 12px */
+  font-size: 1.125rem;     /* 18px */
+  line-height: 1.4;
+  color: var(--rosa);      /* entera en rosa, como tu Figma */
+}
+
+.work-mas a {
+  position: relative;
+  color: var(--rosa);
+  text-decoration: none;
+}
+/* El mismo subrayado que crece que tiene el resto del sitio.
+   Era el último text-decoration: underline que quedaba, y
+   aparecía de golpe y entero mientras todo lo demás crecía. */
+.work-mas a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 0.24s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.work-mas a:hover::after,
+.work-mas a:focus-visible::after { scale: 1 1; }
 
 
 /* ------------------------------------------------------------
@@ -671,7 +583,7 @@ a {
   margin-top: -4px;
   pointer-events: none;
   background: no-repeat center/contain
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'><path d='M1 1L7 7L13 1' stroke='%23333' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'><path d='M1 1L7 7L13 1' stroke='%236A6A6A' stroke-width='1.6' stroke-linecap='round'/></svg>");
 }
 
 .filtro-select {
@@ -679,10 +591,9 @@ a {
   -webkit-appearance: none;
   font-family: inherit;
   font-size: 1.5rem;       /* 24px */
-  color: var(--tinta);
+  color: var(--texto);     /* era negro puro; ahora el gris del sitio */
   background: transparent;
   border: none;
-  outline: none;
   padding: 0.6rem 3.5rem 0.6rem 1.75rem;  /* el hueco de la derecha es para la flecha */
   cursor: pointer;
   transition: color 0.3s var(--curva);
@@ -753,12 +664,27 @@ a {
   color: var(--gris);
 }
 
-/* El aviso que aparece si el filtro no encuentra nada */
+/* El aviso de cuando no hay nada que mostrar.
+
+   Lo usan las tres páginas, y cada una tiene un contenedor
+   distinto: Work es una grilla, Illustration es flex. Por eso
+   van las dos reglas de ancho completo, `grid-column` para una
+   y `flex-basis` para la otra. La que no corresponde, el
+   navegador la ignora. */
 .sin-resultados {
-  grid-column: 1 / -1;     /* ocupa las tres columnas */
+  grid-column: 1 / -1;     /* ancho completo en la grilla de Work */
+  flex-basis: 100%;        /* ancho completo en el flex de Illustration */
   padding: 4rem 0;
   font-size: 1.5rem;
+  line-height: 1.6;        /* son dos líneas, no una */
   color: var(--gris);
+}
+/* La segunda línea siempre ofrece a dónde ir. Ese link es la
+   salida: un aviso que solo dice "no hay nada" deja a alguien
+   mirando una pantalla vacía sin saber qué hacer. */
+.sin-resultados a {
+  color: var(--rosa);
+  text-decoration: underline;
 }
 
 
@@ -785,6 +711,19 @@ a {
 
    Las dos son las que ya resolvían ese problema en la portada.
    ------------------------------------------------------------ */
+/* La imagen va a la IZQUIERDA y el texto a la derecha.
+
+   Estaba al revés hasta el 28/12, heredado de la portada vieja
+   donde el texto iba primero. Tu Figma nuevo lo tiene espejado,
+   y tiene sentido: en la portada tu nombre entra por la
+   izquierda, así que si en About también entrara por la
+   izquierda las dos páginas se leerían igual. Con la foto
+   primero, About se siente otra página.
+
+   Se hace con `order` y no cambiando el HTML a propósito: en el
+   código la foto sigue después del texto, que es el orden en
+   que lo lee un lector de pantalla y el orden en que se apilan
+   en el celular. Primero quién eres, después tu cara. */
 .about-intro {
   display: flex;
   justify-content: space-between;
@@ -792,23 +731,18 @@ a {
   gap: clamp(2rem, 13.76vw, 20.1875rem);   /* el mismo del hero */
   padding: 0 var(--margen);
 }
+.about-intro .about-foto { order: -1 }
 
 .about-texto {
   max-width: 46.8125rem;   /* 749px, el mismo ancho del hero */
   min-width: 0;            /* deja que se angoste y la foto no se salga */
 }
 
-/* El saludo va entero en Chaloops y en rosa, de un solo tamaño.
+/* El saludo va entero en Mansalva y en rosa, de un solo tamaño.
    Es una frase cerrada, no el arranque de la que sigue, y por
    eso lleva el espacio de un párrafo completo debajo. */
-/* ⚠️ Esta regla la comparte con el "Let's talk." de Contact.
-   Son los dos saludos grandes del sitio y tienen que verse
-   igual, así que se declaran juntos a propósito: por separado
-   se desincronizaron una vez y cada uno acabó con un tamaño
-   distinto en pantalla angosta. */
-.about-saludo,
-.contacto-titular {
-  font-family: 'Chaloops', cursive;
+.about-saludo {
+  font-family: 'Mansalva', cursive;
   font-size: 3.90625rem;   /* 50px, lo elegiste a ojo */
   font-weight: 400;
   line-height: 1.15;
@@ -823,6 +757,38 @@ a {
 }
 
 .about-texto p:last-child { margin-bottom: 0; }
+
+
+/* ----- La línea "I'm a (palabra)" -----
+
+   El saludo lleva margen abajo; esta línea va pegada a él, como
+   su continuación, y es el párrafo de abajo el que abre el aire.
+
+   El ancho reservado es lo importante. "illustrator" es la
+   palabra más larga de las tres, así que el hueco mide eso
+   siempre y la línea no se encoge y se estira a cada cambio.
+   Sin ese ancho fijo, la frase late y marea.
+
+   Empieza oculta: el <span> está vacío en el HTML y solo se
+   llena si el JavaScript corre. Así, si falla, no queda un
+   "I'm a" colgando sin nada detrás. */
+.soy {
+  display: none;
+  font-size: 1.5rem;       /* 24px */
+  line-height: 1.5;
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+  color: var(--rosa);
+}
+
+.soy.encendida { display: block; }
+
+#soy-un {
+  display: inline-block;
+  min-width: 7.5em;        /* el ancho de "illustrator" */
+  font-weight: 600;
+  transition: opacity 0.22s ease;
+}
 
 /* El círculo de la foto.
 
@@ -916,10 +882,18 @@ a {
    con el tamaño de la letra, y se ve igual de separado en el
    celular, donde estos bajan a 16px. */
 .titulo-seccion,
+/* El rótulo chiquito que encabeza cada sección.
+
+   Cambió entero el 28/12. Antes era gris, en MAYÚSCULAS y con
+   las letras muy separadas, que es el rótulo de catálogo de
+   siempre. Tu Figma nuevo lo tiene en rosa y escrito normal,
+   "Selected work", y es mejor: en mayúsculas separadas compite
+   con el titular que va justo debajo, y en rosa normal lo
+   presenta sin levantar la voz. */
 .rotulo {
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--gris);
+  font-size: 1.25rem;      /* 20px */
+  line-height: 1.2;
+  color: var(--rosa);
 }
 
 /* Y lo propio del del About: va centrado, y lleva el padding
@@ -1050,136 +1024,6 @@ a {
 .tools li:nth-child(6) { transform: translate(1.5rem, 1.5rem); }
 
 .tools { list-style: none; padding-bottom: 2rem; }
-
-
-/* ============================================================
-   LA PÁGINA CONTACT
-   ============================================================ */
-
-
-/* ------------------------------------------------------------
-   C1. EL BLOQUE DE ARRIBA
-   Titular y bajada a la izquierda, formulario a la derecha.
-   ------------------------------------------------------------ */
-.contacto-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10rem;
-  padding: 0 var(--margen);
-}
-
-.contacto-texto { max-width: 37rem; }
-
-.contacto-texto p {
-  font-size: 1.5rem;       /* 24px */
-  line-height: 1.5;
-}
-
-
-/* ------------------------------------------------------------
-   C2. EL FORMULARIO
-   ------------------------------------------------------------ */
-.formulario {
-  width: 43.125rem;        /* 690px, el mismo ancho de Capabilities */
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.campo label {
-  font-size: 1rem;         /* 16px */
-  color: var(--gris);
-}
-
-/* Los campos de texto. font: inherit es importante: sin eso,
-   los navegadores les ponen su propia tipografía y quedan
-   distintos al resto del sitio. */
-.campo input,
-.campo textarea {
-  font: inherit;
-  font-size: 1.25rem;      /* 20px */
-  color: var(--tinta);
-  background: var(--papel);
-  border: 1px solid #CFCFCF;
-  border-radius: 0.75rem;
-  padding: 0.9rem 1.25rem;
-  transition: border-color 0.3s var(--curva);
-}
-
-.campo textarea {
-  resize: vertical;        /* se puede agrandar a lo alto, no a lo ancho */
-  min-height: 9rem;
-}
-
-/* :focus es cuando el campo está seleccionado. outline: none
-   apaga el recuadro feo del navegador, pero SOLO porque lo
-   reemplazamos por el borde rosa: nunca hay que quitarlo sin
-   poner otra señal, o quien navega con teclado se pierde. */
-.campo input:focus,
-.campo textarea:focus {
-  outline: none;
-  border-color: var(--rosa);
-}
-
-/* El botón de enviar. Es el mismo de la portada pero relleno,
-   porque aquí es la acción principal de la página. */
-.boton-lleno {
-  align-self: flex-start;
-  border: 1.5px solid var(--rosa);
-  background: var(--rosa);
-  color: var(--papel);
-}
-
-.boton-lleno:hover {
-  background: var(--papel);
-  color: var(--rosa);
-}
-
-
-/* ------------------------------------------------------------
-   C3. LA LISTA DE ENLACES
-   Filas anchas separadas por líneas finas. Es el mismo recurso
-   que usan las tarjetas de Work y los puestos de About.
-   ------------------------------------------------------------ */
-.enlaces {
-  list-style: none;
-  padding: 0 var(--margen);
-}
-
-.enlaces li { border-top: 1px solid #E0E0E0; }
-
-.enlaces li:last-child { border-bottom: 1px solid #E0E0E0; }
-
-.enlaces a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2rem;
-  padding: 1.75rem 0;
-  font-size: 2rem;         /* 32px */
-  transition: padding-left 0.34s var(--curva), color 0.34s var(--curva);
-}
-
-/* Al pasar el mouse, el renglón se corre hacia adentro */
-.enlaces a:hover {
-  padding-left: 1.5rem;
-  color: var(--rosa);
-}
-
-.enlaces .dato {
-  font-size: 1.5rem;       /* 24px */
-  color: var(--gris);
-}
-
-.enlaces a:hover .dato { color: var(--rosa); }
 
 
 /* ============================================================
@@ -1411,18 +1255,6 @@ a {
   display: block;
 }
 
-/* El hueco gris mientras no hay imagen. Lleva una proporción
-   para que se vea algo; al poner la foto de verdad, sobra. */
-.hueco-imagen {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--hueco);
-}
-
-.hueco-imagen.vertical { aspect-ratio: 3 / 4; }
-.hueco-imagen.cuadrado { aspect-ratio: 1 / 1; }
-.hueco-imagen.panorama { aspect-ratio: 16 / 9; }
-
 .galeria figcaption {
   margin-top: 0.75rem;
   font-size: 1rem;
@@ -1491,153 +1323,6 @@ a {
 
 
 
-/* ------------------------------------------------------------
-   EL BLOQUE DE ILUSTRACIÓN DE LA PORTADA
-
-   La segunda puerta del home. El texto a la izquierda y un
-   montoncito de dibujos a la derecha.
-
-   El montoncito lo arma js/sitio.js con las tres primeras
-   ilustraciones cargadas. Si no hay ninguna, el div queda
-   vacío y esta regla no dibuja nada: no hay cuadritos grises
-   esperando contenido, que es lo que delata un sitio a medio
-   hacer.
-   ------------------------------------------------------------ */
-.ilustra-invita {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(2rem, 8vw, 6rem);
-  padding: 4rem var(--margen) 6rem;
-}
-
-.ilustra-invita-texto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;                   /* 16px */
-  max-width: 36rem;            /* 576px */
-  min-width: 0;
-}
-
-.ilustra-invita-texto .frase-1 {
-  font-size: 2rem;             /* 32px */
-  line-height: 2.4375rem;      /* 39px */
-}
-
-.ilustra-invita-texto p:not(.rotulo):not(.frase-1) {
-  font-size: 1.25rem;          /* 20px */
-  line-height: 1.75rem;        /* 28px */
-  color: var(--gris);
-}
-
-/* El botón necesita un poco de aire extra: viene pegado al
-   párrafo gris y el gap de 16 le queda corto. */
-.ilustra-invita-texto .boton { margin-top: 1rem; }
-
-/* EL MONTONCITO
-
-   Tres dibujos apilados, ligeramente girados, como papeles
-   sobre una mesa. El de adelante va derecho; los de atrás,
-   torcidos para los dos lados.
-
-   Cada uno conserva SU proporción: ancho fijo y alto
-   automático. Así una vertical se ve vertical y una
-   panorámica se ve panorámica, sin recortar nada. Que el
-   montoncito quede disparejo es justamente lo que lo hace
-   parecer una pila de verdad. */
-/* Mientras no haya ninguna ilustración cargada, el div queda
-   vacío y :empty lo saca de la página. Sin esto reservaría sus
-   368px igual y el bloque tendría un hueco al lado del texto,
-   que es justo lo que delata un sitio a medio hacer. */
-.ilustra-invita-pila:empty { display: none; }
-
-.ilustra-invita-pila {
-  position: relative;
-  flex-shrink: 0;
-  width: 29rem;                /* 464px */
-  height: 23rem;               /* 368px */
-}
-
-.ilustra-invita-pila img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 12.5rem;              /* 200px */
-  height: auto;
-  max-height: 20rem;           /* 320px, para que una muy alta no se desborde */
-  object-fit: contain;
-  display: block;
-  background: var(--papel);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
-}
-
-/* El de más atrás, girado a la izquierda */
-.ilustra-invita-pila img:nth-child(1) {
-  transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
-}
-
-/* El del medio, girado a la derecha */
-.ilustra-invita-pila img:nth-child(2) {
-  transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
-}
-
-/* El de adelante, derecho y encima de los otros dos */
-.ilustra-invita-pila img:nth-child(3) {
-  transform: translate(-50%, -50%) rotate(-1deg);
-  z-index: 1;
-}
-
-/* AL PASAR EL MOUSE: la pila se abre
-
-   Los tres se separan y se enderezan, como cuando alguien
-   abre un abanico de fotos sobre la mesa para verlas todas.
-
-   Solo se mueven transform y opacity, que son las dos cosas
-   que el navegador puede animar sin volver a calcular la
-   página. Si aquí se animaran ancho o posición, el bloque
-   entero se recalcularía en cada cuadro y se notaría el
-   tirón, sobre todo en una laptop con la batería baja.
-
-   200ms y ease-out: arranca rápido y frena suave, que es como
-   se mueven las cosas con peso. Nada de rebote. */
-.ilustra-invita-pila img {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ilustra-invita-pila:hover img:nth-child(1) {
-  transform: translate(-50%, -50%) translateX(-8.25rem) rotate(-3deg);
-}
-
-.ilustra-invita-pila:hover img:nth-child(2) {
-  transform: translate(-50%, -50%) translateX(8.25rem) rotate(3deg);
-}
-
-.ilustra-invita-pila:hover img:nth-child(3) {
-  transform: translate(-50%, -50%) translateY(-0.75rem) rotate(0deg);
-}
-
-/* En una pantalla táctil no hay "pasar el mouse": el hover se
-   queda pegado después de tocar. Por eso la apertura solo
-   existe donde hay un puntero de verdad. */
-@media (hover: none) {
-  .ilustra-invita-pila:hover img:nth-child(1),
-  .ilustra-invita-pila:hover img:nth-child(2),
-  .ilustra-invita-pila:hover img:nth-child(3) {
-    transform: none;
-  }
-  .ilustra-invita-pila:hover img:nth-child(1) {
-    transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
-  }
-  .ilustra-invita-pila:hover img:nth-child(2) {
-    transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
-  }
-  .ilustra-invita-pila:hover img:nth-child(3) {
-    transform: translate(-50%, -50%) rotate(-1deg);
-  }
-}
-
-
 /* ============================================================
    LA PÁGINA ILLUSTRATION
 
@@ -1653,20 +1338,42 @@ a {
 
 
 /* ------------------------------------------------------------
-   I1. LA REJILLA
+   I1. LA REJILLA: FILAS JUSTIFICADAS
 
-   Celdas del mismo tamaño, y la ilustración centrada dentro sin
-   recortarse. El marco NO se dibuja: es blanco como la página,
-   así que el aire que le sobra a una vertical no se ve como un
-   hueco, se ve como aire.
+   Decidido el 28/12. No son celdas iguales ni masonry: en cada
+   fila todas las piezas tienen el MISMO ALTO y el ancho de cada
+   una lo manda su propia proporción. Una apaisada ocupa media
+   fila y manda; una vertical ocupa poco. Nada se recorta y el
+   borde de abajo queda parejo.
 
-   Es la diferencia entre poner la obra dentro de una caja y
-   dejarle sitio. Lo segundo es lo que hace una galería.
+   Es lo que tú ya habías dibujado en el frame 12: dos piezas
+   arriba, tres abajo, todas del mismo alto en su fila.
+
+   CÓMO FUNCIONA, y por qué no se hace solo con CSS:
+
+   La idea es la de siempre: cada pieza tiene una proporción
+   (ancho dividido entre alto) y en cada fila el alto se elige
+   para que las piezas de esa fila llenen el ancho exacto.
+
+   El truco conocido de flexbox (flex-grow y flex-basis con la
+   proporción) NO sirve aquí, y vale la pena saber por qué: una
+   fila donde cabe una sola pieza la estira hasta el ancho
+   completo. Una ilustración vertical quedaba de dos metros de
+   ancho con la imagen chiquita al medio. Lo probé y se ve mal.
+
+   Entonces las filas se calculan en JavaScript, que es lo que
+   hacen Flickr y Google Fotos. Son veinte líneas y el resultado
+   es exacto: el ancho de cada pieza y el alto de cada fila
+   quedan escritos en --w y --h.
+
+   Mientras el JavaScript no haya corrido, o si falla, las
+   piezas caen en una rejilla de tres columnas normal. Nunca se
+   ve rota.
    ------------------------------------------------------------ */
 .ilustraciones {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
   padding: 0 var(--margen);
 }
 
@@ -1684,25 +1391,34 @@ a {
   margin: 0;
   font: inherit;
   color: inherit;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   display: block;
-  width: 100%;
+
+  /* --w y --h los escribe el JavaScript cuando arma las filas.
+     Hasta que eso pase valen "auto" y la pieza se comporta como
+     una celda normal de tres por fila, que es el respaldo si el
+     JavaScript no llega a correr. */
+  --w: calc((100% - 6rem) / 3);
+  --h: 24rem;                /* 384px */
+  flex: 0 0 auto;
+  width: var(--w);
 }
 
 .ilustracion-marco {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 5;
+  display: block;
+  height: var(--h);
   overflow: hidden;
 }
 
+/* object-fit: cover y no contain. En filas justificadas la
+   celda ya tiene la proporción exacta del dibujo, así que cover
+   no recorta nada: solo cubre los medio píxel de redondeo que
+   dejaría contain como línea blanca al borde. */
 .ilustracion-marco img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1859,15 +1575,19 @@ body.visor-abierto { overflow: hidden; }
   .cuerpo { gap: 64px; }
 
   /* En celular la barra se parte en dos filas: tu nombre
-     arriba y los enlaces debajo, los dos centrados.
+     arriba y los enlaces debajo, los dos pegados a la
+     IZQUIERDA. Estaban centrados hasta el 28/12, y por eso al
+     venir de la portada (donde van a la izquierda) el nombre y
+     los enlaces saltaban de sitio.
 
-     Antes iban en una sola fila. Con Chaloops, que es más
-     ancha, tu nombre ya no entra al lado de los cuatro
-     enlaces: o se parte en dos líneas o los pisa. Apretarlo
-     hasta que quepa deja todo diminuto; apilarlo no. */
+     Antes iban en una sola fila. Con la letra manuscrita, que
+     es más ancha que la de antes, tu nombre ya no entra al
+     lado de los enlaces: o se parte en dos líneas o los pisa.
+     Apretarlo hasta que quepa deja todo diminuto; apilarlo no. */
   .nav {
     height: auto;
     flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
     padding: 14px var(--margen);
   }
@@ -1882,90 +1602,25 @@ body.visor-abierto { overflow: hidden; }
 
   .nav-links a { font-size: 15px; }
 
-  /* El hero se apila: primero el círculo, después el texto */
-  .hero {
-    flex-direction: column;
-    height: auto;
-    gap: 32px;
-    padding: 48px var(--margen) 0;   /* 48 y no 24: el pelo se sale del círculo por arriba */
-  }
-
-  .hero-circulo { order: -1; width: 200px; height: 200px; }
-
-  .hero-izq { gap: 24px; width: 100%; }
-
-  .hero-texto { width: 100%; font-size: 24px; line-height: 32px; }
-
-  .marquee { height: 180px; }
-
-  .marquee-item { width: 180px; height: 180px; margin-right: 16px; }
-
-  /* El bloque de diseño pasa a ocupar todo el ancho, y suelta
-     el alto mínimo que tiene en escritorio. */
-  .capacidades {
-    min-height: 0;
-    padding: 0 var(--margen);
-  }
-
-  .capacidades p.frase-hilo { font-size: 17px; line-height: 25px; }
-
-  /* EL BLOQUE DE ILUSTRACIÓN, APILADO
-
-     El montoncito pasa arriba (order: -1), como el círculo del
-     hero: en una pantalla angosta, la imagen primero y el texto
-     después se lee mejor que al revés. */
-  .ilustra-invita {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
-    padding: 48px var(--margen) 56px;
-  }
-
-  .ilustra-invita-texto { max-width: 100%; }
-
-  .ilustra-invita-texto .frase-1 { font-size: 20px; line-height: 26px; }
-
-  .ilustra-invita-texto p:not(.rotulo):not(.frase-1) {
-    font-size: 16px;
-    line-height: 23px;
-  }
-
-  .ilustra-invita-pila {
-    order: -1;
-    align-self: center;
-    width: 100%;
-    max-width: 320px;
-    height: 220px;
-  }
-
-  .ilustra-invita-pila img { width: 140px; max-height: 190px; }
-
-  .ilustra-invita-pila img:nth-child(1) {
-    transform: translate(-50%, -50%) translateX(-52px) rotate(-8deg);
-  }
-
-  .ilustra-invita-pila img:nth-child(2) {
-    transform: translate(-50%, -50%) translateX(52px) rotate(7deg);
-  }
-  .capacidades-bloque { width: 100%; gap: 20px; }
 
   .rotulo { font-size: 16px; }
 
-  .capacidades p:not(.rotulo) { font-size: 20px; line-height: 26px; }
-
   .boton { height: 44px; font-size: 16px; padding: 8px 24px; }
 
+  /* En pantalla angosta los cuatro no entran en una línea, así
+     que se envuelven en dos. No se apilan en columna porque
+     cuatro links sueltos uno debajo del otro parecen un menú
+     más, y esto es un pie. */
   .pie {
     height: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 16px 32px;
     padding: 24px var(--margen);
   }
 
-  .pie a { font-size: 16px; }
-
-  .pie-redes { gap: 32px; }
+  .pie a,
+  .pie button { font-size: 16px; line-height: 20px; }
 
   /* ----- La página Work en pantalla angosta ----- */
 
@@ -2015,9 +1670,7 @@ body.visor-abierto { overflow: hidden; }
      es la misma foto. */
   .about-foto { order: -1; width: 200px; height: 200px; }
 
-  /* Los dos saludos, juntos otra vez */
-  .about-saludo,
-  .contacto-titular { font-size: 34px; margin-bottom: 16px; }
+  .about-saludo { font-size: 34px; margin-bottom: 16px; }
 
   .about-texto p { font-size: 16px; margin-bottom: 16px; }
 
@@ -2066,14 +1719,13 @@ body.visor-abierto { overflow: hidden; }
 
   /* ----- La galería de ilustración en pantalla angosta ----- */
 
-  /* Dos columnas y no una: con una sola, cada dibujo ocupa toda
-     la pantalla y hay que desplazar una barbaridad para ver
-     seis. Con dos se abarca el conjunto, que es lo que hace que
-     alguien siga bajando. */
-  .ilustraciones {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 16px;
-  }
+  /* Las filas justificadas siguen funcionando igual en angosto,
+     solo baja el alto de fila: así entran dos o tres piezas por
+     fila en vez de una sola gigante, y se abarca el conjunto,
+     que es lo que hace que alguien siga bajando. */
+  .ilustraciones { gap: 16px; }
+
+  .ilustracion { --alto: 180px; }
 
   .ilustracion-titulo { font-size: 15px; margin-top: 10px; }
 
@@ -2093,26 +1745,6 @@ body.visor-abierto { overflow: hidden; }
   .visor-despues { right: 0; }
 
   .visor-cerrar { top: 8px; right: 8px; font-size: 32px; }
-  /* ----- La página Contact en pantalla angosta ----- */
-
-  .contacto-intro {
-    flex-direction: column;
-    gap: 32px;
-    padding-top: 24px;
-  }
-
-
-  .contacto-texto p { font-size: 16px; }
-
-  .formulario { width: 100%; gap: 16px; }
-
-  .campo input,
-  .campo textarea { font-size: 16px; border-radius: 10px; padding: 12px 14px; }
-
-  .enlaces a { font-size: 20px; padding: 18px 0; }
-
-  .enlaces .dato { font-size: 14px; }
-
 
   /* ----- La página Writing en pantalla angosta ----- */
 
@@ -2326,7 +1958,7 @@ body.visor-abierto { overflow: hidden; }
   max-width: 50rem;
 }
 
-/* El número grande del 404. Va en Chaloops porque es el único
+/* El número grande del 404. Va en Mansalva porque es el único
    sitio donde un número puede tener gracia.
 
    ⚠️ Es un <div> y no un <p> a propósito. Si fuera párrafo, la
@@ -2336,7 +1968,7 @@ body.visor-abierto { overflow: hidden; }
    un bloque que estiliza etiquetas sueltas, conviene que no sea
    esa etiqueta. */
 .mensaje-numero {
-  font-family: 'Chaloops', cursive;
+  font-family: 'Mansalva', cursive;
   font-size: 7rem;
   line-height: 1;
   color: var(--rosa);
@@ -2431,8 +2063,11 @@ body.visor-abierto { overflow: hidden; }
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0;
-  height: 1.5px;
+  /* 2px a -4px. Los mismos números que el subrayado del pie y
+     que los dos de la portada: son la misma raya y tienen que
+     medir lo mismo, o al navegar se ve el cambio de grosor. */
+  bottom: -4px;
+  height: 2px;
   width: 100%;
   background: var(--rosa);
 
@@ -2444,6 +2079,7 @@ body.visor-abierto { overflow: hidden; }
 }
 
 .nav-links a:hover::after,
+.nav-links a:focus-visible::after,
 .nav-links a.activo::after {
   transform: scaleX(1);
 }
@@ -2502,23 +2138,6 @@ body.visor-abierto { overflow: hidden; }
 }
 
 
-/* ------------------------------------------------------------
-   I5. LAS PIEZAS DEL CARRUSEL
-   Se levantan igual que las tarjetas. Y recuerda que el
-   carrusel entero se pausa al pasar el mouse.
-   ------------------------------------------------------------ */
-.marquee-item {
-  transition: transform 0.3s var(--curva),
-              box-shadow 0.3s var(--curva),
-              opacity 0.3s var(--curva);
-}
-
-.marquee-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0.9rem 2rem rgba(0, 0, 0, 0.12);
-  opacity: 1;
-}
-
 
 /* ------------------------------------------------------------
    I6. LAS IMÁGENES DE UN PROYECTO
@@ -2543,18 +2162,6 @@ body.visor-abierto { overflow: hidden; }
 .proyecto-tags li:hover {
   border-color: var(--rosa);
   color: var(--rosa);
-}
-
-/* El campo de un formulario crece un pelo al seleccionarlo */
-.campo input,
-.campo textarea {
-  transition: border-color 0.2s var(--curva),
-              box-shadow 0.2s var(--curva);
-}
-
-.campo input:focus,
-.campo textarea:focus {
-  box-shadow: 0 0 0 3px rgba(238, 88, 143, 0.12);
 }
 
 
@@ -2627,30 +2234,15 @@ body.visor-abierto { overflow: hidden; }
 
    Hay gente a la que el movimiento constante le marea y lo
    configura en su sistema operativo. Esto respeta ese ajuste:
-   el carrusel se queda quieto.
+   el movimiento de la portada se detiene.
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-pista { animation: none; }
   html { scroll-behavior: auto; }
 
   /* El círculo de la portada deja de flotar y se queda
      quieto, en su sitio y a su tamaño. */
-  .hero-circulo,
   .about-foto { animation: none; scale: 1; }
-  .hero-circulo { translate: none; }
 
-  /* El montoncito de ilustraciones no se abre al pasar el
-     mouse: se queda como está. Se sigue pudiendo entrar por
-     el botón, que es lo que de verdad hace falta. */
-  .ilustra-invita-pila:hover img:nth-child(1) {
-    transform: translate(-50%, -50%) translateX(-6.25rem) rotate(-7deg);
-  }
-  .ilustra-invita-pila:hover img:nth-child(2) {
-    transform: translate(-50%, -50%) translateX(6.25rem) rotate(6deg);
-  }
-  .ilustra-invita-pila:hover img:nth-child(3) {
-    transform: translate(-50%, -50%) rotate(-1deg);
-  }
 
   * {
     transition-duration: 0.01ms !important;
@@ -2668,8 +2260,64 @@ body.visor-abierto { overflow: hidden; }
   /* Y nada se levanta al pasar el mouse */
   .boton:hover,
   .pieza:hover .pieza-imagen,
-  .marquee-item:hover,
   .galeria figure:hover,
   .ilustracion:hover .ilustracion-marco img,
   .nav-logo:hover { transform: none; }
 }
+
+
+
+/* ------------------------------------------------------------
+   Z. ACCESIBILIDAD
+   ------------------------------------------------------------ */
+
+/* ⚠️ ESTO FALTABA Y ERA EL AGUJERO MÁS GRANDE DEL SITIO.
+
+   portada.css tenía este respaldo y estilos.css no. Resultado:
+   quien navega con el teclado veía perfectamente dónde estaba
+   en la portada, y al pasar a cualquiera de las otras siete
+   páginas quedaba a ciegas. Sin saber dónde está el foco, el
+   teclado no sirve para nada: pulsas Enter y no sabes qué
+   abriste.
+
+   Es un respaldo, no una regla que pise a las demás: su
+   especificidad es la más baja posible, así que todo lo que ya
+   tenía su propio estilo de foco (las ilustraciones, el visor)
+   lo conserva. Esto solo cubre lo que no tenía nada.
+
+   Va con :focus-visible y no con :focus para que el borde
+   aparezca al tabular pero no al hacer clic con el mouse. */
+:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ⚠️ ÁREAS DE PULSACIÓN: NO TOCAN NADA DE LO QUE SE VE.
+
+   La norma pide que lo que se pueda pulsar mida al menos 24px
+   de alto. Los enlaces del pie medían 23, los del menú 23, el
+   «‹ All work» 19 y la línea de Behance 17. En un dedo eso
+   falla, y en un mouse se escapa.
+
+   El arreglo NO cambia ni el tamaño de la letra ni el sitio de
+   nada: un rectángulo invisible por encima de cada enlace, que
+   se estira 4px hacia arriba y 4px hacia abajo. Como está
+   posicionado absoluto, no ocupa lugar y no mueve el texto ni
+   el subrayado de abajo.
+
+   Va en ::before porque ::after ya lo usa el subrayado. */
+.pie a::before,
+.pie button::before,
+.nav-links a::before,
+.volver::before,
+.work-mas a::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* El ‹ All work es inline-flex: necesita el relative para que
+   su rectángulo se cuelgue de él. (Un ::before absoluto no se
+   vuelve hijo flexible, así que no le descoloca la flecha.) */
+.volver { position: relative; }

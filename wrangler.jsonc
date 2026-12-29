@@ -1,0 +1,16 @@
+{
+  // La configuración del sitio en Cloudflare. Esto se lo lee
+  // Cloudflare solo cada vez que subes algo a GitHub.
+  //
+  // "main" es el archivo que atiende las visitas (worker.js).
+  // "assets" es tu sitio: la carpeta entera, servida tal cual.
+  // "binding" es el nombre con el que worker.js le pide un
+  // archivo a esa carpeta (env.ASSETS). Solo vale si hay "main".
+  "name": "portafolio",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}

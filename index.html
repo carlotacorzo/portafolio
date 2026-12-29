@@ -1,221 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <!-- Hace que las tildes y las ñ se vean bien. No la borres. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlota Corzo</title>
+<meta name="description" content="Carlota Corzo. UX/UI designer, graphic design and illustration. Lima, Peru.">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Hace que el sitio funcione en celular. Tampoco. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carlota Corzo">
+<meta property="og:description" content="UX/UI Designer | Graphic Design and Illustration">
+<meta property="og:url" content="https://carlotacorzo.netlify.app/">
+<meta property="og:image" content="https://carlotacorzo.netlify.app/imagenes/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
-  <title>Carlota Corzo — Graphic Designer specializing in UX/UI</title>
+<link rel="icon" href="imagenes/favicon.png">
+<link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
 
-  <meta name="description" content="Graphic designer specializing in UX/UI, based in Lima, Peru. Branding, editorial, packaging, motion and illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fuentes/mansalva.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
-  <!-- Las tipografías de tu Figma, desde Google Fonts.
-       Inter desde Google Fonts. Chaloops, la de tu nombre, no
-       viene de aquí: vive dentro del sitio, en la carpeta fuentes. -->
-  <!-- CÓMO SE VE EL ENLACE AL COMPARTIRLO
-       Esto es lo que WhatsApp, LinkedIn, Instagram o Slack leen
-       cuando pegas la dirección: el título, la descripción y la
-       imagen de la tarjeta. Sin esto sale el link pelado. -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Carlota Corzo — Graphic Designer specializing in UX/UI">
-  <meta property="og:description" content="Graphic designer specializing in UX/UI, based in Lima, Peru. Branding, editorial, packaging, motion and illustration.">
-  <meta property="og:url" content="https://carlotacorzo.netlify.app/">
-  <meta property="og:image" content="https://carlotacorzo.netlify.app/imagenes/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- El iconito de la pestaña -->
-  <link rel="icon" href="imagenes/favicon.png">
-  <!-- El mismo, para cuando alguien guarda el sitio en la pantalla
-       de inicio del celular. Si falta, el celular recorta la pagina. -->
-  <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="fuentes/chaloops.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/transiciones.css">
+<link rel="stylesheet" href="css/portada.css">
 </head>
-
 <body>
 
-<div class="pagina">
+<section class="portada" id="portada">
+  <!-- role="main" y no un <main> de verdad porque el collage y la
+       esquina van posicionados contra este div: meterles una
+       etiqueta en medio les cambiaria la referencia y se
+       desarmaria la portada. El papel es lo que necesita un
+       lector de pantalla para poder saltar al contenido, y esto
+       se lo da sin tocar una sola medida. -->
+  <div class="panel" role="main">
 
-  <!-- ==========================================================
-       NAVEGACIÓN
-       Se repite igual en todas las páginas. Lo único que cambia
-       es en qué enlace va la clase "activo".
-       En la portada no lleva ninguno: el logo hace de Home.
-       ========================================================== -->
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">Carlota Corzo</a>
-    <ul class="nav-links">
-      <li><a href="work.html">Work</a></li>
-      <li><a href="illustration.html">Illustration</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="writing.html">Writing</a></li>
-    </ul>
-  </nav>
-
-
-  <main class="cuerpo">
-
-    <!-- ==========================================================
-         1. HERO
-         Texto a la izquierda, círculo a la derecha.
-         ========================================================== -->
-    <section class="hero">
-
-      <div class="hero-izq">
-
-        <p class="hero-texto">
-          <strong>Graphic designer</strong> specializing in
-          <strong class="acento">UX/UI.</strong><br>
-          I design things meant to make someone&rsquo;s life a little
-          <strong>easier.</strong>
-        </p>
-
+    <header class="hero">
+      <div>
+        <h1>Carlota Corzo</h1>
+        <p class="rol">UX/UI Designer | Graphic Design and Illustration</p>
       </div>
-      <!-- <strong> pone la negrita, la clase "acento" pinta de rosa,
-           y se pueden combinar, como en UX/UI.
+      <p class="frase">I design things meant to make someone's life a little <b>easier.</b></p>
 
-           El <br> corta después de "UX/UI." a propósito: sin él
-           la primera línea terminaba en un "I" suelto, que es
-           de las cosas que se ven mal y no se sabe por qué.
-           Cada frase empieza en su línea.
+      <!-- Abre la MISMA ficha que el celular del collage, y de paso
+           enciende el celular. Así no es un atajo que se salta el
+           escritorio: es una pista de que el escritorio se toca. -->
+      <button type="button" class="cta" id="cta-contacto">Let&rsquo;s work together</button>
+    </header>
 
-           &rsquo; es el apóstrofe curvo. El de la tecla (') es recto
-           y en tipografía se usa para pies y minutos, no para
-           contracciones. -->
+    <!-- El menú va DESPUÉS del hero en el código, aunque en
+         pantalla ancha se dibuje arriba a la derecha: ahí los dos
+         están posicionados en absoluto y el orden del código no
+         manda.
 
-      <div class="hero-circulo">
-        <!-- Tu foto de portada. El alt va vacío a propósito:
-             al lado ya está tu nombre, así que para quien usa
-             lector de pantalla la foto es decoración. -->
-        <img src="imagenes/carlota-portada.jpg" alt="">
-      </div>
+         Importa en celular, donde todo se apila. Así queda tu
+         nombre primero y los enlaces debajo, que es el mismo
+         orden que tienen las otras páginas. Antes la portada los
+         ponía al revés y al navegar saltaba todo de sitio.
 
-    </section>
+         Y el orden en que se lee coincide con el orden en que se
+         ve, que es lo que necesita un lector de pantalla. -->
+    <nav class="menu" aria-label="Secciones">
+      <a href="work.html">Work</a>
+      <a href="illustration.html">Illustration</a>
+      <a href="writing.html">Writing</a>
+    </nav>
 
+    <div class="collage" id="collage">
+      <button class="obj obj--illustration" data-ficha="illustration" aria-label="Illustration">
+        <img src="imagenes/portada/illustration-tableta.webp" alt="Una tableta rosada con su lápiz">
+      </button>
+      <button class="obj obj--writing" data-ficha="writing" aria-label="Writing">
+        <img src="imagenes/portada/writing-postits.webp" alt="Tres post-its rosados con dibujos">
+      </button>
+      <button class="obj obj--contact" data-ficha="contact" aria-label="Write to me">
+        <img src="imagenes/portada/contact-celu.webp" alt="Un celular rosado de tapita con un dije de perlas">
+      </button>
+      <button class="obj obj--about" data-ficha="about" aria-label="About me">
+        <img src="imagenes/portada/about-carnet.webp" alt="Un carnet universitario con la foto de Carlota">
+      </button>
+      <button class="obj obj--work" data-ficha="work" aria-label="Work">
+        <img src="imagenes/portada/work-polaroids.webp" alt="Tres polaroids con proyectos">
+      </button>
+    </div>
 
-    <!-- ==========================================================
-         2. DESIGN
-         Bloque pegado a la derecha, como en tu Figma.
+    <div class="esquina">
+      <p class="hint" id="hint">Pick something on the desk to see what it is.</p>
 
-         Se llamaba "Capabilities" y decía "...motion and
-         illustration". La ilustración salió de esta lista el
-         22/12, cuando pasó a tener su propio bloque abajo: si
-         estuviera en los dos sitios, la página la ofrecería dos
-         veces y en dos tamaños distintos, y la segunda vez
-         contradiría a la primera.
-
-         Subió por encima del carrusel el 22/12, siguiendo el
-         prototipo: primero se dice qué se hace y después se
-         muestra. Antes era al revés.
-         ========================================================== -->
-    <section class="capacidades">
-      <div class="capacidades-bloque">
-
-        <p class="rotulo">Design</p>
-
-        <div>
-          <p class="frase-1">
-            I work across UX/UI, branding, editorial, packaging
-            and motion.
-          </p>
-          <p class="frase-hilo">
-            They look like different jobs, but they&rsquo;re the same
-            one: understanding what someone needs to say, and
-            finding the form that says it.
-          </p>
-          <p>Have something in mind?</p>
+      <article class="ficha" id="ficha" role="region" aria-live="polite">
+        <div class="ficha__alto">
+          <h2 class="ficha__titulo" id="ficha-titulo">My work</h2>
+          <button class="ficha__cerrar" id="cerrar" aria-label="Put it back">&times;</button>
         </div>
+        <p class="ficha__texto" id="ficha-texto"></p>
+        <div id="ficha-pie"></div>
+      </article>
+    </div>
 
-        <a href="contact.html" class="boton">Start a project</a>
+  </div>
 
-      </div>
-    </section>
+  <div class="barra">
+    <button type="button" id="copiar-barra">Copy email</button>
+    <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
+    <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
+    <a href="about.html">About me</a>
+    <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</section>
 
-
-    <!-- ==========================================================
-         3. EL MARQUEE
-         Los trabajos deslizándose en bucle.
-
-         La pista está vacía a propósito: las piezas salen de
-         datos/proyectos.json y las arma js/sitio.js, en las dos
-         copias que necesita el bucle. Ya no hay que acordarse
-         de agregar nada dos veces.
-
-         Cada pieza es un enlace a su proyecto. Ahora que el
-         hero se quedó sin botón, este carrusel es la única
-         forma de entrar al trabajo desde el cuerpo de la
-         página, así que no es decoración.
-         ========================================================== -->
-    <section class="marquee">
-      <div class="marquee-pista" id="marquee-pista"></div>
-    </section>
-
-
-    <!-- ==========================================================
-         4. ILLUSTRATION
-         La otra puerta de la página. El texto pone el
-         pensamiento adelante (concepto y dirección de arte) y
-         recién después el dibujo, porque es el orden en que
-         pasan las cosas y porque es lo que la diferencia.
-
-         El montoncito de la derecha lo arma js/sitio.js con las
-         tres primeras ilustraciones que haya cargado. Si todavía
-         no hay ninguna, no se dibuja nada y el bloque se queda
-         solo con su texto, sin huecos grises.
-         ========================================================== -->
-    <section class="ilustra-invita">
-
-      <div class="ilustra-invita-texto">
-
-        <p class="rotulo">Illustration</p>
-
-        <p class="frase-1">
-          Before there&rsquo;s a drawing there&rsquo;s an idea, so
-          concept and art direction come first.
-        </p>
-        <p>
-          Books, campaigns, packaging, a portrait for someone.<br>
-          If you have something in mind, tell me and we&rsquo;ll
-          figure out what it should look like.
-        </p>
-
-        <a href="illustration.html" class="boton">See the illustrations<span class="flecha">&#8250;</span></a>
-
-      </div>
-
-      <div class="ilustra-invita-pila" id="ilustra-pila"></div>
-
-    </section>
-
-
-  </main>
-
-
-  <!-- ==========================================================
-       PIE DE PÁGINA
-       ========================================================== -->
-  <footer class="pie">
-    <a href="contact.html">Contact</a>
-    <ul class="pie-redes">
-      <li><a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a></li>
-      <li><a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a></li>
-    </ul>
-  </footer>
-  <!-- target="_blank" abre en pestaña nueva; rel="noopener" va con
-       él por seguridad.
-       Los dos van a tus perfiles, puestos el 22/12. -->
-
-</div>
-
-<script src="js/sitio.js"></script>
+<script src="js/portada.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,134 @@
+/* ============================================================
+   LAS TRANSICIONES ENTRE PÁGINAS
+   Carlota Corzo
+
+   Este archivo lo cargan LAS OCHO páginas, la portada incluida.
+   Tiene que ser así: una transición entre documentos solo
+   ocurre si las dos páginas, la que dejas y la que abres, la
+   piden. Si solo la pidiera una, no pasaría nada.
+
+   Por eso no vive en estilos.css, que la portada no carga, ni
+   en portada.css, que solo carga la portada.
+
+   ⚠️ Aquí NO hay JavaScript. Es @view-transition, que es CSS y
+   lo resuelve el navegador solo. Un navegador que no lo conozca
+   (hoy Firefox) se salta el archivo entero y navega como
+   siempre, sin animación. No se rompe nada ni hace falta
+   comprobar nada antes.
+   ============================================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+
+/* ------------------------------------------------------------
+   1. EL NOMBRE QUE SE TRANSFORMA
+
+   Lo pediste el 28/12: que al salir de la portada, el "Carlota
+   Corzo" grande se convierta en el chiquito de la barra.
+
+   Funciona porque los dos llevan el MISMO nombre de transición.
+   El navegador entonces no los trata como dos textos distintos
+   (borrar uno, dibujar el otro) sino como un mismo objeto que
+   cambió de sitio y de tamaño, y lo lleva de uno al otro.
+
+   Se ve bien porque no hay nada que disimular: es la misma
+   letra (Mansalva) y el mismo rosa en los dos lados. Lo único
+   que cambia es cuán grande es y dónde está.
+
+   ⚠️ Un nombre de transición tiene que ser ÚNICO en cada
+   página. Aquí se cumple solo: la portada no tiene .nav-logo,
+   y ninguna otra página tiene .hero.
+   ------------------------------------------------------------ */
+.nav-logo,
+.hero h1 {
+  view-transition-name: nombre;
+}
+
+::view-transition-group(nombre) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.22, 1, .3, 1);
+}
+
+
+/* ------------------------------------------------------------
+   2. LA HOJA SE QUEDA
+
+   El panel blanco es lo único que de verdad no cambia de una
+   página a otra: es la hoja de papel. Si se fundiera como el
+   resto, parecería que te dan una hoja nueva cada vez, en lugar
+   de que la misma hoja cambie de contenido.
+
+   Con nombre propio el navegador lo reconoce y solo le ajusta
+   el alto, mientras lo de adentro se cruza.
+   ------------------------------------------------------------ */
+.panel {
+  view-transition-name: hoja;
+}
+
+
+/* ------------------------------------------------------------
+   3. EL MENÚ SE DESLIZA
+
+   Los tres enlaces miden lo mismo en las ocho páginas, pero en
+   la portada están más a la derecha (así los dibujó el Figma).
+
+   Con nombre propio, esa diferencia deja de ser un salto y pasa
+   a ser un movimiento: el menú se desliza hasta su sitio en vez
+   de desaparecer de un lado y aparecer en el otro.
+   ------------------------------------------------------------ */
+.menu,
+.nav-links {
+  view-transition-name: menu;
+}
+
+::view-transition-group(menu) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.22, 1, .3, 1);
+}
+
+::view-transition-group(hoja) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.22, 1, .3, 1);
+}
+
+
+/* ------------------------------------------------------------
+   3. LO DE AFUERA
+
+   Fuera del panel solo está el crema y el pie. Se cruzan con un
+   fundido corto y un empujoncito.
+
+   Corto a propósito: una transición que se nota es una
+   transición que estorba a la tercera vez que la ves.
+   ------------------------------------------------------------ */
+::view-transition-old(root) {
+  animation: tv-se-va .2s cubic-bezier(.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: tv-llega .32s cubic-bezier(0, 0, .2, 1) both;
+}
+
+@keyframes tv-se-va {
+  to { opacity: 0 }
+}
+@keyframes tv-llega {
+  from { opacity: 0; transform: translateY(10px) }
+}
+
+
+/* ------------------------------------------------------------
+   4. QUIEN PIDIÓ QUIETO, QUIETO
+
+   Lo mismo que el resto de animaciones del sitio: si el sistema
+   operativo pide menos movimiento, no hay transición. La
+   navegación sigue funcionando igual, solo que seca.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

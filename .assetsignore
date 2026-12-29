@@ -1,0 +1,13 @@
+# Esto NO se publica como archivo del sitio. No son páginas
+# tuyas, son las piezas con las que Cloudflare arma el sitio, y
+# no pintan nada colgando en una dirección pública.
+#
+# El código de functions/ igual acaba dentro del Worker: se
+# empaqueta al construir, no se sirve como archivo suelto.
+worker.js
+wrangler.jsonc
+.assetsignore
+.gitignore
+functions/
+LEEME.md
+prueba-escala.html

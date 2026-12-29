@@ -26,15 +26,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="fuentes/chaloops.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/mansalva.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/transiciones.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
 <div class="pagina">
+
+  <!-- El panel blanco. Es la misma caja de la portada: fondo
+       blanco, esquinas de abajo redondeadas y sombra, flotando
+       sobre el crema. El pie va FUERA, sobre el crema. -->
+  <div class="panel">
 
   <!-- ==========================================================
        NAVEGACIÓN
@@ -44,8 +51,6 @@
     <ul class="nav-links">
       <li><a href="work.html">Work</a></li>
       <li><a href="illustration.html">Illustration</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
       <li><a href="writing.html" class="activo">Writing</a></li>
     </ul>
   </nav>
@@ -78,12 +83,26 @@
   <!-- ==========================================================
        PIE DE PÁGINA
        ========================================================== -->
+  <!-- ==========================================================
+       EL PIE
+
+       Es la barra rosa de tu Figma (frame 42). Va al final del
+       contenido, no fija abajo: en la portada se ve casi al
+       instante porque la pagina es corta, y en Work, que tiene
+       scroll largo, aparece cuando terminas de bajar.
+
+       Arriba estan las tres cosas que produces. Aqui abajo esta
+       quien eres y como te escriben. Es la misma division que
+       decidiste el 28/12.
+       ========================================================== -->
+  </div><!-- /.panel -->
+
   <footer class="pie">
-    <a href="contact.html">Contact</a>
-    <ul class="pie-redes">
-      <li><a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a></li>
-      <li><a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a></li>
-    </ul>
+    <button type="button" class="pie-copiar" id="pie-copiar" data-correo="carlota.belen.30@gmail.com">Copy email</button>
+    <a href="https://www.linkedin.com/in/carlota-corzo/" target="_blank" rel="noopener">Linkedin</a>
+    <a href="https://www.behance.net/carlotacorzo1" target="_blank" rel="noopener">Behance</a>
+    <a href="about.html">About me</a>
+    <a href="cv/carlota-corzo-cv.pdf" target="_blank" rel="noopener">Resume</a>
   </footer>
 
 </div>

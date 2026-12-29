@@ -1,9 +1,12 @@
 /* ============================================================
    EL MOTOR DEL SITIO
 
-   Este archivo hace una sola cosa: lee tus proyectos del archivo
-   de datos y arma con ellos la grilla de Work y el carrusel de
-   la portada.
+   Este archivo arma las paginas del sitio con los datos que
+   guarda tu panel: la grilla de Work, la galeria de
+   Illustration, la lista de Writing y las paginas de cada
+   proyecto y cada texto.
+
+   NO lo usa la portada. La portada tiene el suyo, js/portada.js.
 
    POR QUÉ EXISTE:
    Antes cada proyecto estaba escrito a mano dentro del HTML, en
@@ -81,9 +84,71 @@ const cache = {};
 
 async function datosDe(archivo) {
   if (!cache[archivo]) {
-    cache[archivo] = fetch(archivo).then(r => r.json());
+    cache[archivo] = fetch(archivo)
+      .then(r => {
+        /* fetch NO falla con un 404: te devuelve la pagina de
+           error tan contento. Sin esta comprobacion, el .json()
+           de abajo intentaba leer HTML como si fueran datos y
+           reventaba con un mensaje que no decia nada util. */
+        if (!r.ok) {
+          const fallo = new Error(archivo + ' respondió ' + r.status);
+          /* El número viaja con el error. Lo necesita quien lo
+             recoge para distinguir dos cosas que NO son iguales:
+             un 404 (el archivo todavía no existe porque el panel
+             aún no guardó nada: eso es «vacío») de cualquier otro
+             fallo (eso sí es un error y hay que decirlo). */
+          fallo.estado = r.status;
+          throw fallo;
+        }
+        return r.json();
+      })
+      .catch(e => {
+        /* Y esto es lo importante: si fallo, se borra de la
+           memoria. Antes quedaba guardado el fallo, asi que
+           cualquier intento posterior en la misma visita volvia
+           a fallar solo, sin ni siquiera preguntar de nuevo. */
+        delete cache[archivo];
+        throw e;
+      });
   }
   return cache[archivo];
+}
+
+
+/* ------------------------------------------------------------
+   EL AVISO DE QUE ALGO NO CARGO
+
+   Dice las dos cosas: que paso y que hacer. Un error que solo
+   dice que fallo deja a alguien mirando una pantalla vacia sin
+   saber si es su internet, su navegador o el sitio.
+   ------------------------------------------------------------ */
+function avisoDeFallo(zona) {
+  if (!zona) return;
+  zona.innerHTML =
+    '<p class="sin-resultados">' +
+      'This did not load.<br>' +
+      'Reload the page and it should come back.' +
+    '</p>';
+}
+
+/* ------------------------------------------------------------
+   404 NO ES UN ERROR: ES QUE TODAVÍA NO HAY NADA
+
+   Los archivos de datos los crea el panel la primera vez que
+   guardas algo de esa sección. Hasta entonces no existen y el
+   servidor responde 404. Eso NO es un fallo: es que la sección
+   está vacía, y así hay que decirlo.
+
+   Cualquier otra cosa (sin internet, el servidor caído, el JSON
+   roto) sí es un fallo y lleva el aviso de recargar.
+
+   Antes cada página decidía esto por su cuenta y decidían
+   distinto: ante el mismo 404, Work y Writing decían «esto no
+   cargó» mientras Illustration decía «no hay dibujos todavía».
+   Ahora las tres preguntan aquí.
+   ------------------------------------------------------------ */
+function esQueAunNoHayNada(e) {
+  return !!(e && e.estado === 404);
 }
 
 async function traerProyectos() {
@@ -98,7 +163,7 @@ async function traerProyectos() {
 
 
 /* ------------------------------------------------------------
-   3. ARMAR UNA TARJETA DE LA GRILLA DE WORK
+   4. ARMAR UNA TARJETA DE LA GRILLA DE WORK
    ------------------------------------------------------------ */
 function tarjetaProyecto(p) {
   // Las etiquetas, traducidas y separadas por comas
@@ -127,17 +192,48 @@ function tarjetaProyecto(p) {
 
 
 /* ------------------------------------------------------------
-   4. PINTAR LA GRILLA DE WORK
+   5. PINTAR LA GRILLA DE WORK
    ------------------------------------------------------------ */
 async function pintarGrilla() {
   const grilla = document.getElementById('grilla');
   if (!grilla) return;   // no estamos en Work, no hacemos nada
 
-  const proyectos = await traerProyectos();
+  let proyectos;
+  try {
+    proyectos = await traerProyectos();
+  } catch (e) {
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(grilla); return; }
+    proyectos = [];   /* el panel todavía no guardó ninguno */
+  }
 
-  // join('') pega todas las tarjetas en un solo texto
+  /* Cero proyectos no es lo mismo que cero resultados del filtro,
+     y antes se trataban igual: la pagina quedaba completamente en
+     blanco debajo del titular, sin una sola palabra. Quien entraba
+     no sabia si el sitio estaba roto o si de verdad no habia nada.
+
+     Y el filtro sobra: ofrecer "filtrar por categoria" cuando no
+     hay nada que filtrar es pedirle trabajo a alguien para que no
+     pase nada. */
+  if (!proyectos.length) {
+    grilla.innerHTML =
+      '<p class="sin-resultados">' +
+        'No projects here yet.<br>' +
+        'In the meantime, there are drawings over in ' +
+        '<a href="illustration.html">Illustration</a>.' +
+      '</p>';
+    const filtros = document.querySelector('.filtros');
+    if (filtros) filtros.hidden = true;
+    return;
+  }
+
+  /* Los dos avisos dicen dos cosas: que pasa y que hacer. Un
+     aviso que solo dice "no hay nada" deja a alguien mirando una
+     pantalla vacia sin saber si se equivoco el o la pagina. */
   grilla.innerHTML = proyectos.map(tarjetaProyecto).join('')
-    + '<p class="sin-resultados" id="sin-resultados" style="display:none;">No projects in this category yet.</p>';
+    + '<p class="sin-resultados" id="sin-resultados" style="display:none;">'
+    +   'Nothing in this category yet.<br>'
+    +   'Clear the filter above to see everything.'
+    + '</p>';
 
   // El filtro se conecta DESPUÉS de que las tarjetas existan.
   // Antes no habría nada que filtrar.
@@ -146,7 +242,7 @@ async function pintarGrilla() {
 
 
 /* ------------------------------------------------------------
-   5. EL FILTRO POR CATEGORÍA
+   6. EL FILTRO POR CATEGORÍA
    Esconde las piezas que no tienen la etiqueta elegida.
    ------------------------------------------------------------ */
 function conectarFiltro() {
@@ -183,34 +279,6 @@ function conectarFiltro() {
   });
 }
 
-
-/* ------------------------------------------------------------
-   6. EL CARRUSEL DE LA PORTADA
-
-   Son las mismas piezas, escritas dos veces seguidas para que
-   el bucle no se note. Eso también sale de aquí ahora, así que
-   ya no hay que acordarse de agregar la pieza en las dos copias.
-   ------------------------------------------------------------ */
-async function pintarCarrusel() {
-  const pista = document.getElementById('marquee-pista');
-  if (!pista) return;   // no estamos en la portada
-
-  const proyectos = await traerProyectos();
-
-  const pieza = (p, duplicada) => {
-    const imagen = p.portada
-      // En la copia duplicada el alt va vacío: es la misma imagen
-      // y no hace falta que un lector de pantalla la lea dos veces
-      ? `<img src="${limpio(p.portada)}" alt="${duplicada ? '' : limpio(p.titulo)}" loading="lazy" decoding="async">`
-      : '';
-    return `<a href="proyecto.html?p=${encodeURIComponent(p.id)}" class="marquee-item">${imagen}</a>`;
-  };
-
-  const copia1 = proyectos.map(p => pieza(p, false)).join('');
-  const copia2 = proyectos.map(p => pieza(p, true)).join('');
-
-  pista.innerHTML = copia1 + copia2;
-}
 
 
 /* ------------------------------------------------------------
@@ -378,14 +446,25 @@ async function pintarWriting() {
   const lista = document.getElementById('writing');
   if (!lista) return;
 
-  const entradas = (await datosDe('datos/writing.json')).entradas
-    .filter(e => e.visible)
-    // De la más nueva a la más vieja. Las fechas en formato
-    // año-mes-día se ordenan solas comparándolas como texto.
-    .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  let entradas;
+  try {
+    entradas = (await datosDe('datos/writing.json')).entradas
+      .filter(e => e.visible)
+      // De la más nueva a la más vieja. Las fechas en formato
+      // año-mes-día se ordenan solas comparándolas como texto.
+      .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  } catch (e) {
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(lista); return; }
+    entradas = [];   /* el panel todavía no guardó ninguna */
+  }
 
   if (entradas.length === 0) {
-    lista.innerHTML = '<p class="sin-resultados">Nothing published yet.</p>';
+    lista.innerHTML =
+      '<p class="sin-resultados">' +
+        'Nothing written here yet.<br>' +
+        'There is finished work over in ' +
+        '<a href="work.html">Work</a>.' +
+      '</p>';
     return;
   }
 
@@ -492,16 +571,31 @@ async function pintarIlustraciones() {
   try {
     datos = await datosDe('datos/ilustraciones.json');
   } catch (e) {
-    // Todavía no existe el archivo: lo crea el panel la primera
-    // vez que guardes una ilustración. No es un error.
-    datos = null;
+    /* ⚠️ UN 404 Y UN FALLO DE RED NO SON LO MISMO.
+
+       404 quiere decir que el archivo todavía no existe porque
+       el panel aún no guardó ninguna ilustración. Eso es «vacío»
+       de verdad y se dice como tal.
+
+       Cualquier otro fallo (sin internet, el servidor caído, el
+       JSON roto) NO es vacío. Antes los dos caían en el mismo
+       sitio y la página le decía al visitante «no hay dibujos
+       todavía», o sea que por un corte de internet tu portafolio
+       afirmaba que no tienes ilustraciones. */
+    if (!esQueAunNoHayNada(e)) { avisoDeFallo(zona); return; }
+    datos = null;   /* el panel todavía no guardó ninguna */
   }
 
   ILUSTRACIONES = ((datos && datos.ilustraciones) || [])
     .filter(i => i && i.visible && i.imagen);
 
   if (!ILUSTRACIONES.length) {
-    zona.innerHTML = '<p class="sin-resultados">Nothing here yet. Come back soon.</p>';
+    zona.innerHTML =
+      '<p class="sin-resultados">' +
+        'No drawings here yet.<br>' +
+        'There is finished work over in ' +
+        '<a href="work.html">Work</a>.' +
+      '</p>';
     return;
   }
 
@@ -513,6 +607,8 @@ async function pintarIlustraciones() {
       <span class="ilustracion-titulo">${limpio(i.titulo)}</span>
     </button>
   `).join('');
+
+  justificarFilas(zona);
 
   /* Un solo escuchador para toda la rejilla, en vez de uno por
      miniatura. Se llama delegación: el clic burbujea hasta aquí
@@ -628,7 +724,7 @@ function conectarVisor() {
 
 
 /* ------------------------------------------------------------
-   11. APARECER AL BAJAR
+   12. APARECER AL BAJAR
 
    Los bloques entran suavemente cuando aparecen en pantalla.
 
@@ -648,9 +744,8 @@ function activarRevelado() {
 
   // Qué bloques se revelan
   const candidatos = document.querySelectorAll(
-    '.hero-izq, .hero-circulo, .capacidades-bloque, .work-cabecera, ' +
-    '.pieza, .entrada, .about-texto, .about-foto, .timeline, .tools, ' +
-    '.contacto-texto, .formulario, .proyecto-cabecera, .galeria figure'
+    '.work-cabecera, .pieza, .entrada, .about-texto, .about-foto, ' +
+    '.timeline, .tools, .proyecto-cabecera, .galeria figure'
   );
 
   candidatos.forEach(el => el.classList.add('revelar'));
@@ -677,50 +772,196 @@ function activarRevelado() {
 
 
 /* ------------------------------------------------------------
-   10b. EL MONTONCITO DE LA PORTADA
+   11b. LAS FILAS JUSTIFICADAS DE ILLUSTRATION
 
-   El bloque de ilustración del home lleva tres dibujos
-   apilados a la derecha. Salen del mismo archivo que la
-   galería, así que se actualizan solos: ella sube una
-   ilustración nueva y, si queda entre las tres primeras, el
-   home la muestra sin tocar nada.
+   Decidido el 28/12: en cada fila todas las piezas tienen el
+   mismo alto, y el ancho de cada una lo manda su proporción.
+   Nada se recorta y el borde derecho queda parejo.
 
-   Si todavía no hay ninguna, esta función no escribe nada y
-   el bloque se queda con su texto. Es mejor que un cuadrito
-   gris esperando: el hueco vacío delata el sitio a medio
-   hacer, la ausencia no se nota.
+   El cálculo, que es de secundaria:
+
+   Si en una fila hay piezas con proporciones r1, r2, r3 y la
+   fila tiene que medir A de ancho descontando los huecos,
+   entonces el alto de esa fila es
+
+       alto = A / (r1 + r2 + r3)
+
+   y el ancho de cada pieza es su proporción por ese alto. Se
+   van metiendo piezas en la fila hasta que el alto que sale es
+   menor que el alto deseado, y ahí se cierra la fila.
+
+   La última fila es el caso aparte: si se justificara, sus dos
+   piezas quedarían enormes. Se deja con el alto normal y
+   alineada a la izquierda, que es como se ve bien.
+
+   Las proporciones no están en el JSON: se miden de las propias
+   imágenes cuando cargan. Por eso esto se vuelve a correr cada
+   vez que una imagen termina de bajar, y también al cambiar el
+   tamaño de la ventana.
    ------------------------------------------------------------ */
-async function pintarPilaDeIlustraciones() {
-  const pila = document.getElementById('ilustra-pila');
-  if (!pila) return;   // no estamos en la portada
+function justificarFilas(zona) {
+  const piezas = [...zona.querySelectorAll('.ilustracion')];
+  if (!piezas.length) return;
 
-  let datos;
-  try {
-    datos = await datosDe('datos/ilustraciones.json');
-  } catch (e) {
-    return;   // todavía no hay archivo, y no es un error
+  function acomodar() {
+    /* OJO con clientWidth: incluye el padding, y la rejilla
+       tiene el margen del sitio a los lados. Si se usa tal cual,
+       las filas se calculan con 470px de más y nunca llenan. */
+    const estilo = getComputedStyle(zona);
+    const ancho  = zona.clientWidth
+                 - parseFloat(estilo.paddingLeft)
+                 - parseFloat(estilo.paddingRight);
+    if (!ancho || ancho < 0) return;
+
+    const hueco = parseFloat(estilo.columnGap) || 0;
+
+    // El alto al que se apunta. Más alto en pantalla ancha,
+    // más bajo en angosta, para que siempre entren varias por
+    // fila en vez de una sola gigante.
+    const altoIdeal = ancho > 900 ? 380 : 200;
+
+    // La proporción de cada pieza. Si la imagen todavía no
+    // cargó se usa 1, y cuando cargue esto se vuelve a correr.
+    const prop = piezas.map(p => {
+      const img = p.querySelector('img');
+      return (img && img.naturalWidth && img.naturalHeight)
+        ? img.naturalWidth / img.naturalHeight
+        : 1;
+    });
+
+    let fila = [];      // los índices de la fila que se está armando
+    let suma = 0;       // la suma de sus proporciones
+
+    const cerrarFila = (justificada) => {
+      if (!fila.length) return;
+      const disponible = ancho - hueco * (fila.length - 1);
+      const alto = justificada ? disponible / suma : altoIdeal;
+      fila.forEach(n => {
+        piezas[n].style.setProperty('--h', alto + 'px');
+        piezas[n].style.setProperty('--w', (prop[n] * alto) + 'px');
+      });
+      fila = [];
+      suma = 0;
+    };
+
+    piezas.forEach((p, n) => {
+      fila.push(n);
+      suma += prop[n];
+      const disponible = ancho - hueco * (fila.length - 1);
+      // Si con una más la fila ya no da el alto deseado, se cierra
+      if (disponible / suma < altoIdeal) cerrarFila(true);
+    });
+
+    cerrarFila(false);   // la última, sin justificar
   }
 
-  const tres = ((datos && datos.ilustraciones) || [])
-    .filter(i => i && i.visible && i.imagen)
-    .slice(0, 3);
+  // Cada imagen que termina de cargar trae una proporción nueva,
+  // así que hay que rehacer las filas. Se agrupan los avisos en
+  // un solo recálculo por fotograma: con treinta dibujos, treinta
+  // recálculos seguidos trabarían la página.
+  let pedido = null;
+  const rehacer = () => {
+    if (pedido) return;
+    pedido = requestAnimationFrame(() => { pedido = null; acomodar(); });
+  };
 
-  if (!tres.length) return;
+  piezas.forEach(p => {
+    const img = p.querySelector('img');
+    if (img && !img.complete) img.addEventListener('load', rehacer, { once: true });
+  });
 
-  /* El alt va vacío: es decoración. El bloque ya dice de qué
-     trata, y el botón de al lado lleva a verlas con su nombre.
-     Un lector de pantalla no gana nada leyendo tres títulos
-     sueltos aquí. */
-  pila.innerHTML = tres.map(i =>
-    `<img src="${limpio(i.imagen)}" alt="" loading="lazy" decoding="async">`
-  ).join('');
+  // Y al cambiar el ancho de la ventana, porque el alto de cada
+  // fila depende de ese ancho.
+  if (window.ResizeObserver) new ResizeObserver(rehacer).observe(zona);
+  else window.addEventListener('resize', rehacer);
+
+  acomodar();
 }
 
 
 /* ------------------------------------------------------------
-   12. ARRANCAR
+   13. COPIAR EL CORREO
+
+   El pie no tiene página de contacto detrás: tiene el correo.
+   Un enlace mailto abre el programa de correo de la máquina, y
+   en una computadora prestada o sin cuenta configurada eso no
+   hace nada. Copiarlo al portapapeles siempre funciona.
+
+   El botón avisa que copió. Sin ese aviso no hay manera de
+   saber si el clic sirvió, y la gente lo aprieta tres veces.
+   ------------------------------------------------------------ */
+function conectarCopiarCorreo() {
+  document.querySelectorAll('[data-correo]').forEach(boton => {
+    boton.addEventListener('click', async () => {
+      const correo = boton.dataset.correo;
+      const antes  = boton.textContent;
+
+      try {
+        await navigator.clipboard.writeText(correo);
+        boton.textContent = 'Copied';
+      } catch (e) {
+        // El navegador no dejó copiar (pasa en páginas sin
+        // https). Entonces al menos se muestra, para copiarlo
+        // a mano.
+        boton.textContent = correo;
+      }
+
+      boton.setAttribute('data-copiado', '');
+      setTimeout(() => {
+        boton.textContent = antes;
+        boton.removeAttribute('data-copiado');
+      }, 2000);
+    });
+  });
+}
+
+
+/* ------------------------------------------------------------
+   14. LA LÍNEA "I'M A" DEL ABOUT
+
+   Cambia la palabra cada 1.8 segundos: designer, illustrator,
+   storyteller. "I'm a" no se mueve.
+
+   Dos cosas que parecen detalles y no lo son:
+
+   1. El hueco de la palabra tiene reservado el ancho de la más
+      larga. Si no, la línea entera se encoge y se estira cada
+      vez que cambia, y eso marea.
+
+   2. Con el movimiento reducido activado se queda fija en
+      "designer" y no cambia nunca. Una palabra que salta sola
+      es justo lo que esa preferencia pide evitar.
+   ------------------------------------------------------------ */
+function animarSoyUn() {
+  const hueco = document.getElementById('soy-un');
+  if (!hueco) return;
+
+  const palabras = ['designer', 'illustrator', 'storyteller'];
+
+  hueco.textContent = palabras[0];
+  hueco.closest('.soy').classList.add('encendida');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let n = 0;
+  setInterval(() => {
+    n = (n + 1) % palabras.length;
+    hueco.style.opacity = '0';
+    setTimeout(() => {
+      hueco.textContent = palabras[n];
+      hueco.style.opacity = '1';
+    }, 220);
+  }, 1800);
+}
+
+
+/* ------------------------------------------------------------
+   15. ARRANCAR
    Se ejecutan todos; cada uno comprueba si le toca.
    ------------------------------------------------------------ */
+conectarCopiarCorreo();
+animarSoyUn();
+
 
 // Los que pintan contenido devuelven una promesa: hay que
 // esperarlos antes de revelar, porque si no las tarjetas de
@@ -732,10 +973,8 @@ async function pintarPilaDeIlustraciones() {
 // vacía pero el resto del sitio sigue entero.
 Promise.allSettled([
   pintarGrilla(),
-  pintarCarrusel(),
   pintarProyecto(),
   pintarWriting(),
   pintarTexto(),
-  pintarIlustraciones(),
-  pintarPilaDeIlustraciones()
+  pintarIlustraciones()
 ]).then(activarRevelado);
