@@ -1616,3 +1616,22 @@ html{ scrollbar-gutter: stable }
      computadora siguen en una sola linea. */
   .cierre p span{ display: block }
 }
+
+
+/* ============================================================
+   EL AIRE DE ARRIBA, EL MISMO QUE EN LAS DEMAS (29/12/2026)
+
+   Ella: "en About Me, el espacio entre la navigation bar y
+   donde empieza mi texto no es el mismo espacio que se utiliza
+   en Work, Illustration, Writing".
+
+   Tenia razon y es la misma trampa de siempre: el margen de la
+   barra estaba en unidades `--u`, que encogen con el ancho de
+   la pantalla. Medido a 390px daba 21px, y en Work, Illustration
+   y Writing el hueco son 40 fijos.
+
+   40px, los mismos.
+   ============================================================ */
+@media (max-width: 900px){
+  .nav{ margin-bottom: 40px }
+}
