@@ -92,9 +92,11 @@ async function fichaDe(pedida, env) {
     return {
       titulo:  item.titulo || '',
       resumen: item[f.resumen] || '',
-      /* encodeURI porque dos portadas tuyas tienen tildes y eñe
-         en el nombre del archivo (diseño-sin-título-9-.jpg). Sin
-         esto, la dirección que ve LinkedIn está rota.
+      /* encodeURI por si alguna portada vuelve a tener tildes o eñe
+         en el nombre del archivo. Las dos que las tenían se
+         renombraron el 29/12, pero una imagen nueva puede llegar
+         igual desde el panel, y sin esto la dirección que ve
+         LinkedIn sale rota.
 
          ⚠️ Y solo si es una IMAGEN. La portada de Bad Bunny es un
          .mp4, y una etiqueta og:image apuntando a un vídeo no la
