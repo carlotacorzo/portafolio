@@ -424,11 +424,14 @@ body{
    pase lo que pase con el tamaño.
 
    Las medidas salen de medir el archivo: el círculo ocupa 880
-   de los 900 píxeles de ancho, así que para que el círculo
-   mida los 835 del diseño la caja tiene que medir 854. El
-   `top` de 15 es lo que hace que el pelo quede debajo del
-   menú y no encima: con la caja más arriba, el flequillo
-   tapaba «Illustration».
+   de los 900 píxeles de ancho, así que una caja de 854 dejaba
+   el círculo en los 835 del diseño viejo. **Ella lo vio
+   publicado y lo bajó un 10%** el 29/12: «yo lo veo algo
+   grande». De ahí salen los 769 x 959 de ahora, con el centro
+   en el mismo sitio (por eso el top sube de 15 a 68,5).
+
+   El pelo tiene que quedar DEBAJO del menú. Con la caja más
+   arriba, el flequillo tapaba «Illustration».
 
    Si algún día entrega una foto de otra proporción, lo que se
    cambia es la caja, nunca el encuadre de la imagen.
@@ -437,10 +440,10 @@ body{
   position: absolute;
   /* Centrada a lo ancho donde estaba la foto vieja: su centro
      caía en 1324. */
-  left: calc(897 * var(--u));
-  top: calc(15 * var(--u));
-  width: calc(854 * var(--u));
-  height: calc(1066 * var(--u));
+  left: calc(939.5 * var(--u));
+  top: calc(68.5 * var(--u));
+  width: calc(769 * var(--u));
+  height: calc(959 * var(--u));
   z-index: 2;
 }
 .retrato img{
@@ -1260,8 +1263,8 @@ body{
     translate: -50% 0;
     /* La misma proporcion del archivo (4:5), para que entre
        entera. Ver la seccion 2: la foto no se recorta. */
-    width: calc(400 * var(--u));
-    height: calc(500 * var(--u));
+    width: calc(360 * var(--u));
+    height: calc(450 * var(--u));
   }
   .objetos{ position: absolute; inset: 0 }
   .obj--matcha   { left: calc(10  * var(--u)); top: calc(30  * var(--u)); width: calc(104 * var(--u)); height: calc(155 * var(--u)) }
