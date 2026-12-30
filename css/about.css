@@ -659,7 +659,11 @@ body{
 .tarjeta--matcha   { left: calc(830  * var(--u)); top: calc(418 * var(--u)) }
 .tarjeta--audifonos{ left: calc(1445 * var(--u)); top: calc(560 * var(--u)) }
 .tarjeta--hurrem   { left: calc(1000 * var(--u)); top: calc(770 * var(--u)) }
-.tarjeta--caballete{ left: calc(300  * var(--u)); top: calc(802 * var(--u)) }
+/* La del caballete se quedo en 300 cuando los dibujos se
+   movieron el 29/12 y aparecia sola, encima del texto: «el fun
+   fact se fue a pluton». Ahora cuelga del caballete, como las
+   otras tres cuelgan del suyo. */
+.tarjeta--caballete{ left: calc(907  * var(--u)); top: calc(890 * var(--u)) }
 
 
 /* ============================================================
