@@ -398,51 +398,42 @@ body{
    ------------------------------------------------------------ */
 .escena{ display: contents }
 
-
 /* ------------------------------------------------------------
    2. LA FOTO
 
-   ⚠️ CAMBIÓ EL 29/12/2026. La foto vieja traía el círculo rosa
-   dibujado dentro del archivo, así que el CSS solo tenía que
-   dejarla entrar entera (`contain`) y no cortarla: ella había
-   dicho «cortada mi imagen».
+   ⚠️ LA FOTO NO SE RECORTA. Lo dijo el 29/12/2026 viendo el
+   About en vivo: «estoy viendo como la encierras en un circulo
+   no hagas esooo ya esta cortada». La imagen que ella entrega
+   ya viene resuelta por ella; aquí solo se le da tamaño.
 
-   La foto nueva es un retrato vertical normal, de 900 x 1124 y
-   sin círculo. Entonces el círculo lo hace ahora el CSS:
+   Hubo una versión intermedia, de esa misma tarde, que la metía
+   en un círculo con `border-radius` y `cover`. Estuvo mal y
+   duró diez minutos: la foto vieja traía el círculo rosa
+   dibujado dentro del archivo y la nueva no, pero la salida no
+   era recortarla, era dejar de dibujar el círculo.
 
-   - la caja pasa a ser CUADRADA (835 x 835) y con
-     `border-radius: 50%`, que es lo que la vuelve círculo;
-   - `left` se corrió de 882 a 906,5 para que el centro del
-     círculo caiga donde caía antes, entre los dibujos;
-   - la imagen va con `cover`, porque aquí recortar es el
-     recurso y no el accidente: un retrato vertical dentro de un
-     círculo se recorta siempre, como en cualquier foto de
-     perfil;
-   - `object-position` decide a que altura corta. Comparados el
-     25% y el centro en el navegador: al 25% la coronilla roza
-     el borde del circulo, asi que se queda el centro, que deja
-     aire arriba y corta un poco de hombro abajo. Si lo quieres
-     mas alto o mas bajo, es este numero.
+   Por eso la caja tiene la MISMA PROPORCIÓN que el archivo
+   (900 x 1124, o sea 4:5) y la imagen va con `contain`: así
+   entra entera, pase lo que pase con el tamaño.
 
-   El fondo rosa que se ve dentro del círculo es el de la propia
-   foto, no un color del CSS. Si algún día cambia la foto por
-   una de otro fondo, aquí no hay nada que tocar.
+   Si algún día entrega una foto de otra proporción, lo que se
+   cambia es la caja, nunca el encuadre de la imagen.
    ------------------------------------------------------------ */
 .retrato{
   position: absolute;
-  left: calc(906.5 * var(--u));
+  /* Centrada a lo ancho donde estaba la foto vieja (su centro
+     caía en 1324) y arrancando a la misma altura que ella, en
+     121: más arriba se pega al menú. */
+  left: calc(963.5 * var(--u));
   top: calc(121 * var(--u));
-  width: calc(835 * var(--u));
-  height: calc(835 * var(--u));
-  border-radius: 50%;
-  overflow: hidden;
+  width: calc(721 * var(--u));
+  height: calc(900 * var(--u));
   z-index: 2;
 }
 .retrato img{
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center center;
+  object-fit: contain;
   display: block;
   user-select: none;
 }
@@ -1254,10 +1245,10 @@ body{
     left: 50%;
     top: calc(60 * var(--u));
     translate: -50% 0;
-    /* Cuadrado, porque desde el 29/12 el circulo lo hace el CSS
-       con border-radius y no el archivo. */
-    width: calc(444 * var(--u));
-    height: calc(444 * var(--u));
+    /* La misma proporcion del archivo (4:5), para que entre
+       entera. Ver la seccion 2: la foto no se recorta. */
+    width: calc(400 * var(--u));
+    height: calc(500 * var(--u));
   }
   .objetos{ position: absolute; inset: 0 }
   .obj--matcha   { left: calc(10  * var(--u)); top: calc(30  * var(--u)); width: calc(104 * var(--u)); height: calc(155 * var(--u)) }
