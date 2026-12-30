@@ -499,10 +499,10 @@ body{
   transition: rotate .5s ease, translate .5s ease;
 }
 
-.obj--matcha   { left: calc(853.9  * var(--u)); top: calc(142.1 * var(--u)); width: calc(173.5 * var(--u)); height: calc(258.2 * var(--u)); z-index: 3 }
-.obj--audifonos{ left: calc(1536.6 * var(--u)); top: calc(319.6 * var(--u)); width: calc(196.2 * var(--u)); height: calc(220.2 * var(--u)); z-index: 3 }
-.obj--hurrem   { left: calc(1431.4 * var(--u)); top: calc(686.7 * var(--u)); width: calc(234.5 * var(--u)); height: calc(237.6 * var(--u)); z-index: 4 }
-.obj--caballete{ left: calc(868.9  * var(--u)); top: calc(638.2 * var(--u)); width: calc(190.3 * var(--u)); height: calc(269.5 * var(--u)); z-index: 4 }
+.obj--matcha   { left: calc(900.5  * var(--u)); top: calc(198   * var(--u)); width: calc(156.2 * var(--u)); height: calc(232.4 * var(--u)); z-index: 3 }
+.obj--audifonos{ left: calc(1514.9 * var(--u)); top: calc(357.8 * var(--u)); width: calc(176.6 * var(--u)); height: calc(198.2 * var(--u)); z-index: 3 }
+.obj--hurrem   { left: calc(1420.3 * var(--u)); top: calc(688.2 * var(--u)); width: calc(211.1 * var(--u)); height: calc(213.8 * var(--u)); z-index: 4 }
+.obj--caballete{ left: calc(914    * var(--u)); top: calc(644.5 * var(--u)); width: calc(171.3 * var(--u)); height: calc(242.6 * var(--u)); z-index: 4 }
 
 /* El giro de base que traían del Figma. Es propiedad suelta
    para que el balanceo le sume grados sin borrarlo. */
@@ -1259,12 +1259,18 @@ body{
   .retrato{
     position: absolute;
     left: 50%;
-    top: calc(60 * var(--u));
+    /* El top es 16 y no 60 porque el circulo ya no esta en el
+       centro del archivo: hay pelo arriba y aire abajo. Con 16
+       el circulo cae donde lo esperan los cuatro dibujos. */
+    top: calc(16 * var(--u));
     translate: -50% 0;
-    /* La misma proporcion del archivo (4:5), para que entre
-       entera. Ver la seccion 2: la foto no se recorta. */
-    width: calc(360 * var(--u));
-    height: calc(450 * var(--u));
+    /* La misma proporcion del archivo, para que entre entera.
+       Ver la seccion 2: la foto no se recorta. El ancho sale de
+       que el circulo ocupa 880 de los 900 px del archivo: 420
+       deja el circulo en 410, los mismos que tenia el diseno
+       de celular. */
+    width: calc(420 * var(--u));
+    height: calc(525 * var(--u));
   }
   .objetos{ position: absolute; inset: 0 }
   .obj--matcha   { left: calc(10  * var(--u)); top: calc(30  * var(--u)); width: calc(104 * var(--u)); height: calc(155 * var(--u)) }
