@@ -400,34 +400,47 @@ body{
 
 /* ------------------------------------------------------------
    2. LA FOTO
+   ⚠️ LA FOTO NO SE RECORTA, Y EL CIRCULO VIENE EN EL ARCHIVO.
 
-   ⚠️ LA FOTO NO SE RECORTA. Lo dijo el 29/12/2026 viendo el
+   Lo dijo el 29/12/2026 viendo el About en vivo: «estoy viendo
+   como la encierras en un circulo no hagas esooo ya esta
+   cortada». La imagen que ella entrega ya viene resuelta por
+   ella; aquí solo se le da tamaño.
+   ⚠️ LA FOTO NO SE RECORTA, Y EL CIRCULO VIENE EN EL ARCHIVO. Lo dijo el 29/12/2026 viendo el
    About en vivo: «estoy viendo como la encierras en un circulo
    no hagas esooo ya esta cortada». La imagen que ella entrega
    ya viene resuelta por ella; aquí solo se le da tamaño.
 
    Hubo una versión intermedia, de esa misma tarde, que la metía
    en un círculo con `border-radius` y `cover`. Estuvo mal y
-   duró diez minutos: la foto vieja traía el círculo rosa
-   dibujado dentro del archivo y la nueva no, pero la salida no
-   era recortarla, era dejar de dibujar el círculo.
+   duró diez minutos. El enredo salió de que primero se usó el
+   `.jpg` de Descargas, que era un rectángulo; el bueno era el
+   `.png` del mismo nombre, que trae el círculo recortado con
+   transparencia y el pelo saliendo por arriba, igual que la
+   foto vieja. Con el archivo correcto no hay nada que dibujar.
 
    Por eso la caja tiene la MISMA PROPORCIÓN que el archivo
-   (900 x 1124, o sea 4:5) y la imagen va con `contain`: así
-   entra entera, pase lo que pase con el tamaño.
+   (900 x 1124) y la imagen va con `contain`: así entra entera,
+   pase lo que pase con el tamaño.
+
+   Las medidas salen de medir el archivo: el círculo ocupa 880
+   de los 900 píxeles de ancho, así que para que el círculo
+   mida los 835 del diseño la caja tiene que medir 854. El
+   `top` de 15 es lo que hace que el pelo quede debajo del
+   menú y no encima: con la caja más arriba, el flequillo
+   tapaba «Illustration».
 
    Si algún día entrega una foto de otra proporción, lo que se
    cambia es la caja, nunca el encuadre de la imagen.
    ------------------------------------------------------------ */
 .retrato{
   position: absolute;
-  /* Centrada a lo ancho donde estaba la foto vieja (su centro
-     caía en 1324) y arrancando a la misma altura que ella, en
-     121: más arriba se pega al menú. */
-  left: calc(963.5 * var(--u));
-  top: calc(121 * var(--u));
-  width: calc(721 * var(--u));
-  height: calc(900 * var(--u));
+  /* Centrada a lo ancho donde estaba la foto vieja: su centro
+     caía en 1324. */
+  left: calc(897 * var(--u));
+  top: calc(15 * var(--u));
+  width: calc(854 * var(--u));
+  height: calc(1066 * var(--u));
   z-index: 2;
 }
 .retrato img{
