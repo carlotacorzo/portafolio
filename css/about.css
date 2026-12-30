@@ -402,30 +402,47 @@ body{
 /* ------------------------------------------------------------
    2. LA FOTO
 
-   El círculo rosa viene dentro del archivo, no es un fondo de
-   CSS. Por eso la caja usa `cover`: la imagen trae un margen
-   blanco alrededor del círculo y cover se lo come.
+   ⚠️ CAMBIÓ EL 29/12/2026. La foto vieja traía el círculo rosa
+   dibujado dentro del archivo, así que el CSS solo tenía que
+   dejarla entrar entera (`contain`) y no cortarla: ella había
+   dicho «cortada mi imagen».
+
+   La foto nueva es un retrato vertical normal, de 900 x 1124 y
+   sin círculo. Entonces el círculo lo hace ahora el CSS:
+
+   - la caja pasa a ser CUADRADA (835 x 835) y con
+     `border-radius: 50%`, que es lo que la vuelve círculo;
+   - `left` se corrió de 882 a 906,5 para que el centro del
+     círculo caiga donde caía antes, entre los dibujos;
+   - la imagen va con `cover`, porque aquí recortar es el
+     recurso y no el accidente: un retrato vertical dentro de un
+     círculo se recorta siempre, como en cualquier foto de
+     perfil;
+   - `object-position` decide a que altura corta. Comparados el
+     25% y el centro en el navegador: al 25% la coronilla roza
+     el borde del circulo, asi que se queda el centro, que deja
+     aire arriba y corta un poco de hombro abajo. Si lo quieres
+     mas alto o mas bajo, es este numero.
+
+   El fondo rosa que se ve dentro del círculo es el de la propia
+   foto, no un color del CSS. Si algún día cambia la foto por
+   una de otro fondo, aquí no hay nada que tocar.
    ------------------------------------------------------------ */
 .retrato{
   position: absolute;
-  left: calc(882 * var(--u));
+  left: calc(906.5 * var(--u));
   top: calc(121 * var(--u));
-  width: calc(884 * var(--u));
+  width: calc(835 * var(--u));
   height: calc(835 * var(--u));
+  border-radius: 50%;
+  overflow: hidden;
   z-index: 2;
 }
 .retrato img{
   width: 100%;
   height: 100%;
-  /* `contain` y no `cover`. Con cover el navegador llenaba la
-     caja de 884 x 835 con una imagen de 900 x 978, y para eso
-     tenia que comerse 62px arriba y 62 abajo: el circulo rosa
-     salia mordido por los dos lados. Lo dijo el 29/12:
-     «cortada mi imagen».
-
-     Con contain entra la imagen entera y sobra aire a los
-     costados, que es papel blanco y no se ve. */
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center center;
   display: block;
   user-select: none;
 }
@@ -1237,7 +1254,9 @@ body{
     left: 50%;
     top: calc(60 * var(--u));
     translate: -50% 0;
-    width: calc(470 * var(--u));
+    /* Cuadrado, porque desde el 29/12 el circulo lo hace el CSS
+       con border-radius y no el archivo. */
+    width: calc(444 * var(--u));
     height: calc(444 * var(--u));
   }
   .objetos{ position: absolute; inset: 0 }
